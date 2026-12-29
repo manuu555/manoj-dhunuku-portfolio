@@ -65,6 +65,9 @@ export function ProjectsSection() {
     () => filtered.map((p) => p.id).join('|'),
     [filtered],
   );
+  const isSingleMode = filter !== 'All';
+  const isSingleModeRef = useRef(isSingleMode);
+  isSingleModeRef.current = isSingleMode;
   const filteredRef = useRef(filtered);
   filteredRef.current = filtered;
   const selectedIdRef = useRef(selectedId);
@@ -89,14 +92,14 @@ export function ProjectsSection() {
       currentFloatRef.current = 0;
       targetFloatRef.current = 0;
       velocityRef.current = 0;
-    } else if (reducedMotion || count <= 1) {
+    } else if (reducedMotion || count <= 1 || isSingleMode) {
       setActiveIndex(existingIdx);
       activeIdxRef.current = existingIdx;
       currentFloatRef.current = existingIdx;
       targetFloatRef.current = existingIdx;
       velocityRef.current = 0;
     }
-  }, [filtered, reducedMotion, count]);
+  }, [filtered, reducedMotion, count, isSingleMode]);
 
   useEffect(() => {
     if (!modalProject) return;
@@ -117,15 +120,37 @@ export function ProjectsSection() {
       const len = filteredRef.current.length;
       if (!len) return;
 
-      const velLean = Math.max(-7, Math.min(7, velocity * 1.15));
-
+      const singleMode = isSingleModeRef.current;
       const stageEl = stageRef.current;
       if (stageEl) {
-        const pitch = -approachRatio * 3.5 + departRatio * 3;
-        const liftY = approachRatio * 5 - departRatio * 4;
-        const stageScale = 1 - approachRatio * 0.02 - departRatio * 0.02;
-        stageEl.style.transform = `perspective(1200px) translate3d(0, ${liftY.toFixed(1)}px, 0) rotateX(${pitch.toFixed(2)}deg) scale(${stageScale.toFixed(4)})`;
+        if (singleMode) {
+          stageEl.style.transform = '';
+        } else {
+          const pitch = -approachRatio * 3.5 + departRatio * 3;
+          const liftY = approachRatio * 5 - departRatio * 4;
+          const stageScale = 1 - approachRatio * 0.02 - departRatio * 0.02;
+          stageEl.style.transform = `perspective(1200px) translate3d(0, ${liftY.toFixed(1)}px, 0) rotateX(${pitch.toFixed(2)}deg) scale(${stageScale.toFixed(4)})`;
+        }
       }
+
+      if (singleMode) {
+        const activeIdx = Math.max(0, Math.min(len - 1, Math.round(floatIndex)));
+        for (let i = 0; i < len; i += 1) {
+          const el = cardRefs.current[i];
+          if (!el) continue;
+          const isCurrent = i === activeIdx;
+          el.style.transform = isCurrent
+            ? 'translate3d(-50%, 0px, 0px) scale(1)'
+            : 'translate3d(-50%, 8px, -24px) scale(0.95)';
+          el.style.opacity = isCurrent ? '1' : '0';
+          el.style.zIndex = isCurrent ? '50' : '10';
+          el.style.pointerEvents = isCurrent ? 'auto' : 'none';
+          el.style.visibility = isCurrent ? 'visible' : 'hidden';
+        }
+        return;
+      }
+
+      const velLean = Math.max(-7, Math.min(7, velocity * 1.15));
 
       for (let i = 0; i < len; i += 1) {
         const el = cardRefs.current[i];
@@ -167,7 +192,7 @@ export function ProjectsSection() {
       scrollToY(resetY, 0);
     };
 
-    if (reducedMotion || count <= 1) {
+    if (reducedMotion || count <= 1 || isSingleMode) {
       springToIndexRef.current = null;
       sectionEl.style.minHeight = '';
       stickyEl.style.top = '';
@@ -175,7 +200,10 @@ export function ProjectsSection() {
       safeTopRef.current = 0;
       velocityRef.current = 0;
       alignResetScroll();
-      const idx = 0;
+      const idx = Math.max(
+        0,
+        filteredRef.current.findIndex((p) => p.id === selectedIdRef.current),
+      );
       currentFloatRef.current = idx;
       targetFloatRef.current = idx;
       activeIdxRef.current = idx;
@@ -345,13 +373,13 @@ export function ProjectsSection() {
       sectionEl.style.minHeight = '';
       stickyEl.style.top = '';
     };
-  }, [count, filtered.length, filteredKey, reducedMotion, applyReelTransforms]);
+  }, [count, filtered.length, filteredKey, isSingleMode, reducedMotion, applyReelTransforms]);
 
   const scrollToProject = (index: number) => {
     if (!filtered.length) return;
     const clamped = Math.max(0, Math.min(filtered.length - 1, index));
 
-    if (reducedMotion || filtered.length <= 1) {
+    if (reducedMotion || filtered.length <= 1 || isSingleMode) {
       const targetProject = filtered[clamped];
       if (targetProject) setSelectedId(targetProject.id);
       setActiveIndex(clamped);
@@ -400,6 +428,7 @@ export function ProjectsSection() {
     }
     cardRefs.current.length = nextFiltered.length;
     filteredRef.current = nextFiltered;
+    isSingleModeRef.current = cat !== 'All';
     setFilter(cat);
     if (nextFiltered[0]) {
       selectedIdRef.current = nextFiltered[0].id;
@@ -576,6 +605,10 @@ export function ProjectsSection() {
                       style={{
                         transformStyle: 'preserve-3d',
                         willChange: 'transform, opacity',
+                        transition:
+                          isSingleMode && !reducedMotion
+                            ? 'opacity 260ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1)'
+                            : undefined,
                       }}
                       className="absolute left-1/2 top-1 w-[min(78vw,21rem,50dvh)] sm:w-[min(58vw,27.5rem)] lg:w-[min(42vw,34.5rem,68dvh)]"
                     >
