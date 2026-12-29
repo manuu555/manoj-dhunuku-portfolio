@@ -1,0 +1,319 @@
+:root {
+  /* Spacing scale (4px rhythm) */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  /* Typography scale (calibrated proportions for wide Syne display + readable Jakarta UI) */
+  --text-xs: 0.78125rem;
+  --text-sm: 0.875rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.625rem;
+  --text-3xl: 2rem;
+  --text-display-s: clamp(1.5rem, 2.2vw + 0.65rem, 2.35rem);
+  --text-display: clamp(2.25rem, 3.4vw + 0.8rem, 3.75rem);
+  --text-section: clamp(1.625rem, 1.45vw + 0.9rem, 2.25rem);
+  --text-title: clamp(1.0625rem, 0.55vw + 0.85rem, 1.25rem);
+  --text-lead: clamp(0.9375rem, 0.25vw + 0.85rem, 1.0625rem);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 180ms;
+  --dur-short: 280ms;
+  --dur-long: 500ms;
+
+  /* Semantic feedback */
+  --color-error: #dc2626;
+  --color-success: #0b6e82;
+  --color-danger: #dc2626;
+  --color-danger-soft: #991b1b;
+
+  /* Layout grid */
+  --container: 1360px;
+  --gutter: 48px;
+  --gap-columns: 32px;
+  --section-gap-s: 96px;
+  --section-gap: 128px;
+  --section-gap-l: 152px;
+
+  /* Z-index stack */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* Dual-Polarity Editorial Studio Palette (Alabaster Ice Paper + True Carbon Contrast + Telemetry Cyan) */
+  --color-paper: #f6f7fa;
+  --color-paper-sheet: #fcfdfe;
+  --color-surface: #eceef3;
+  --color-surface-elevated: #e3e6ed;
+  --color-ink: #0b0c10;
+  --color-ink-secondary: #434957;
+  --color-muted: #646c7a;
+  --color-rule: rgba(11, 12, 16, 0.1);
+  --color-rule-strong: rgba(11, 12, 16, 0.22);
+
+  /* Carbon Studio Contrast Surface tokens (Hero stage, Timeline, Footer) */
+  --color-carbon: #0a0b0e;
+  --color-carbon-raised: #13151c;
+  --color-carbon-ink: #f6f7fa;
+  --color-carbon-titanium: #c7d2e2;
+  --color-carbon-secondary: #b6becb;
+  --color-carbon-muted: #8a93a3;
+  --color-carbon-rule: rgba(246, 247, 250, 0.12);
+  --color-carbon-contour: #181c24;
+
+  /* Warm Creamy White Outer Stage tokens (Page 3 outer architectural canvas) */
+  --color-cream-paper: #f3f1ec;
+  --color-cream-surface: #eae6dd;
+  --color-cream-rule: rgba(11, 12, 16, 0.11);
+
+  /* Architectural Matte Light-Black Panel tokens (Page 3 floating showcase monolith) */
+  --color-slate-stage: #161922;
+  --color-slate-raised: #1e222d;
+  --color-slate-ink: #f5f4f0;
+  --color-slate-secondary: #b9c2d0;
+  --color-slate-muted: #8690a2;
+  --color-slate-accent: #5eead4;
+  --color-slate-signal: #38bdf8;
+
+  /* 6-Swatch Nordic Steel-Blue & Ice-Mist Palette (Page 4 Skills Showcase) */
+  --color-skill-canvas: #dce3ef;
+  --color-skill-surface: #98a9c4;
+  --color-skill-mid: #536684;
+  --color-skill-rule: rgba(48, 61, 89, 0.22);
+  --color-skill-console: #111522;
+  --color-skill-raised: #1e263b;
+  --color-skill-accent: #303d59;
+  --color-skill-ink: #dce3ef;
+  --color-skill-secondary: #98a9c4;
+  --color-skill-muted: #98a9c4;
+  --color-skill-signal: #dce3ef;
+
+  /* Signal Accent tokens (WCAG AA checked per polarity) */
+  --color-accent: #0b6e82;
+  --color-accent-hover: #095969;
+  --color-accent-soft: #22b8cf;
+  --color-accent-ink: #f6f7fa;
+  --color-burn: #02d2e3;
+  --color-cta-panel: #111319;
+  --color-focus: #0b6e82;
+
+  /* Print & surface chrome helpers */
+  --color-print-paper: #f9fafb;
+  --color-print-ink: #111827;
+  --nav-backdrop-light: rgba(252, 253, 254, 0.92);
+  --nav-backdrop-dark: rgba(14, 16, 22, 0.88);
+  --hero-headline-depth: rgba(2, 210, 227, 0.22);
+  --hero-headline-shadow: rgba(5, 7, 11, 0.72);
+  --scrim-solid: rgba(10, 11, 14, 0.92);
+  --selection-bg: rgba(2, 210, 227, 0.22);
+  --scroll-thumb: #c4c9d4;
+
+  /* Hairline Isometric SVG Drafting tokens (Light Paper Architectural) */
+  --hl-plate: #fcfdfe;
+  --hl-mid-stroke: rgba(11, 12, 16, 0.36);
+  --hl-sil-stroke: rgba(11, 12, 16, 0.85);
+  --hl-lo-stroke: rgba(100, 108, 122, 0.28);
+  --hl-dash-stroke: rgba(100, 108, 122, 0.36);
+  --hl-dot-m: rgba(11, 110, 130, 0.65);
+  --hl-dot-off: rgba(100, 108, 122, 0.25);
+
+  /* Fonts (Syne Architectural Display + Plus Jakarta Sans UI/Body + IBM Plex Mono Technical + Newsreader Editorial) */
+  --font-display: 'Syne', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-editorial: 'Newsreader', Georgia, serif;
+
+  /* 3D Specular & Elevation tokens */
+  --reflect-sheen-light: rgba(255, 255, 255, 0.72);
+  --reflect-sheen-cyan: rgba(2, 210, 227, 0.14);
+  --reflect-sheen-dark: rgba(246, 247, 250, 0.11);
+  --studio-floor-mask: rgba(0, 0, 0, 0.6);
+  --card-ai-from: #0d2633;
+  --card-ai-to: #164459;
+  --card-ai-glow: rgba(94, 234, 212, 0.24);
+  --card-fs-from: #111e3b;
+  --card-fs-to: #1e3566;
+  --card-fs-glow: rgba(56, 189, 248, 0.26);
+  --card-fe-from: #1a2740;
+  --card-fe-to: #2b4269;
+  --card-fe-glow: rgba(152, 169, 196, 0.26);
+  --card-3d-from: #0b2029;
+  --card-3d-to: #144150;
+  --card-3d-glow: rgba(2, 210, 227, 0.26);
+  --card-sheen-highlight: rgba(244, 248, 255, 0.18);
+  --card-top-rim: rgba(244, 248, 255, 0.26);
+  --card-glass-bar: #0c1322;
+  --studio-void: #07080c;
+  --studio-floor-base: #0b0e15;
+  --studio-sky-wash: rgba(132, 175, 229, 0.09);
+  --studio-ice-wash: rgba(79, 136, 216, 0.05);
+  --studio-floor-puddle: rgba(163, 196, 241, 0.16);
+  --studio-floor-mid: rgba(79, 136, 216, 0.1);
+  --studio-floor-far: rgba(7, 8, 12, 0.94);
+  --blazer-blue: #84afe5;
+  --blazer-bright: #8fbaf0;
+  --blazer-light: #a3c4f1;
+  --blazer-mid: #4f88d8;
+  --blazer-deep: #2f66b8;
+  --screen-dark-bg: #0a0b0f;
+  --screen-dark-ink: #f4f4f2;
+  --screen-cream-bg: #f3efe6;
+  --screen-cream-panel: #fcfaf5;
+  --screen-cream-ink: #121318;
+  --screen-mist-bg: #dce7f7;
+  --screen-mist-panel: #f5f9ff;
+  --screen-mist-ink: #101b33;
+  --screen-linen-bg: #eadfcd;
+  --screen-linen-panel: #faf6ef;
+  --screen-linen-ink: #1f1912;
+  --screen-linen-accent: #8c5a2b;
+  --screen-sage-bg: #d7e5dd;
+  --screen-sage-panel: #f6fbf8;
+  --screen-sage-ink: #12261e;
+  --screen-sage-accent: #1d5c46;
+  --screen-pearl-bg: #cbd7e8;
+  --screen-pearl-panel: #f4f8fd;
+  --screen-pearl-ink: #10192b;
+  --screen-reflection-mask: rgba(0, 0, 0, 0.56);
+
+  /* Museum Exhibition Bronze-Obsidian & Champagne Brass tokens (#skills) */
+  --color-brass: #d4b06a;
+  --color-brass-bright: #ebd094;
+  --color-brass-deep: #9c7936;
+  --color-brass-ink: #0c0a06;
+  --brass-glow: rgba(212, 176, 106, 0.14);
+  --brass-border: rgba(212, 176, 106, 0.28);
+  --exhibit-void: #080809;
+  --exhibit-room: #100f0e;
+  --exhibit-pillar: #181613;
+  --exhibit-bone: #f4f4f2;
+  --exhibit-dim: #9a9ca3;
+  --exhibit-spotlight: rgba(212, 176, 106, 0.1);
+
+  /* Restrained Quiet Obsidian Glass Contact Stage tokens */
+  --contact-void: #07080c;
+  --contact-beam-left: rgba(132, 175, 229, 0.045);
+  --contact-beam-right: rgba(163, 196, 241, 0.03);
+  --contact-beam-core: rgba(132, 175, 229, 0.07);
+  --contact-glass-top: rgba(17, 20, 28, 0.72);
+  --contact-glass-mid: rgba(12, 14, 20, 0.8);
+  --contact-glass-bot: rgba(15, 18, 26, 0.74);
+  --contact-glass-rim: rgba(255, 255, 255, 0.11);
+  --contact-glass-subrim: rgba(132, 175, 229, 0.12);
+  --contact-input-bg: rgba(8, 10, 14, 0.84);
+  --contact-pill-bg: rgba(255, 255, 255, 0.05);
+  --cursor-aura-core: rgba(132, 175, 229, 0.34);
+  --cursor-aura-edge: rgba(132, 175, 229, 0.08);
+  --color-slate-stage: #11141b;
+  --color-slate-ink: #f4f4f2;
+  --color-slate-secondary: #c0c6d4;
+  --color-slate-muted: #9a9ca3;
+  --color-slate-signal: #84afe5;
+
+  /* PDF Hero Obsidian + Deep Atmospheric Slate-Blazer Studio Orbit tokens */
+  --hero-sky-top: #07080c;
+  --hero-sky-mid: #0a0e18;
+  --hero-sky-bot: #0e1628;
+  --hero-sky-glow: rgba(102, 162, 240, 0.14);
+  --hero-ai-accent: #7cc4ff;
+  --hero-ai-glow: rgba(124, 196, 255, 0.34);
+  --hero-orbit-rim: rgba(255, 255, 255, 0.12);
+  --hero-orbit-glass: rgba(15, 19, 28, 0.78);
+  --hero-orbit-light: rgba(241, 238, 231, 0.94);
+  --hero-orbit-dark-ink: #f4f4f2;
+  --hero-orbit-light-ink: #0c101b;
+  --hero-contour-light: #11141c;
+  --hero-glass-pill: rgba(255, 255, 255, 0.045);
+  --hero-glass-pill-hover: rgba(132, 175, 229, 0.14);
+  --hero-glass-rim: rgba(255, 255, 255, 0.14);
+  --orbit-ivory-bg: #f1eee7;
+  --orbit-ivory-panel: #fbfaf7;
+  --orbit-ivory-ink: #111319;
+  --orbit-crimson-from: #c8231e;
+  --orbit-crimson-to: #6e100d;
+  --orbit-crimson-ink: #fdf6f4;
+  --orbit-noir-bg: #0f1219;
+  --orbit-noir-glow: rgba(132, 175, 229, 0.18);
+  --orbit-poster-bg: #151720;
+  --orbit-poster-accent: #e5c687;
+
+  /* Nested Subtle Frosted Pill Navbar tokens */
+  --nav-nest-dark-bg: rgba(7, 8, 12, 0.66);
+  --nav-nest-dark-border: rgba(255, 255, 255, 0.11);
+  --nav-nest-track-dark: rgba(255, 255, 255, 0.045);
+  --nav-nest-pill-dark: rgba(132, 175, 229, 0.18);
+  --nav-nest-light-bg: rgba(252, 253, 254, 0.88);
+  --nav-nest-light-border: rgba(11, 12, 16, 0.11);
+  --nav-nest-track-light: rgba(11, 12, 16, 0.045);
+  --nav-nest-pill-light: #0b0c10;
+
+  /* Video Page-2 Restrained Translucent Blazer Blue Arch -> Light Ice Paper */
+  --about-arch-top: #28569f;
+  --about-arch-mid: #4f88d8;
+  --about-arch-mist: #d8e5f5;
+  --about-arch-portal-top: rgba(10, 12, 18, 0.56);
+  --about-arch-portal-bot: rgba(22, 34, 58, 0.68);
+  --about-arch-portal-rim: rgba(255, 255, 255, 0.18);
+
+  /* PDF Calm Blazer-Blue Journey Stage tokens */
+  --blazer-stage-top: #265198;
+  --blazer-stage-mid: #1d407c;
+  --blazer-stage-bot: #152e5c;
+  --blazer-stage-glow: rgba(132, 175, 229, 0.14);
+  --blazer-card-glass: rgba(10, 15, 28, 0.56);
+  --blazer-card-rim: rgba(255, 255, 255, 0.16);
+  --exhibit-shard-edge: rgba(212, 176, 106, 0.22);
+  --exhibit-shard-face: #181511;
+  --crack-bolt-core: #ffffff;
+  --crack-bolt-arc: #a8d8ff;
+  --crack-bolt-gold: #ffd97d;
+  --rim-dark: rgba(255, 255, 255, 0.14);
+  --rim-light: rgba(255, 255, 255, 0.9);
+  --shadow-3d-light: 0 18px 42px -18px rgba(11, 12, 16, 0.14), 0 2px 6px rgba(11, 12, 16, 0.05);
+  --shadow-3d-carbon: 0 24px 54px -20px rgba(4, 6, 12, 0.55), 0 2px 8px rgba(4, 6, 12, 0.25);
+
+  /* Radii & Shadows */
+  --radius-sm: 8px;
+  --radius-card: 16px;
+  --radius-panel: 24px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(11, 12, 16, 0.04);
+  --shadow-sheet: 0 12px 32px rgba(11, 12, 16, 0.06);
+  --tracking-display: -0.025em;
+}
+
+@media (max-width: 60rem) {
+  :root {
+    --gutter: 24px;
+    --section-gap-s: 72px;
+    --section-gap: 88px;
+    --section-gap-l: 108px;
+  }
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --gutter: 16px;
+    --section-gap-s: 56px;
+    --section-gap: 68px;
+    --section-gap-l: 84px;
+    --gap-columns: 16px;
+  }
+}
