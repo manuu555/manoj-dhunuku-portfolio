@@ -62,7 +62,6 @@ export function HomePage() {
       return;
     }
 
-    const phoneMq = window.matchMedia('(max-width: 639px)');
     let rafId = 0;
 
     const updateStickyTop = () => {
@@ -76,7 +75,7 @@ export function HomePage() {
     const apply = () => {
       rafId = 0;
       const view = window.innerHeight || 1;
-      const shrink = phoneMq.matches ? 0 : 1 - RECEDE_SCALE;
+      const shrink = 1 - RECEDE_SCALE;
 
       // Stage 1: Hero recedes under rising About deck
       const aboutTop = aboutSticky.getBoundingClientRect().top;

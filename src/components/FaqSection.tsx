@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Minus, Plus } from 'lucide-react';
+import { LineReveal, RevealBlock } from './MotionPrimitives';
 import { SectionMarker } from './SectionMarker';
 
 interface FaqItem {
@@ -41,7 +42,7 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="relative py-20 text-ink md:py-28"
+      className="relative rounded-t-[2.25rem] border-t border-ink/10 bg-paper py-20 text-ink md:py-28"
     >
       <div className="container-shell">
         <SectionMarker index="05" label="Recruiter notes" tone="light" />
@@ -50,50 +51,53 @@ export function FaqSection() {
             <h2
               className="text-ink"
               style={{
-                fontSize: 'var(--text-section)',
-                lineHeight: 1.05,
+                fontFamily: 'var(--font-editorial)',
+                fontSize: 'clamp(2.1rem, 3.2vw, 3.15rem)',
+                lineHeight: 1.03,
                 letterSpacing: '-0.025em',
                 fontWeight: 500,
               }}
             >
-              Recruiter notes
+              <LineReveal lines={['Recruiter notes']} />
             </h2>
-            <p className="mt-3 text-ink-secondary" style={{ fontSize: 'var(--text-lead)' }}>
+            <p className="mt-3.5 text-ink-secondary" style={{ fontSize: 'var(--text-lead)' }}>
               Direct answers on role availability, internship output, and applied architecture.
             </p>
           </div>
 
           <div className="lg:col-span-8">
             <dl className="divide-y divide-ink/10 border-y border-ink/10">
-              {FAQ_ITEMS.map((item) => {
+              {FAQ_ITEMS.map((item, idx) => {
                 const isOpen = openId === item.id;
                 return (
-                  <div key={item.id} className="py-5">
-                    <dt>
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        aria-controls={`faq-panel-${item.id}`}
-                        onClick={() => setOpenId(isOpen ? '' : item.id)}
-                        className="flex w-full items-center justify-between gap-4 py-1 text-left text-base font-medium text-ink transition-colors duration-200 hover:text-accent md:text-lg"
-                      >
-                        <span>{item.question}</span>
-                        {isOpen ? (
-                          <Minus className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.6} />
-                        ) : (
-                          <Plus className="h-4 w-4 shrink-0 text-muted" strokeWidth={1.6} />
-                        )}
-                      </button>
-                    </dt>
-                    {isOpen && (
-                      <dd
-                        id={`faq-panel-${item.id}`}
-                        className="mt-3 max-w-[66ch] text-sm leading-relaxed text-ink-secondary md:text-base"
-                      >
-                        {item.answer}
-                      </dd>
-                    )}
-                  </div>
+                  <RevealBlock key={item.id} delay={idx * 60} offsetY={14}>
+                    <div className="py-5">
+                      <dt>
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          aria-controls={`faq-panel-${item.id}`}
+                          onClick={() => setOpenId(isOpen ? '' : item.id)}
+                          className="flex w-full items-center justify-between gap-4 py-1 text-left text-base font-medium text-ink transition-colors duration-200 hover:text-accent md:text-lg"
+                        >
+                          <span>{item.question}</span>
+                          {isOpen ? (
+                            <Minus className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.6} />
+                          ) : (
+                            <Plus className="h-4 w-4 shrink-0 text-muted" strokeWidth={1.6} />
+                          )}
+                        </button>
+                      </dt>
+                      {isOpen && (
+                        <dd
+                          id={`faq-panel-${item.id}`}
+                          className="mt-3 max-w-[66ch] text-sm leading-relaxed text-ink-secondary md:text-base"
+                        >
+                          {item.answer}
+                        </dd>
+                      )}
+                    </div>
+                  </RevealBlock>
                 );
               })}
             </dl>

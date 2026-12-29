@@ -191,22 +191,22 @@
   --screen-pearl-bg: #cbd7e8;
   --screen-pearl-panel: #f4f8fd;
   --screen-pearl-ink: #10192b;
-  --screen-reflection-mask: rgba(0, 0, 0, 0.86);
-  --screen-reflection-mid: rgba(0, 0, 0, 0.38);
+  --screen-reflection-mask: rgba(0, 0, 0, 0.92);
+  --screen-reflection-mid: rgba(0, 0, 0, 0.48);
 
-  /* Museum Exhibition Bronze-Obsidian & Champagne Brass tokens (#skills) */
-  --color-brass: #d4b06a;
-  --color-brass-bright: #ebd094;
-  --color-brass-deep: #9c7936;
-  --color-brass-ink: #0c0a06;
-  --brass-glow: rgba(212, 176, 106, 0.14);
-  --brass-border: rgba(212, 176, 106, 0.28);
-  --exhibit-void: #080809;
-  --exhibit-room: #100f0e;
-  --exhibit-pillar: #181613;
+  /* Unified Obsidian Studio & Luminous Sapphire Tokens (#skills Exhibition Stage) */
+  --color-brass: #84afe5;
+  --color-brass-bright: #dce8f8;
+  --color-brass-deep: #4f88d8;
+  --color-brass-ink: #07080c;
+  --brass-glow: rgba(132, 175, 229, 0.14);
+  --brass-border: rgba(132, 175, 229, 0.28);
+  --exhibit-void: #07080c;
+  --exhibit-room: #0c1018;
+  --exhibit-pillar: #131824;
   --exhibit-bone: #f4f4f2;
-  --exhibit-dim: #9a9ca3;
-  --exhibit-spotlight: rgba(212, 176, 106, 0.1);
+  --exhibit-dim: #b6c0cf;
+  --exhibit-spotlight: rgba(132, 175, 229, 0.12);
 
   /* Restrained Quiet Obsidian Glass Contact Stage tokens */
   --contact-void: #07080c;
@@ -273,18 +273,19 @@
   --about-arch-portal-bot: rgba(22, 34, 58, 0.68);
   --about-arch-portal-rim: rgba(255, 255, 255, 0.18);
 
-  /* PDF Calm Blazer-Blue Journey Stage tokens */
-  --blazer-stage-top: #265198;
-  --blazer-stage-mid: #1d407c;
-  --blazer-stage-bot: #152e5c;
-  --blazer-stage-glow: rgba(132, 175, 229, 0.14);
-  --blazer-card-glass: rgba(10, 15, 28, 0.56);
-  --blazer-card-rim: rgba(255, 255, 255, 0.16);
-  --exhibit-shard-edge: rgba(212, 176, 106, 0.22);
-  --exhibit-shard-face: #181511;
+  /* Unified Obsidian & Quiet Sapphire Studio Journey Stage tokens */
+  --blazer-stage-top: #07080c;
+  --blazer-stage-mid: #0a0d15;
+  --blazer-stage-bot: #07090e;
+  --blazer-stage-glow: rgba(132, 175, 229, 0.11);
+  --blazer-card-glass: rgba(16, 20, 29, 0.74);
+  --blazer-card-rim: rgba(255, 255, 255, 0.11);
+  --blazer-card-subrim: rgba(132, 175, 229, 0.14);
+  --exhibit-shard-edge: rgba(132, 175, 229, 0.24);
+  --exhibit-shard-face: #0b0e16;
   --crack-bolt-core: #ffffff;
   --crack-bolt-arc: #a8d8ff;
-  --crack-bolt-gold: #ffd97d;
+  --crack-bolt-gold: #84afe5;
   --rim-dark: rgba(255, 255, 255, 0.14);
   --rim-light: rgba(255, 255, 255, 0.9);
   --shadow-3d-light: 0 18px 42px -18px rgba(11, 12, 16, 0.14), 0 2px 6px rgba(11, 12, 16, 0.05);

@@ -198,7 +198,7 @@ export function ProjectsSection() {
         return;
       }
 
-      const stepPx = Math.max(260, Math.min(440, Math.round(vh * 0.52)));
+      const stepPx = Math.max(220, Math.min(440, Math.round(vh * 0.48)));
       const extra = Math.max(0, (count - 1) * stepPx);
       extraScrollRef.current = extra;
       safeTopRef.current = 0;
@@ -385,7 +385,7 @@ export function ProjectsSection() {
     >
       <div
         ref={stickyRef}
-        className="sticky top-0 flex min-h-dvh flex-col justify-between pb-3 pt-16 sm:pb-5 sm:pt-18 lg:pb-6 lg:pt-18"
+        className="sticky top-0 flex min-h-dvh flex-col justify-between pb-2.5 pt-14 sm:pb-5 sm:pt-18 lg:pb-6 lg:pt-18"
       >
         {/* Top 3-Part Cinema Header with Animated Segmented Filter Dock */}
         <div className="container-shell relative z-30 flex flex-wrap items-center justify-between gap-4">
@@ -524,7 +524,7 @@ export function ProjectsSection() {
                   transformStyle: 'preserve-3d',
                   willChange: 'transform',
                 }}
-                className="relative h-[256px] w-full sm:h-[318px] lg:h-[clamp(260px,49dvh,410px)]"
+                className="relative h-[clamp(220px,36dvh,276px)] w-full sm:h-[clamp(246px,40dvh,326px)] lg:h-[clamp(264px,50dvh,424px)]"
               >
                 {filtered.map((item, idx) => {
                   const isCenter = idx === clampedActiveIndex;
@@ -539,7 +539,7 @@ export function ProjectsSection() {
                         transformStyle: 'preserve-3d',
                         willChange: 'transform, opacity',
                       }}
-                      className="absolute left-1/2 top-1 w-[min(80vw,21rem)] sm:w-[min(58vw,27.5rem)] lg:w-[min(42vw,34.5rem,68dvh)]"
+                      className="absolute left-1/2 top-1 w-[min(78vw,21rem,50dvh)] sm:w-[min(58vw,27.5rem)] lg:w-[min(42vw,34.5rem,68dvh)]"
                     >
                       {/* Main 16:9 Distinct Light Editorial Frame with Intelligent Hover Glint & Pill */}
                       <button
@@ -582,7 +582,7 @@ export function ProjectsSection() {
                       {/* Crisp Bottom-Pinned Upside-Down Mirror Reflection on Glossy Studio Floor */}
                       <div
                         aria-hidden="true"
-                        className="studio-mirror-clip pointer-events-none relative mt-[2px] h-14 w-full select-none overflow-hidden rounded-xl opacity-75 blur-[0.25px] sm:h-18 lg:h-[clamp(48px,8.5dvh,92px)]"
+                        className="studio-mirror-clip pointer-events-none relative mt-[2px] h-[clamp(44px,7.5dvh,64px)] w-full select-none overflow-hidden rounded-xl opacity-85 blur-[0.2px] sm:h-18 lg:h-[clamp(62px,10dvh,96px)]"
                       >
                         <div
                           style={{

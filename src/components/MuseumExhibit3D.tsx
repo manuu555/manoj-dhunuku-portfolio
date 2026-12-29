@@ -39,9 +39,9 @@ function createRadialFloorMaskTexture(): CanvasTexture | null {
 
   const half = size * 0.5;
   const grad = ctx.createRadialGradient(half, half, size * 0.14, half, half, half);
-  grad.addColorStop(0, 'rgba(8, 8, 9, 0.24)');
-  grad.addColorStop(0.55, 'rgba(8, 8, 9, 0.72)');
-  grad.addColorStop(1, 'rgba(8, 8, 9, 1)');
+  grad.addColorStop(0, 'rgba(7, 8, 12, 0.22)');
+  grad.addColorStop(0.55, 'rgba(7, 8, 12, 0.74)');
+  grad.addColorStop(1, 'rgba(7, 8, 12, 1)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
 
@@ -52,7 +52,7 @@ function createRadialFloorMaskTexture(): CanvasTexture | null {
 
 function createGalleryEnv(): Scene {
   const env = new Scene();
-  env.background = new Color(0x090806);
+  env.background = new Color(0x07090f);
 
   const lights: Array<{
     pos: [number, number, number];
@@ -60,10 +60,10 @@ function createGalleryEnv(): Scene {
     scale: [number, number, number];
     hex: number;
   }> = [
-    { pos: [0, 7, 3], rot: [Math.PI * 0.42, 0, 0], scale: [14, 4.5, 1], hex: 0xebd094 },
-    { pos: [-7, 2, 4], rot: [0.22, 0.92, 0], scale: [7, 5, 1], hex: 0xf2ede2 },
+    { pos: [0, 7, 3], rot: [Math.PI * 0.42, 0, 0], scale: [14, 4.5, 1], hex: 0xdce8f8 },
+    { pos: [-7, 2, 4], rot: [0.22, 0.92, 0], scale: [7, 5, 1], hex: 0xf4f7fc },
     { pos: [7, 1.5, 3], rot: [-0.2, -0.88, 0], scale: [7, 5, 1], hex: 0x84afe5 },
-    { pos: [0, -6, 2], rot: [-Math.PI * 0.4, 0, 0], scale: [10, 4, 1], hex: 0x181613 },
+    { pos: [0, -6, 2], rot: [-Math.PI * 0.4, 0, 0], scale: [10, 4, 1], hex: 0x0d1424 },
   ];
 
   for (const cfg of lights) {
@@ -130,16 +130,16 @@ export function MuseumExhibit3D({
     pmrem.dispose();
 
     const scene = new Scene();
-    scene.background = new Color(0x080809);
+    scene.background = new Color(0x07080c);
     scene.environment = envRT.texture;
-    scene.environmentIntensity = 1.45;
+    scene.environmentIntensity = 1.48;
 
     const camera = new PerspectiveCamera(36, 1, 0.1, 35);
     camera.position.set(0, 0.32, 5.4);
     camera.lookAt(0, -0.1, 0);
 
-    // Shadow-casting key directional light + cool gallery rim + pointer spot
-    const keyLight = new DirectionalLight(0xfef3d8, 2.55);
+    // Shadow-casting cool studio key light + sapphire rim + pointer spot
+    const keyLight = new DirectionalLight(0xf4f7fc, 2.55);
     keyLight.position.set(3.2, 4.4, 4.4);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
@@ -153,11 +153,11 @@ export function MuseumExhibit3D({
     keyLight.shadow.bias = -0.0001;
     scene.add(keyLight);
 
-    const coolRimLight = new DirectionalLight(0x84afe5, 1.45);
+    const coolRimLight = new DirectionalLight(0x4f88d8, 1.65);
     coolRimLight.position.set(-4.2, -0.8, 2.6);
     scene.add(coolRimLight);
 
-    const pointerSpot = new PointLight(0xebd094, 4.8, 9.5, 1.6);
+    const pointerSpot = new PointLight(0x84afe5, 4.8, 9.5, 1.6);
     pointerSpot.position.set(0.6, 0.6, 2.6);
     scene.add(pointerSpot);
 
@@ -174,7 +174,7 @@ export function MuseumExhibit3D({
     // Live Planar Mirror Reflection Podium (Reflector + dark vignette attenuation layer)
     const mirrorGeo = new CircleGeometry(2.5, 64);
     const mirror = new Reflector(mirrorGeo, {
-      color: 0x1a1713,
+      color: 0x0d1320,
       textureWidth: 512,
       textureHeight: 512,
       clipBias: 0.003,
@@ -197,12 +197,12 @@ export function MuseumExhibit3D({
     mirrorVeil.rotation.x = -Math.PI / 2;
     scene.add(mirrorVeil);
 
-    // 100% GPU-shader animated champagne & sapphire dust motes
+    // 100% GPU-shader animated ice-white & sapphire dust motes
     const gpuParticles = createGpuParticleField({
       count: 280,
       bounds: [4.8, 3.4, 3.2],
       pointSize: 18,
-      colorA: 0xebd094,
+      colorA: 0xdce8f8,
       colorB: 0x84afe5,
       intensity: 1.35,
     });
@@ -221,8 +221,8 @@ export function MuseumExhibit3D({
       bloomRadius: 0.44,
       bloomThreshold: 0.85,
       maxMotionBlur: 0.52,
-      shadowTint: [0.95, 0.96, 1.04],
-      highlightTint: [1.05, 1.01, 0.95],
+      shadowTint: [0.94, 0.96, 1.05],
+      highlightTint: [0.98, 1.0, 1.04],
       vignette: 0.24,
     });
 
@@ -389,7 +389,7 @@ export function MuseumExhibit3D({
     <div
       ref={containerRef}
       data-cursor="3d"
-      className="relative h-[205px] w-full overflow-hidden rounded-2xl sm:h-[290px] lg:h-[clamp(260px,46dvh,430px)]"
+      className="relative h-[clamp(145px,23dvh,205px)] w-full overflow-hidden rounded-2xl sm:h-[clamp(210px,33dvh,290px)] lg:h-[clamp(260px,46dvh,430px)]"
       style={{
         maskImage: 'radial-gradient(ellipse 88% 88% at 50% 50%, black 66%, transparent 99%)',
       }}

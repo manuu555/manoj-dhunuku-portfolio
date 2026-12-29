@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { ProjectItem } from '../types/portfolio';
 
 interface ProjectScreenMockProps {
@@ -5,10 +6,66 @@ interface ProjectScreenMockProps {
   isReflection?: boolean;
 }
 
+const DISPLAY_FOOTER_TITLES: Record<string, string> = {
+  jobpilot: 'JobPilot AI',
+  resumebuilder: 'AI Resume Builder',
+  foodvision: 'Food Vision & Calories',
+  farmfresh: 'FarmFresh Storefront',
+  portfolio: 'Developer Portfolio',
+};
+
+function CardShell({
+  surfaceClass,
+  project,
+  footerTitle,
+  statusColor,
+  children,
+}: {
+  surfaceClass: string;
+  project: ProjectItem;
+  footerTitle: string;
+  statusColor?: string | undefined;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className={`${surfaceClass} relative flex h-full w-full flex-col justify-between overflow-hidden p-2.5 sm:p-4 lg:p-5`}
+    >
+      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-ink/12 pb-1 font-mono text-[8px] text-ink-secondary sm:pb-2 sm:text-[10px]">
+        <span className="truncate font-semibold text-ink">{project.title}</span>
+        <span className="shrink-0">{project.techStack.slice(0, 3).join(' / ')}</span>
+      </div>
+
+      <div className="flex min-h-0 flex-1 items-center overflow-hidden py-1 sm:py-1.5">
+        {children}
+      </div>
+
+      <div className="flex shrink-0 items-end justify-between gap-2 border-t border-ink/12 pt-1 sm:pt-2">
+        <span
+          className="truncate text-base font-semibold leading-none tracking-tight text-ink sm:text-xl lg:text-2xl"
+          style={{ fontFamily: 'var(--font-editorial)' }}
+        >
+          {footerTitle}
+        </span>
+        <span
+          className="shrink-0 font-mono text-[8px] font-medium sm:text-[9px]"
+          style={statusColor ? { color: statusColor } : undefined}
+        >
+          {project.status}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export function ProjectScreenMock({
   project,
   isReflection = false,
 }: ProjectScreenMockProps) {
+  const footerTitle =
+    DISPLAY_FOOTER_TITLES[project.previewVariant] ??
+    (project.title || project.subtitle);
+
   if (project.screenshotUrl) {
     return (
       <div className="mock-screen-cream relative h-full w-full overflow-hidden">
@@ -17,13 +74,16 @@ export function ProjectScreenMock({
           alt={isReflection ? '' : `${project.title} preview`}
           className="h-full w-full object-cover object-top"
         />
-        <div className="bg-cream-paper/92 absolute inset-x-0 bottom-0 border-t border-ink/10 px-3 py-2 text-ink sm:px-5 sm:py-3">
+        <div className="bg-cream-paper/92 absolute inset-x-0 bottom-0 flex items-end justify-between border-t border-ink/10 px-2.5 py-2 text-ink sm:px-4 sm:py-2.5 lg:px-5 lg:py-3">
           <p
-            className="truncate text-sm font-semibold tracking-tight sm:text-xl lg:text-2xl"
+            className="truncate text-base font-semibold leading-none tracking-tight sm:text-xl lg:text-2xl"
             style={{ fontFamily: 'var(--font-editorial)' }}
           >
-            {project.title}
+            {footerTitle}
           </p>
+          <span className="shrink-0 font-mono text-[8px] text-ink-secondary sm:text-[9px]">
+            {project.status}
+          </span>
         </div>
       </div>
     );
@@ -33,19 +93,19 @@ export function ProjectScreenMock({
   if (project.previewVariant === 'jobpilot') {
     const stageLabels = ['Role Discovery', 'Application Pipeline', 'Resume Tailoring'];
     return (
-      <div className="mock-screen-mist relative flex h-full w-full flex-col justify-between overflow-hidden p-2.5 sm:p-3.5 lg:p-4">
-        <div className="flex items-center justify-between gap-2 border-b border-ink/12 pb-1 font-mono text-[8px] text-ink-secondary sm:pb-2 sm:text-[10px]">
-          <span className="truncate font-semibold text-ink">{project.title}</span>
-          <span className="shrink-0">{project.techStack.slice(0, 3).join(' / ')}</span>
-        </div>
-
-        <div className="my-auto grid grid-cols-12 items-center gap-2 py-1 sm:gap-4 sm:py-1.5">
-          <div className="col-span-5 space-y-1 sm:space-y-2">
+      <CardShell
+        surfaceClass="mock-screen-mist"
+        project={project}
+        footerTitle={footerTitle}
+        statusColor="var(--blazer-deep)"
+      >
+        <div className="grid w-full grid-cols-12 items-center gap-2 sm:gap-3.5">
+          <div className="col-span-5 space-y-1 sm:space-y-1.5">
             <span className="inline-block rounded-full border border-blazer-deep/25 px-1.5 py-0.5 font-mono text-[7px] font-medium text-blazer-deep sm:px-2 sm:text-[8px]">
               {project.category}
             </span>
             <p
-              className="line-clamp-2 text-sm font-semibold leading-tight text-ink sm:text-lg lg:text-xl"
+              className="line-clamp-2 text-xs font-semibold leading-tight text-ink sm:text-base lg:text-lg"
               style={{ fontFamily: 'var(--font-editorial)' }}
             >
               {project.subtitle}
@@ -62,49 +122,39 @@ export function ProjectScreenMock({
             </div>
           </div>
 
-          <div className="col-span-7 space-y-1 sm:space-y-2">
+          <div className="col-span-7 space-y-1 sm:space-y-1.5">
             {project.features.slice(0, 3).map((feat, idx) => (
               <div
                 key={feat}
-                className="mock-screen-mist-card rounded-md border border-ink/10 px-2 py-1 sm:rounded-lg sm:px-3 sm:py-2"
+                className="mock-screen-mist-card rounded-md border border-ink/10 px-2 py-1 sm:rounded-lg sm:px-2.5 sm:py-1.5"
               >
                 <div className="flex items-center justify-between font-mono text-[7px] font-medium text-blazer-deep sm:text-[8px]">
                   <span>0{idx + 1} / {stageLabels[idx] ?? 'Stage'}</span>
                   <span>Ready</span>
                 </div>
-                <p className="mt-0.5 line-clamp-1 text-[8px] text-ink-secondary sm:mt-1 sm:text-[10px]">
+                <p className="mt-0.5 line-clamp-1 text-[8px] text-ink-secondary sm:text-[10px]">
                   {feat}
                 </p>
               </div>
             ))}
           </div>
         </div>
-
-        <div className="flex items-end justify-between border-t border-ink/12 pt-1 sm:pt-2">
-          <span
-            className="text-sm font-semibold tracking-tight text-ink sm:text-xl lg:text-2xl"
-            style={{ fontFamily: 'var(--font-editorial)' }}
-          >
-            {project.title}
-          </span>
-          <span className="font-mono text-[8px] text-blazer-deep sm:text-[9px]">{project.status}</span>
-        </div>
-      </div>
+      </CardShell>
     );
   }
 
   // Card 2: Warm Champagne Sandstone Editorial Document Split (AI Resume Builder)
   if (project.previewVariant === 'resumebuilder') {
     return (
-      <div className="mock-screen-linen relative flex h-full w-full flex-col justify-between overflow-hidden p-2.5 sm:p-4 lg:p-5">
-        <div className="flex items-center justify-between gap-2 border-b border-ink/12 pb-1 font-mono text-[8px] text-ink-secondary sm:pb-2 sm:text-[10px]">
-          <span className="truncate font-semibold text-ink">{project.title}</span>
-          <span className="truncate">{project.techStack.slice(0, 4).join(' / ')}</span>
-        </div>
-
-        <div className="my-auto grid grid-cols-12 items-center gap-2 py-1 sm:gap-4 sm:py-1.5">
+      <CardShell
+        surfaceClass="mock-screen-linen"
+        project={project}
+        footerTitle={footerTitle}
+        statusColor="var(--screen-linen-accent)"
+      >
+        <div className="grid w-full grid-cols-12 items-center gap-2 sm:gap-3.5">
           <div className="col-span-7 grid grid-cols-2 gap-1.5 sm:gap-2">
-            <div className="mock-screen-linen-card rounded-md border border-ink/10 p-1.5 sm:rounded-lg sm:p-2.5">
+            <div className="mock-screen-linen-card rounded-md border border-ink/10 p-1.5 sm:rounded-lg sm:p-2">
               <span
                 className="font-mono text-[7px] font-medium sm:text-[8px]"
                 style={{ color: 'var(--screen-linen-accent)' }}
@@ -112,7 +162,7 @@ export function ProjectScreenMock({
                 Templates
               </span>
               <div
-                className="mt-0.5 text-lg font-semibold tabular-nums text-ink sm:mt-1 sm:text-2xl"
+                className="mt-0.5 text-lg font-semibold tabular-nums leading-tight text-ink sm:text-2xl"
                 style={{ fontFamily: 'var(--font-editorial)' }}
               >
                 16
@@ -120,7 +170,7 @@ export function ProjectScreenMock({
               <span className="text-[8px] text-ink-secondary sm:text-[9px]">Live multi-step</span>
             </div>
 
-            <div className="mock-screen-linen-card rounded-md border border-ink/10 p-1.5 sm:rounded-lg sm:p-2.5">
+            <div className="mock-screen-linen-card rounded-md border border-ink/10 p-1.5 sm:rounded-lg sm:p-2">
               <span
                 className="font-mono text-[7px] font-medium sm:text-[8px]"
                 style={{ color: 'var(--screen-linen-accent)' }}
@@ -128,7 +178,7 @@ export function ProjectScreenMock({
                 AI Assist
               </span>
               <div
-                className="mt-0.5 text-sm font-medium leading-tight text-ink sm:mt-1 sm:text-lg lg:text-xl"
+                className="mt-0.5 text-sm font-medium leading-tight text-ink sm:text-lg lg:text-xl"
                 style={{ fontFamily: 'var(--font-editorial)' }}
               >
                 Groq LLM
@@ -136,13 +186,13 @@ export function ProjectScreenMock({
               <span className="text-[8px] text-ink-secondary sm:text-[9px]">ATS analyzer</span>
             </div>
 
-            <div className="mock-screen-linen-card col-span-2 flex items-center justify-between rounded-md border border-ink/10 px-2 py-1 font-mono text-[8px] text-ink-secondary sm:rounded-lg sm:px-3 sm:py-2 sm:text-[9px]">
+            <div className="mock-screen-linen-card col-span-2 flex items-center justify-between rounded-md border border-ink/10 px-2 py-1 font-mono text-[8px] text-ink-secondary sm:rounded-lg sm:px-2.5 sm:py-1.5 sm:text-[9px]">
               <span className="truncate">JWT + RBAC Admin + Razorpay</span>
               <span className="shrink-0 pl-1" style={{ color: 'var(--screen-linen-accent)' }}>AWS EC2</span>
             </div>
           </div>
 
-          <div className="mock-screen-linen-card col-span-5 rounded-md border border-ink/12 p-2 sm:rounded-lg sm:p-3">
+          <div className="mock-screen-linen-card col-span-5 rounded-md border border-ink/12 p-2 sm:rounded-lg sm:p-2.5">
             <div className="flex items-center justify-between border-b border-ink/10 pb-1 font-mono text-[7px] sm:pb-1.5 sm:text-[8px]">
               <span className="font-semibold text-ink">Resume Preview</span>
               <span style={{ color: 'var(--screen-linen-accent)' }}>PDF</span>
@@ -156,35 +206,19 @@ export function ProjectScreenMock({
             </div>
           </div>
         </div>
-
-        <div className="flex items-end justify-between border-t border-ink/12 pt-1 sm:pt-2">
-          <span
-            className="truncate text-sm font-semibold tracking-tight text-ink sm:text-xl lg:text-2xl"
-            style={{ fontFamily: 'var(--font-editorial)' }}
-          >
-            {project.subtitle}
-          </span>
-          <span
-            className="shrink-0 pl-2 font-mono text-[8px] font-medium sm:text-[9px]"
-            style={{ color: 'var(--screen-linen-accent)' }}
-          >
-            {project.status}
-          </span>
-        </div>
-      </div>
+      </CardShell>
     );
   }
 
   // Card 3: Crisp Ivory Cream Gallery Screen (Food Recognition & Calorie Estimation)
   if (project.previewVariant === 'foodvision') {
     return (
-      <div className="mock-screen-cream relative flex h-full w-full flex-col justify-between overflow-hidden p-2.5 sm:p-4 lg:p-5">
-        <div className="flex items-center justify-between gap-2 border-b border-ink/12 pb-1 font-mono text-[8px] text-ink-secondary sm:pb-2 sm:text-[10px]">
-          <span className="truncate font-semibold text-ink">{project.title}</span>
-          <span className="shrink-0">{project.techStack.slice(0, 3).join(' / ')}</span>
-        </div>
-
-        <div className="my-auto grid grid-cols-3 gap-1.5 py-1 sm:gap-3 sm:py-2">
+      <CardShell
+        surfaceClass="mock-screen-cream"
+        project={project}
+        footerTitle={footerTitle}
+      >
+        <div className="grid w-full grid-cols-3 gap-1.5 sm:gap-3">
           <div className="mock-screen-cream-card flex flex-col justify-between rounded-md border border-ink/12 p-2 sm:rounded-lg sm:p-3">
             <span className="font-mono text-[7px] text-ink-secondary sm:text-[8px]">ViT Model</span>
             <div
@@ -218,30 +252,20 @@ export function ProjectScreenMock({
             <span className="mt-0.5 text-[8px] text-ink-secondary sm:mt-1 sm:text-[9px]">Nutrition output</span>
           </div>
         </div>
-
-        <div className="flex items-end justify-between border-t border-ink/12 pt-1 sm:pt-2">
-          <span
-            className="text-sm font-semibold tracking-tight text-ink sm:text-xl lg:text-2xl"
-            style={{ fontFamily: 'var(--font-editorial)' }}
-          >
-            Food Vision &amp; Calories
-          </span>
-          <span className="font-mono text-[8px] text-muted sm:text-[9px]">{project.status}</span>
-        </div>
-      </div>
+      </CardShell>
     );
   }
 
   // Card 4: Botanical Eucalyptus Sage Storefront (FarmFresh)
   if (project.previewVariant === 'farmfresh') {
     return (
-      <div className="mock-screen-sage relative flex h-full w-full flex-col justify-between overflow-hidden p-2.5 sm:p-4 lg:p-5">
-        <div className="flex items-center justify-between gap-2 border-b border-ink/12 pb-1 font-mono text-[8px] text-ink-secondary sm:pb-2 sm:text-[10px]">
-          <span className="truncate font-semibold text-ink">{project.title}</span>
-          <span className="shrink-0">{project.techStack.slice(0, 3).join(' / ')}</span>
-        </div>
-
-        <div className="my-auto grid grid-cols-3 gap-1.5 py-1 sm:gap-2.5 sm:py-2">
+      <CardShell
+        surfaceClass="mock-screen-sage"
+        project={project}
+        footerTitle={footerTitle}
+        statusColor="var(--screen-sage-accent)"
+      >
+        <div className="grid w-full grid-cols-3 gap-1.5 sm:gap-2.5">
           {project.features.slice(0, 3).map((feat, idx) => (
             <div
               key={feat}
@@ -259,35 +283,20 @@ export function ProjectScreenMock({
             </div>
           ))}
         </div>
-
-        <div className="flex items-end justify-between border-t border-ink/12 pt-1 sm:pt-2">
-          <span
-            className="text-sm font-semibold tracking-tight text-ink sm:text-xl lg:text-2xl"
-            style={{ fontFamily: 'var(--font-editorial)' }}
-          >
-            FarmFresh Storefront
-          </span>
-          <span
-            className="font-mono text-[8px] font-medium sm:text-[9px]"
-            style={{ color: 'var(--screen-sage-accent)' }}
-          >
-            {project.status}
-          </span>
-        </div>
-      </div>
+      </CardShell>
     );
   }
 
   // Card 5 & Future Custom Projects: Brushed Metallic Silver-Blue Gallery Frame
   return (
-    <div className="mock-screen-pearl relative flex h-full w-full flex-col justify-between overflow-hidden p-2.5 sm:p-4 lg:p-5">
-      <div className="flex items-center justify-between gap-2 border-b border-ink/12 pb-1 font-mono text-[8px] text-ink-secondary sm:pb-2 sm:text-[10px]">
-        <span className="truncate font-semibold text-ink">{project.title}</span>
-        <span className="shrink-0">{project.techStack.slice(0, 3).join(' / ')}</span>
-      </div>
-
-      <div className="my-auto grid grid-cols-12 items-center gap-2 py-1 sm:gap-3 sm:py-1.5">
-        <div className="mock-screen-pearl-card col-span-5 flex h-full flex-col justify-between rounded-md border border-ink/12 p-2 sm:rounded-lg sm:p-3">
+    <CardShell
+      surfaceClass="mock-screen-pearl"
+      project={project}
+      footerTitle={footerTitle}
+      statusColor="var(--blazer-deep)"
+    >
+      <div className="grid w-full grid-cols-12 items-center gap-2 sm:gap-3">
+        <div className="mock-screen-pearl-card col-span-5 flex h-full flex-col justify-between rounded-md border border-ink/12 p-2 sm:rounded-lg sm:p-2.5">
           <span className="font-mono text-[7px] font-medium text-blazer-deep sm:text-[8px]">
             {project.category}
           </span>
@@ -302,13 +311,13 @@ export function ProjectScreenMock({
           </p>
         </div>
 
-        <div className="col-span-7 space-y-1 sm:space-y-2">
+        <div className="col-span-7 space-y-1 sm:space-y-1.5">
           {(project.features.length ? project.features : [project.description])
             .slice(0, 3)
             .map((feat, idx) => (
               <div
                 key={feat}
-                className="mock-screen-pearl-card flex items-start gap-1.5 rounded-md border border-ink/10 px-2 py-1 sm:gap-2 sm:rounded-lg sm:px-2.5 sm:py-2"
+                className="mock-screen-pearl-card flex items-start gap-1.5 rounded-md border border-ink/10 px-2 py-1 sm:gap-2 sm:rounded-lg sm:px-2.5 sm:py-1.5"
               >
                 <span className="font-mono text-[7px] font-medium text-blazer-deep sm:text-[8px]">
                   0{idx + 1}
@@ -320,18 +329,6 @@ export function ProjectScreenMock({
             ))}
         </div>
       </div>
-
-      <div className="flex items-end justify-between border-t border-ink/12 pt-1 sm:pt-2">
-        <span
-          className="truncate text-sm font-semibold tracking-tight text-ink sm:text-xl lg:text-2xl"
-          style={{ fontFamily: 'var(--font-editorial)' }}
-        >
-          {project.subtitle || project.title}
-        </span>
-        <span className="shrink-0 pl-2 font-mono text-[8px] font-medium text-blazer-deep sm:text-[9px]">
-          {project.status}
-        </span>
-      </div>
-    </div>
+    </CardShell>
   );
 }

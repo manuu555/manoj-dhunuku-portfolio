@@ -131,21 +131,21 @@ export function buildMuseumExhibits(): MuseumExhibitHandles {
 
   const brassMat = trackMat(
     new MeshStandardMaterial({
-      color: 0xd4b06a,
-      metalness: 0.9,
-      roughness: 0.22,
+      color: 0xc2cfe0,
+      metalness: 0.92,
+      roughness: 0.18,
       normalMap: metalNormal,
       normalScale: new Vector2(0.45, 0.45),
     }),
   );
 
-  // HDR Emissive Champagne Core picked up cleanly by UnrealBloomPass
+  // HDR Emissive Sapphire Core picked up cleanly by UnrealBloomPass
   const brightBrassMat = trackMat(
     new MeshStandardMaterial({
-      color: 0xebd094,
-      metalness: 0.85,
+      color: 0x84afe5,
+      metalness: 0.72,
       roughness: 0.14,
-      emissive: new Color(0xd4b06a),
+      emissive: new Color(0x4f88d8),
       emissiveIntensity: 1.55,
       toneMapped: false,
     }),
@@ -153,11 +153,11 @@ export function buildMuseumExhibits(): MuseumExhibitHandles {
 
   const obsidianMat = trackMat(
     new MeshPhysicalMaterial({
-      color: 0x161411,
-      metalness: 0.52,
-      roughness: 0.22,
-      clearcoat: 0.9,
-      clearcoatRoughness: 0.12,
+      color: 0x0b0e15,
+      metalness: 0.48,
+      roughness: 0.16,
+      clearcoat: 0.92,
+      clearcoatRoughness: 0.1,
       normalMap: metalNormal,
       normalScale: new Vector2(0.32, 0.32),
     }),
@@ -165,7 +165,7 @@ export function buildMuseumExhibits(): MuseumExhibitHandles {
 
   const pearlGlassMat = trackMat(
     new MeshPhysicalMaterial({
-      color: 0xf2ede2,
+      color: 0xf4f6fa,
       metalness: 0.18,
       roughness: 0.12,
       clearcoat: 1.0,
@@ -173,29 +173,29 @@ export function buildMuseumExhibits(): MuseumExhibitHandles {
     }),
   );
 
-  // HDR Emissive Sapphire Crystal Filament
+  // HDR Emissive Telemetry Cyan Filament matching Hero shader
   const cyanGemMat = trackMat(
     new MeshStandardMaterial({
-      color: 0x84afe5,
+      color: 0x22d3ee,
       metalness: 0.45,
       roughness: 0.15,
-      emissive: new Color(0x4f88d8),
-      emissiveIntensity: 1.95,
+      emissive: new Color(0x02d2e3),
+      emissiveIntensity: 1.75,
       toneMapped: false,
     }),
   );
 
-  // Alpha-cutout shadow-casting precision astrolabe calibration disc
+  // Alpha-cutout shadow-casting precision titanium-sapphire calibration disc
   const runeRingMat = trackMat(
     new MeshStandardMaterial({
-      color: 0xd4b06a,
+      color: 0x84afe5,
       alphaMap: runeAlpha,
       alphaTest: 0.4,
       transparent: true,
       side: DoubleSide,
       metalness: 0.88,
-      roughness: 0.24,
-      emissive: new Color(0x8c6824),
+      roughness: 0.22,
+      emissive: new Color(0x2f66b8),
       emissiveIntensity: 0.55,
     }),
   );

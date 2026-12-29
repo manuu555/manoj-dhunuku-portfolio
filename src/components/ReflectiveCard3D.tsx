@@ -22,6 +22,13 @@ export function ReflectiveCard3D({
   const cardRef = useRef<HTMLDivElement>(null);
   const [entered, setEntered] = useState(reducedMotion);
   const [swept, setSwept] = useState(false);
+  const [scrollGlint, setScrollGlint] = useState({
+    rx: 0,
+    ry: 0,
+    gx: '50%',
+    gy: '50%',
+    glintO: '0.18',
+  });
   const [tilt, setTilt] = useState({
     rx: 0,
     ry: 0,
@@ -61,6 +68,56 @@ export function ReflectiveCard3D({
     };
   }, [delay, reducedMotion]);
 
+  // Subtle scroll-driven specular reflection & tilt for kinetic cards across mobile and desktop
+  useEffect(() => {
+    if (reducedMotion || !kinetic) return;
+    const el = cardRef.current;
+    if (!el) return;
+
+    let rafId = 0;
+    const updateScrollSheen = () => {
+      rafId = 0;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 820;
+      if (rect.bottom < -40 || rect.top > vh + 40) return;
+
+      const centerRatio = (rect.top + rect.height * 0.5) / vh;
+      const clamped = Math.min(1, Math.max(0, centerRatio));
+      const gy = (24 + clamped * 52).toFixed(1);
+      const gx = (34 + Math.sin(clamped * Math.PI) * 32).toFixed(1);
+      const rx = Number(((0.5 - clamped) * Math.min(4.2, tiltMax * 0.7)).toFixed(2));
+      const ry = Number((Math.sin(clamped * Math.PI) * 1.4).toFixed(2));
+      const glintO = (0.16 + Math.sin(clamped * Math.PI) * 0.24).toFixed(2);
+
+      setScrollGlint((prev) => {
+        const nextGy = `${gy}%`;
+        if (Math.abs(prev.rx - rx) < 0.08 && Math.abs(parseFloat(prev.gy) - parseFloat(gy)) < 0.6) {
+          return prev;
+        }
+        return {
+          rx,
+          ry,
+          gx: `${gx}%`,
+          gy: nextGy,
+          glintO,
+        };
+      });
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateScrollSheen);
+    };
+
+    updateScrollSheen();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, [kinetic, reducedMotion, tiltMax]);
+
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (reducedMotion || e.pointerType !== 'mouse') return;
     const rect = e.currentTarget.getBoundingClientRect();
@@ -85,12 +142,18 @@ export function ReflectiveCard3D({
     }));
   };
 
+  const activeRx = tilt.hover ? tilt.rx : kinetic ? scrollGlint.rx : 0;
+  const activeRy = tilt.hover ? tilt.ry : kinetic ? scrollGlint.ry : 0;
+  const activeGx = tilt.hover ? tilt.gx : kinetic ? scrollGlint.gx : tilt.gx;
+  const activeGy = tilt.hover ? tilt.gy : kinetic ? scrollGlint.gy : tilt.gy;
+  const activeGlint = tilt.hover ? '1' : kinetic ? scrollGlint.glintO : '0.18';
+
   const initialTransform = kinetic
     ? 'perspective(1200px) rotateX(15deg) rotateY(-4deg) translateY(58px) scale(0.93)'
     : 'perspective(1200px) rotateX(11deg) rotateY(0deg) translateY(38px) scale(0.96)';
 
   const restTransform = entered
-    ? `perspective(1200px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(${tilt.hover ? -6 : 0}px) scale(${tilt.hover ? 1.01 : 1})`
+    ? `perspective(1200px) rotateX(${activeRx}deg) rotateY(${activeRy}deg) translateY(${tilt.hover ? -6 : 0}px) scale(${tilt.hover ? 1.01 : 1})`
     : initialTransform;
 
   return (
@@ -103,9 +166,9 @@ export function ReflectiveCard3D({
           opacity: entered ? 1 : 0,
           transform: reducedMotion ? 'none' : restTransform,
           transitionDelay: entered && !tilt.hover ? `${delay}ms` : '0ms',
-          '--gx': tilt.gx,
-          '--gy': tilt.gy,
-          '--glint-o': tilt.hover ? '1' : '0.18',
+          '--gx': activeGx,
+          '--gy': activeGy,
+          '--glint-o': activeGlint,
           '--reflect-sheen-var':
             variant === 'carbon'
               ? 'var(--reflect-sheen-dark)'

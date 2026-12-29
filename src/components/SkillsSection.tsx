@@ -125,7 +125,7 @@ export function SkillsSection() {
         stickyH <= Math.ceil(vh) + 16 && scrollH <= Math.ceil(vh) + 16;
 
       if (canStick) {
-        const runway = Math.round(Math.max(520, Math.min(820, vh * 0.92)));
+        const runway = Math.round(Math.max(440, Math.min(820, vh * 0.88)));
         runwayRef.current = runway;
         safeTopRef.current = 0;
         sectionEl.style.minHeight = `${stickyH + runway}px`;
@@ -342,11 +342,11 @@ export function SkillsSection() {
       id="skills"
       ref={sectionRef}
       onPointerMove={handlePointerSpotlight}
-      className="exhibit-stage-bg relative overflow-x-clip rounded-t-[2.25rem] border-t border-brass/20"
+      className="exhibit-stage-bg relative overflow-x-clip rounded-t-[2.25rem] border-t border-white/10"
     >
       <div
         ref={stickyRef}
-        className="sticky top-0 flex min-h-dvh flex-col justify-start overflow-x-clip pb-6 pt-16 sm:pb-10 sm:pt-20 lg:justify-center lg:pb-10 lg:pt-18"
+        className="sticky top-0 flex min-h-dvh flex-col justify-start overflow-x-clip pb-3 pt-14 sm:pb-6 sm:pt-18 lg:justify-center lg:pb-10 lg:pt-18"
       >
         {/* Scroll-Scrubbed Top-to-Bottom Thunderbolt Reveal pinned to visible viewport */}
         {!reducedMotion && (
@@ -370,9 +370,9 @@ export function SkillsSection() {
 
         <div ref={shakeWrapperRef} className="will-change-transform">
           <div ref={contentStageRef} className="container-shell relative z-10 will-change-transform">
-            <SectionMarker index="03" label="Capabilities" tone="brass" />
+            <SectionMarker index="03" label="Capabilities" tone="slate" className="!mb-2 sm:!mb-4" />
 
-            <div className="mt-2 grid grid-cols-1 items-center gap-4 sm:mt-4 sm:gap-6 lg:grid-cols-12 lg:gap-10">
+            <div className="mt-1 grid grid-cols-1 items-center gap-2.5 sm:mt-4 sm:gap-6 lg:grid-cols-12 lg:gap-10">
               {/* Left / Center: Interactive 3D Artifact Gallery Stage */}
               <div className="relative lg:col-span-7">
                 <MuseumExhibit3D
@@ -383,13 +383,13 @@ export function SkillsSection() {
                 />
 
                 {/* Bottom Stage Counter + Drag-to-Rotate + Replay Crack */}
-                <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-brass/15 pt-3 font-mono text-xs text-exhibit-dim">
+                <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2 font-mono text-xs text-slate-secondary sm:mt-2 sm:gap-3 sm:pt-3">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-brass">{exhibitNumber}</span>
+                    <span className="font-semibold text-blazer">{exhibitNumber}</span>
                     <span aria-hidden="true">/</span>
                     <span>{totalExhibits}</span>
-                    <span aria-hidden="true" className="text-brass/40">/</span>
-                    <span className="text-exhibit-bone">{activeGroup.label}</span>
+                    <span aria-hidden="true" className="text-white/25">/</span>
+                    <span className="text-slate-ink">{activeGroup.label}</span>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
@@ -397,15 +397,15 @@ export function SkillsSection() {
                       <button
                         type="button"
                         onClick={replayScrollCrack}
-                        className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/12 px-3 py-1 text-[11px] text-exhibit-dim transition-colors duration-200 hover:border-brass hover:text-brass-bright"
+                        className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/12 bg-white/[0.03] px-2.5 py-1 text-[11px] text-slate-secondary transition-colors duration-200 hover:border-blazer hover:text-slate-ink sm:px-3"
                       >
-                        <Zap className="h-3 w-3 text-brass" strokeWidth={1.6} />
+                        <Zap className="h-3 w-3 text-blazer" strokeWidth={1.6} />
                         <span>Replay crack</span>
                       </button>
                     )}
 
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-brass/25 bg-exhibit-pillar px-3 py-1 text-[11px] text-brass-bright">
-                      <Move className="h-3 w-3" strokeWidth={1.6} />
+                    <span className="hidden items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-[11px] text-slate-ink sm:inline-flex">
+                      <Move className="h-3 w-3 text-blazer" strokeWidth={1.6} />
                       <span>{inspectMode ? 'Drag artifact to rotate' : 'Move light & drag 3D artifact'}</span>
                     </span>
                   </div>
@@ -422,15 +422,15 @@ export function SkillsSection() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
                       transition={{ duration: reducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-                      className="space-y-3.5 sm:space-y-5 lg:space-y-6"
+                      className="space-y-2.5 sm:space-y-5 lg:space-y-6"
                     >
                       <div>
-                        <p className="font-mono text-xs text-brass">{subtitleLabel}</p>
+                        <p className="font-mono text-[11px] text-blazer sm:text-xs">{subtitleLabel}</p>
                         <h2
-                          className="mt-1 text-exhibit-bone sm:mt-2"
+                          className="mt-0.5 text-slate-ink sm:mt-2"
                           style={{
                             fontFamily: 'var(--font-editorial)',
-                            fontSize: 'clamp(1.9rem, 4.8vw, 3.5rem)',
+                            fontSize: 'clamp(1.6rem, 4.4vw, 3.5rem)',
                             lineHeight: 0.98,
                             letterSpacing: '-0.02em',
                             fontWeight: 500,
@@ -440,33 +440,33 @@ export function SkillsSection() {
                           <br />
                           Exhibition
                         </h2>
-                        <p className="mt-2 line-clamp-2 max-w-[44ch] text-xs leading-relaxed text-exhibit-dim sm:mt-3 sm:line-clamp-none sm:text-sm">
+                        <p className="mt-1.5 line-clamp-2 max-w-[44ch] text-[11px] leading-snug text-exhibit-dim sm:mt-3 sm:line-clamp-none sm:text-sm sm:leading-relaxed">
                           {activeGroup.summary} Select any small exhibit card below to rotate
                           and inspect individual technologies in detail.
                         </p>
                       </div>
 
-                      {/* Signature Video Circular (+) Inspect Pill CTA */}
+                      {/* Signature Ivory-to-Sapphire Inspect Pill CTA matching Hero & Contact */}
                       <div className="flex flex-wrap items-center gap-3">
                         <MagneticControl
                           type="button"
                           strength={0.25}
                           onClick={() => setInspectMode(true)}
-                          className="group inline-flex min-h-[44px] items-center gap-3 whitespace-nowrap rounded-full border border-brass/35 bg-exhibit-pillar pl-1.5 pr-5 text-xs font-medium text-exhibit-bone transition-[border-color,background-color] duration-250 hover:border-brass hover:bg-exhibit-room"
+                          className="hero-ivory-cta group inline-flex min-h-[38px] items-center gap-2.5 whitespace-nowrap rounded-full p-1 pr-4 text-xs font-medium sm:min-h-[44px] sm:gap-3 sm:p-1.5 sm:pr-5"
                         >
-                          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brass text-brass-ink transition-transform duration-300 group-hover:rotate-90">
-                            <Plus className="h-4 w-4" strokeWidth={1.8} />
+                          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-hero-sky text-blazer transition-transform duration-300 group-hover:rotate-90 sm:h-8 sm:w-8">
+                            <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={1.8} />
                           </span>
                           <span>Inspect {activeGroup.label}</span>
                         </MagneticControl>
                       </div>
 
-                      {/* 4 Small Artifact Toggle Cards */}
-                      <div className="border-t border-brass/18 pt-3 sm:pt-5">
-                        <p className="mb-2 font-mono text-[11px] text-brass sm:mb-3">
+                      {/* 4 Small Frosted Glass Artifact Toggle Cards */}
+                      <div className="border-t border-white/10 pt-2 sm:pt-5">
+                        <p className="mb-1.5 font-mono text-[10px] text-blazer sm:mb-3 sm:text-[11px]">
                           Explore the collection
                         </p>
-                        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5 lg:grid-cols-2">
+                        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 sm:gap-2.5 lg:grid-cols-2">
                           {SKILL_GROUPS.map((group) => {
                             const id = group.id as ExhibitId;
                             const active = id === activeExhibit;
@@ -480,26 +480,26 @@ export function SkillsSection() {
                                 }}
                                 onClick={() => selectExhibit(id, true)}
                                 aria-pressed={active}
-                                className={`group flex items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-[border-color,background-color,transform] duration-250 hover:-translate-y-0.5 ${
+                                className={`group flex items-center gap-2.5 rounded-xl border px-2.5 py-2 text-left transition-[border-color,background-color,transform] duration-250 hover:-translate-y-0.5 sm:gap-3 sm:px-3 sm:py-2.5 ${
                                   active
-                                    ? 'border-brass bg-exhibit-pillar text-brass-bright'
-                                    : 'border-white/12 bg-exhibit-room/80 text-exhibit-dim hover:border-brass/45 hover:text-exhibit-bone'
+                                    ? 'border-blazer/70 bg-blazer/15 text-slate-ink'
+                                    : 'border-white/12 bg-white/[0.03] text-slate-secondary hover:border-blazer/45 hover:text-slate-ink'
                                 }`}
                               >
                                 <span
-                                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 ${
+                                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 sm:h-10 sm:w-10 ${
                                     active
-                                      ? 'bg-brass/18 text-brass-bright'
-                                      : 'bg-white/[0.04] text-brass/80 group-hover:text-brass-bright'
+                                      ? 'bg-blazer/20 text-blazer'
+                                      : 'bg-white/[0.05] text-blazer/85 group-hover:text-blazer'
                                   }`}
                                 >
                                   <ExhibitThumbnailGlyph id={id} />
                                 </span>
                                 <span className="min-w-0">
-                                  <span className="block truncate text-xs font-semibold text-exhibit-bone">
+                                  <span className="block truncate text-xs font-semibold text-slate-ink">
                                     {group.label}
                                   </span>
-                                  <span className="block font-mono text-[10px] text-exhibit-dim">
+                                  <span className="block font-mono text-[10px] text-slate-muted">
                                     {group.items.length} tools
                                   </span>
                                 </span>
@@ -516,7 +516,7 @@ export function SkillsSection() {
                       animate={{ opacity: 1, x: 0 }}
                       exit={reducedMotion ? { opacity: 0 } : { opacity: 0, x: -12 }}
                       transition={{ duration: reducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-                      className="space-y-5"
+                      className="space-y-3 sm:space-y-5"
                     >
                       <button
                         type="button"
@@ -549,27 +549,27 @@ export function SkillsSection() {
                       </div>
 
                       {/* Active Skill Focus Card */}
-                      <div className="rounded-2xl border border-brass/28 bg-exhibit-pillar p-5">
-                        <div className="flex items-baseline justify-between gap-2 font-mono text-[11px] text-brass">
+                      <div className="journey-blazer-card rounded-2xl p-3.5 sm:p-5">
+                        <div className="flex items-baseline justify-between gap-2 font-mono text-[11px] text-blazer">
                           <span>{activeSkill.role}</span>
                           <span>
                             {String(safeSkillIdx + 1).padStart(2, '0')} / {String(activeGroup.items.length).padStart(2, '0')}
                           </span>
                         </div>
-                        <h3 className="mt-1.5 text-xl font-semibold text-exhibit-bone">
+                        <h3 className="mt-1.5 text-xl font-semibold text-slate-ink">
                           {activeSkill.name}
                         </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-exhibit-dim">
+                        <p className="mt-2 text-sm leading-relaxed text-slate-secondary">
                           {activeSkill.context}
                         </p>
                       </div>
 
                       {/* Interactive Small Technology Nested Capsule Toggles */}
                       <div>
-                        <p className="mb-2.5 font-mono text-[11px] text-exhibit-dim">
+                        <p className="mb-2.5 font-mono text-[11px] text-slate-muted">
                           Toggle technology
                         </p>
-                        <div className="inline-flex flex-wrap gap-1.5 rounded-2xl border border-brass/22 bg-exhibit-room/90 p-1.5">
+                        <div className="inline-flex flex-wrap gap-1.5 rounded-2xl border border-white/12 bg-white/[0.04] p-1.5">
                           {activeGroup.items.map((item, idx) => {
                             const isSelected = idx === safeSkillIdx;
                             return (
@@ -580,15 +580,15 @@ export function SkillsSection() {
                                 aria-pressed={isSelected}
                                 className={`relative min-h-[32px] whitespace-nowrap rounded-xl px-3.5 py-1 text-xs font-medium transition-colors duration-200 ${
                                   isSelected
-                                    ? 'font-semibold text-brass-ink'
-                                    : 'text-exhibit-dim hover:text-exhibit-bone'
+                                    ? 'font-semibold text-carbon'
+                                    : 'text-slate-secondary hover:text-slate-ink'
                                 }`}
                               >
                                 {isSelected && (
                                   <motion.span
                                     layoutId="skills-tech-pill"
                                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                                    className="absolute inset-0 rounded-xl bg-brass"
+                                    className="absolute inset-0 rounded-xl bg-blazer"
                                   />
                                 )}
                                 <span className="relative z-10">{item.name}</span>
@@ -599,8 +599,8 @@ export function SkillsSection() {
                       </div>
 
                       {/* Bottom Exhibit Nested Quick-Switcher Toggles */}
-                      <div className="border-t border-brass/18 pt-4">
-                        <div className="inline-flex flex-wrap items-center gap-1 rounded-full border border-white/12 bg-exhibit-room/85 p-1">
+                      <div className="border-t border-white/10 pt-4">
+                        <div className="inline-flex flex-wrap items-center gap-1 rounded-full border border-white/12 bg-white/[0.04] p-1">
                           {SKILL_GROUPS.map((group, idx) => {
                             const id = group.id as ExhibitId;
                             const current = id === activeExhibit;
@@ -611,15 +611,15 @@ export function SkillsSection() {
                                 onClick={() => selectExhibit(id, true)}
                                 className={`relative whitespace-nowrap rounded-full px-3 py-1 font-mono text-[11px] transition-colors duration-200 ${
                                   current
-                                    ? 'text-brass-bright'
-                                    : 'text-exhibit-dim hover:text-exhibit-bone'
+                                    ? 'text-slate-ink'
+                                    : 'text-slate-muted hover:text-slate-ink'
                                 }`}
                               >
                                 {current && (
                                   <motion.span
                                     layoutId="skills-group-pill"
                                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                                    className="absolute inset-0 rounded-full border border-brass/50 bg-brass/18"
+                                    className="absolute inset-0 rounded-full border border-blazer/55 bg-blazer/18"
                                   />
                                 )}
                                 <span className="relative z-10">
