@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, FileText } from 'lucide-react';
+import { RevealBlock } from '../components/MotionPrimitives';
 import { usePortfolio } from '../store/PortfolioContext';
 
 export function NotFoundPage() {
@@ -9,7 +10,8 @@ export function NotFoundPage() {
   return (
     <main id="main-content" className="relative flex min-h-[75dvh] items-center pb-20 pt-28 text-ink">
       <div className="container-shell">
-        <div className="max-w-xl rounded-[1.5rem] border border-ink/12 bg-paper-sheet p-8 md:p-10">
+        <RevealBlock offsetY={20}>
+          <div className="max-w-xl rounded-[1.5rem] border border-ink/12 bg-paper-sheet p-8 md:p-10">
           <p className="font-mono text-xs text-accent">404 / Route not found</p>
           <h1
             className="mt-3 text-ink"
@@ -45,7 +47,8 @@ export function NotFoundPage() {
               <span>View Resume</span>
             </a>
           </div>
-        </div>
+          </div>
+        </RevealBlock>
       </div>
     </main>
   );

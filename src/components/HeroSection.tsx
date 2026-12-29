@@ -1,8 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { ArrowDown, ArrowRight, FileDown, Github, Linkedin, RotateCcw } from 'lucide-react';
 import { scrollToSection } from '../lib/smoothScroll';
+import {
+  isVeilRevealed,
+  signalVeilSceneReady,
+  subscribeVeilReveal,
+} from '../lib/veilCoordinator';
 import { usePortfolio } from '../store/PortfolioContext';
-import { HeroLoadingVeil } from './HeroLoadingVeil';
 import { HeroScene3D, type HeroSceneHandle } from './HeroScene3D';
 
 export function HeroSection() {
@@ -11,26 +15,39 @@ export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const fitBoxRef = useRef<HTMLDivElement>(null);
   const sceneHandleRef = useRef<HeroSceneHandle | null>(null);
+  const risenRef = useRef(false);
 
-  const [sceneReady, setSceneReady] = useState(false);
-
-  // Backstop so slower devices/renderers never remain gated by the veil
-  useEffect(() => {
-    const timer = window.setTimeout(() => setSceneReady(true), 2200);
-    return () => window.clearTimeout(timer);
+  const triggerRise = useCallback(() => {
+    if (risenRef.current || !sceneHandleRef.current) return;
+    risenRef.current = true;
+    sceneHandleRef.current.beginRise();
   }, []);
+
+  useEffect(() => {
+    if (isVeilRevealed()) {
+      triggerRise();
+      return;
+    }
+    return subscribeVeilReveal(triggerRise);
+  }, [triggerRise]);
 
   const handleReady = useCallback(() => {
-    setSceneReady(true);
+    signalVeilSceneReady();
   }, []);
 
-  const handleMount = useCallback((handle: HeroSceneHandle | null) => {
-    sceneHandleRef.current = handle;
-  }, []);
-
-  const handleHandover = useCallback(() => {
-    sceneHandleRef.current?.beginRise();
-  }, []);
+  const handleMount = useCallback(
+    (handle: HeroSceneHandle | null) => {
+      sceneHandleRef.current = handle;
+      if (!handle) {
+        risenRef.current = false;
+        return;
+      }
+      if (isVeilRevealed()) {
+        triggerRise();
+      }
+    },
+    [triggerRise],
+  );
 
   return (
     <section
@@ -38,8 +55,6 @@ export function HeroSection() {
       id="hero"
       className="hero-cool-stage relative flex min-h-dvh flex-col justify-end overflow-hidden pt-20 text-carbon-ink md:pt-24"
     >
-      <HeroLoadingVeil ready={sceneReady} onHandover={handleHandover} />
-
       {/* Full-bleed WebGL stage: rotating 3D curved skill cylinder + GPU particles + untouched portrait + 3D helmet */}
       <HeroScene3D
         sectionRef={sectionRef}

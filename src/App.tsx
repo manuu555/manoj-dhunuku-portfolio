@@ -5,6 +5,7 @@ import { CursorAmbientCanvas } from './components/CursorAmbientCanvas';
 import { CustomCursor } from './components/CustomCursor';
 import { Footer } from './components/Footer';
 import { GlobalWorld3D } from './components/GlobalWorld3D';
+import { HeroLoadingVeil } from './components/HeroLoadingVeil';
 import { Navbar } from './components/Navbar';
 import { PortfolioProvider } from './store/PortfolioContext';
 import { HomePage } from './pages/HomePage';
@@ -36,16 +37,13 @@ export function App() {
           </a>
           <CustomCursor />
           <CursorAmbientCanvas />
+          <HeroLoadingVeil />
           <GlobalWorld3D />
           <div className="relative z-10 flex min-h-dvh flex-col">
             <Navbar />
             <div className="flex-1">
               <Suspense
-                fallback={
-                  <div className="container-shell py-20 font-mono text-sm text-muted">
-                    Loading view...
-                  </div>
-                }
+                fallback={<div className="min-h-dvh bg-paper" aria-hidden="true" />}
               >
                 <Routes>
                   <Route path="/" element={<HomePage />} />

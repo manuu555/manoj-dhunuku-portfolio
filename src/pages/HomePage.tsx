@@ -10,6 +10,7 @@ import { TaglineRevealSection } from '../components/TaglineRevealSection';
 import { TimelineSection } from '../components/TimelineSection';
 import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference';
 import { scrollToSection } from '../lib/smoothScroll';
+import { isVeilRevealed } from '../lib/veilCoordinator';
 
 const RECEDE_SCALE = 0.92;
 const RECEDE_SHADE = 0.44;
@@ -31,6 +32,11 @@ export function HomePage() {
     if (!hash) return;
     const id = hash.slice(1);
     const frame = window.requestAnimationFrame(() => {
+      if (!isVeilRevealed()) {
+        const el = document.getElementById(id);
+        el?.scrollIntoView({ behavior: 'auto' });
+        return;
+      }
       scrollToSection(id);
     });
     return () => window.cancelAnimationFrame(frame);

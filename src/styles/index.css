@@ -297,9 +297,9 @@
   background-color: var(--color-paper);
   background-image: linear-gradient(180deg,
       var(--color-paper) 0%,
-      var(--journey-step-1) 30%,
-      var(--journey-step-2) 58%,
-      var(--journey-step-3) 80%,
+      var(--journey-step-1) 28%,
+      var(--journey-step-2) 54%,
+      var(--journey-step-3) 78%,
       var(--journey-step-4) 100%);
 }
 

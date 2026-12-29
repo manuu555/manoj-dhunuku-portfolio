@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference';
+import { isVeilRevealed, subscribeVeilReveal } from '../lib/veilCoordinator';
 
 interface ReflectiveCard3DProps {
   children: ReactNode;
@@ -20,6 +21,8 @@ export function ReflectiveCard3D({
 }: ReflectiveCard3DProps) {
   const reducedMotion = useReducedMotionPreference();
   const cardRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(reducedMotion);
+  const [veilReady, setVeilReady] = useState(() => reducedMotion || isVeilRevealed());
   const [entered, setEntered] = useState(reducedMotion);
   const [swept, setSwept] = useState(false);
   const [scrollGlint, setScrollGlint] = useState({
@@ -37,24 +40,30 @@ export function ReflectiveCard3D({
     hover: false,
   });
 
-  // Kinetic 3D perspective jump + specular light sweep when scrolled into view
+  useEffect(() => {
+    if (reducedMotion || isVeilRevealed()) {
+      setVeilReady(true);
+      return;
+    }
+    return subscribeVeilReveal(() => setVeilReady(true));
+  }, [reducedMotion]);
+
+  // Observe visibility once so cards trigger entrance right after the refresh veil clears
   useEffect(() => {
     if (reducedMotion) {
-      setEntered(true);
+      setInView(true);
       return;
     }
     const el = cardRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
-      setEntered(true);
+      setInView(true);
       return;
     }
 
-    let sweepTimer = 0;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setEntered(true);
-          sweepTimer = window.setTimeout(() => setSwept(true), delay + 140);
+          setInView(true);
           io.disconnect();
         }
       },
@@ -62,11 +71,20 @@ export function ReflectiveCard3D({
     );
     io.observe(el);
 
-    return () => {
-      io.disconnect();
-      if (sweepTimer) window.clearTimeout(sweepTimer);
-    };
-  }, [delay, reducedMotion]);
+    return () => io.disconnect();
+  }, [reducedMotion]);
+
+  // Kinetic 3D perspective jump + specular light sweep when scrolled into view after veil handover
+  useEffect(() => {
+    if (reducedMotion) {
+      setEntered(true);
+      return;
+    }
+    if (!inView || !veilReady) return;
+    setEntered(true);
+    const sweepTimer = window.setTimeout(() => setSwept(true), delay + 140);
+    return () => window.clearTimeout(sweepTimer);
+  }, [delay, inView, veilReady, reducedMotion]);
 
   // Subtle scroll-driven specular reflection & tilt for kinetic cards across mobile and desktop
   useEffect(() => {

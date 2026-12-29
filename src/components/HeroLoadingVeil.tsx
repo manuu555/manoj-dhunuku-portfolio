@@ -1,19 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference';
 import { startScroll, stopScroll } from '../lib/smoothScroll';
-
-interface HeroLoadingVeilProps {
-  ready: boolean;
-  onHandover: () => void;
-}
+import {
+  isVeilSceneReady,
+  signalVeilReveal,
+  subscribeVeilSceneReady,
+} from '../lib/veilCoordinator';
 
 const OUTER_R = 22;
 const INNER_R = 14;
 const OUTER_CIRC = 2 * Math.PI * OUTER_R;
 const INNER_CIRC = 2 * Math.PI * INNER_R;
 
-export function HeroLoadingVeil({ ready, onHandover }: HeroLoadingVeilProps) {
+export function HeroLoadingVeil() {
+  const { pathname, hash } = useLocation();
   const reducedMotion = useReducedMotionPreference();
+  const [ready, setReady] = useState(false);
   const [dismissed, setDismissed] = useState(reducedMotion);
   const [exiting, setExiting] = useState(false);
   const [progress, setProgress] = useState(reducedMotion ? 1 : 0.04);
@@ -22,13 +25,45 @@ export function HeroLoadingVeil({ ready, onHandover }: HeroLoadingVeilProps) {
   const springRef = useRef({ value: 0.04, velocity: 0 });
   const handedOverRef = useRef(false);
 
+  // Coordinate initial load readiness across all routes and scrolled home positions
+  const initialMountRef = useRef({
+    waitingForHeroTop:
+      pathname === '/' &&
+      !hash &&
+      (typeof window === 'undefined' || window.scrollY <= window.innerHeight * 0.85),
+  });
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setReady(true);
+      return;
+    }
+
+    if (!initialMountRef.current.waitingForHeroTop) {
+      const quickTimer = window.setTimeout(() => setReady(true), 320);
+      return () => window.clearTimeout(quickTimer);
+    }
+
+    if (isVeilSceneReady()) {
+      setReady(true);
+      return;
+    }
+
+    const unsubscribe = subscribeVeilSceneReady(() => setReady(true));
+    const backstop = window.setTimeout(() => setReady(true), 1850);
+    return () => {
+      unsubscribe();
+      window.clearTimeout(backstop);
+    };
+  }, [reducedMotion]);
+
   useEffect(() => {
     if (reducedMotion || dismissed || exiting) return;
     stopScroll();
     return () => startScroll();
   }, [reducedMotion, dismissed, exiting]);
 
-  // Smooth spring progress + silky refresh orbital rotation until scene ready
+  // Smooth spring progress + silky refresh orbital rotation until ready
   useEffect(() => {
     if (reducedMotion || dismissed) return;
 
@@ -73,7 +108,7 @@ export function HeroLoadingVeil({ ready, onHandover }: HeroLoadingVeilProps) {
     if (reducedMotion) {
       if (!handedOverRef.current) {
         handedOverRef.current = true;
-        onHandover();
+        signalVeilReveal();
       }
       setDismissed(true);
       return;
@@ -84,7 +119,7 @@ export function HeroLoadingVeil({ ready, onHandover }: HeroLoadingVeilProps) {
     const handoverTimer = window.setTimeout(() => {
       if (!handedOverRef.current) {
         handedOverRef.current = true;
-        onHandover();
+        signalVeilReveal();
       }
       setExiting(true);
     }, 280);
@@ -97,7 +132,7 @@ export function HeroLoadingVeil({ ready, onHandover }: HeroLoadingVeilProps) {
       window.clearTimeout(handoverTimer);
       window.clearTimeout(removeTimer);
     };
-  }, [ready, reducedMotion, onHandover]);
+  }, [ready, reducedMotion]);
 
   if (dismissed) return null;
 

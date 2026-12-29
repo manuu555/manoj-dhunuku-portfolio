@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference';
+import { isVeilRevealed, subscribeVeilReveal } from '../lib/veilCoordinator';
 
 const STATEMENT_LINES = [
   'Good software feels effortless on screen because the architecture',
@@ -17,9 +18,18 @@ const ALL_WORDS = STATEMENT_LINES.flatMap((line, lineIndex) =>
 export function TaglineRevealSection() {
   const reducedMotion = useReducedMotionPreference();
   const containerRef = useRef<HTMLElement>(null);
+  const [veilReady, setVeilReady] = useState(() => reducedMotion || isVeilRevealed());
   const [activeCount, setActiveCount] = useState(
     reducedMotion ? ALL_WORDS.length : 0,
   );
+
+  useEffect(() => {
+    if (reducedMotion || isVeilRevealed()) {
+      setVeilReady(true);
+      return;
+    }
+    return subscribeVeilReveal(() => setVeilReady(true));
+  }, [reducedMotion]);
 
   useEffect(() => {
     if (reducedMotion) {
@@ -80,7 +90,7 @@ export function TaglineRevealSection() {
           }}
         >
           {ALL_WORDS.map((entry, index) => {
-            const revealed = reducedMotion || index < activeCount;
+            const revealed = reducedMotion || (veilReady && index < activeCount);
             const isAccentPhrase = index >= ALL_WORDS.length - 3;
             return (
               <span

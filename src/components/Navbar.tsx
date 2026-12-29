@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
@@ -22,6 +22,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>('');
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const mobileProgressRef = useRef<HTMLDivElement>(null);
   const { pathname, hash } = useLocation();
   const isHome = pathname === '/';
 
@@ -31,6 +32,16 @@ export function Navbar() {
     const syncScroll = () => {
       rafId = 0;
       setScrolled(window.scrollY > 36);
+
+      if (mobileProgressRef.current) {
+        const maxScroll = Math.max(
+          1,
+          document.documentElement.scrollHeight - window.innerHeight,
+        );
+        const scrollRatio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        const visualScale = isHome ? 0.05 + 0.95 * scrollRatio : 1;
+        mobileProgressRef.current.style.transform = `scaleX(${visualScale.toFixed(4)})`;
+      }
 
       if (!isHome) {
         setOverDarkStage(false);
@@ -113,6 +124,9 @@ export function Navbar() {
   const dark = isHome && overDarkStage;
   const firstWordmark = (profile.displayName.split(' ')[0] || 'manoj').toLowerCase();
   const lineTargetId = hoveredId ?? (activeId || (!isHome ? '' : hash.slice(1)));
+  const activeMobileItem = SECTION_LINKS.find(
+    (item) => item.id === (activeId || (isHome ? hash.slice(1) : '')),
+  );
 
   // Completely free-floating header: zero square boxes, zero hard border bars
   const headerSurface = dark
@@ -155,10 +169,10 @@ export function Navbar() {
               </span>
             </Link>
 
-            {/* Center Free-Floating Names + Luminous Line Indication */}
+            {/* Center Free-Floating Names + Luminous Line Indication (Tablets md+ and Laptops) */}
             <ul
               onMouseLeave={() => setHoveredId(null)}
-              className="hidden list-none items-center gap-8 p-0 lg:flex xl:gap-11"
+              className="hidden list-none items-center gap-5 p-0 md:flex lg:gap-8 xl:gap-11"
             >
               {SECTION_LINKS.map((item) => {
                 const isSelected = lineTargetId === item.id;
@@ -200,6 +214,33 @@ export function Navbar() {
                 );
               })}
             </ul>
+
+            {/* Mobile Center Active Section Label + Matching Blue Underline */}
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Open section navigation"
+              className={`relative inline-flex items-baseline gap-1.5 py-1 text-xs font-medium tracking-tight transition-colors duration-200 md:hidden ${
+                dark ? 'text-carbon-ink' : 'text-ink'
+              }`}
+            >
+              {activeMobileItem ? (
+                <>
+                  <span className={`font-mono text-[10px] ${dark ? 'text-blazer' : 'text-accent'}`}>
+                    {activeMobileItem.num}
+                  </span>
+                  <span>{activeMobileItem.label}</span>
+                </>
+              ) : (
+                <span>{isHome ? 'Overview' : 'Portfolio'}</span>
+              )}
+              <span
+                aria-hidden="true"
+                className={`absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full transition-colors duration-200 ${
+                  dark ? 'bg-blazer' : 'bg-accent'
+                }`}
+              />
+            </button>
 
             {/* Right Free Inline Links (Owner Studio visible ONLY when running repo locally in dev) */}
             <div className="flex items-center gap-6">
@@ -250,7 +291,7 @@ export function Navbar() {
                 aria-expanded={menuOpen}
                 aria-controls="fullscreen-nav-menu"
                 aria-label="Open menu"
-                className={`inline-flex h-10 w-10 flex-col items-center justify-center gap-1.5 transition-colors duration-200 lg:hidden ${
+                className={`inline-flex h-10 w-10 flex-col items-center justify-center gap-1.5 transition-colors duration-200 md:hidden ${
                   dark
                     ? 'text-carbon-ink hover:text-blazer'
                     : 'text-ink hover:text-accent'
@@ -261,6 +302,22 @@ export function Navbar() {
               </button>
             </div>
           </nav>
+        </div>
+
+        {/* Mobile & Tablet Scrolling Blue Indicator Line pinned cleanly along navbar bottom */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden lg:hidden ${
+            dark ? 'bg-white/10' : 'bg-ink/8'
+          }`}
+        >
+          <div
+            ref={mobileProgressRef}
+            className={`h-full w-full origin-left will-change-transform transition-colors duration-200 ${
+              dark ? 'bg-blazer' : 'bg-accent'
+            }`}
+            style={{ transform: isHome ? 'scaleX(0.05)' : 'scaleX(1)' }}
+          />
         </div>
       </header>
 

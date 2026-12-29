@@ -1,5 +1,49 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference';
+import { isVeilRevealed, subscribeVeilReveal } from '../lib/veilCoordinator';
+
+function useRevealAfterVeil<T extends HTMLElement>(
+  ref: RefObject<T | null>,
+  reducedMotion: boolean,
+  threshold: number,
+  rootMargin: string,
+): boolean {
+  const [inView, setInView] = useState(reducedMotion);
+  const [veilReady, setVeilReady] = useState(() => reducedMotion || isVeilRevealed());
+
+  useEffect(() => {
+    if (reducedMotion || isVeilRevealed()) {
+      setVeilReady(true);
+      return;
+    }
+    return subscribeVeilReveal(() => setVeilReady(true));
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setInView(true);
+      return;
+    }
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { threshold, rootMargin },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, reducedMotion, threshold, rootMargin]);
+
+  return reducedMotion || (inView && veilReady);
+}
 
 interface LineRevealProps {
   lines: string[];
@@ -16,30 +60,7 @@ export function LineReveal({
 }: LineRevealProps) {
   const reducedMotion = useReducedMotionPreference();
   const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(reducedMotion);
-
-  useEffect(() => {
-    if (reducedMotion) {
-      setShown(true);
-      return;
-    }
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setShown(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShown(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -8% 0px' },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [reducedMotion]);
+  const shown = useRevealAfterVeil(ref, reducedMotion, 0.15, '0px 0px -8% 0px');
 
   return (
     <div ref={ref} className={className}>
@@ -83,30 +104,7 @@ export function WordReveal({
 }: WordRevealProps) {
   const reducedMotion = useReducedMotionPreference();
   const ref = useRef<HTMLSpanElement>(null);
-  const [shown, setShown] = useState(reducedMotion);
-
-  useEffect(() => {
-    if (reducedMotion) {
-      setShown(true);
-      return;
-    }
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setShown(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShown(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -8% 0px' },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [reducedMotion]);
+  const shown = useRevealAfterVeil(ref, reducedMotion, 0.15, '0px 0px -8% 0px');
 
   const plainSentence = parts.map((p) => p.text).join(' ');
   const tokens = parts.flatMap((part) =>
@@ -157,30 +155,7 @@ export function RevealBlock({
 }: RevealBlockProps) {
   const reducedMotion = useReducedMotionPreference();
   const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(reducedMotion);
-
-  useEffect(() => {
-    if (reducedMotion) {
-      setShown(true);
-      return;
-    }
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setShown(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShown(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -6% 0px' },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [reducedMotion]);
+  const shown = useRevealAfterVeil(ref, reducedMotion, 0.1, '0px 0px -6% 0px');
 
   return (
     <div
