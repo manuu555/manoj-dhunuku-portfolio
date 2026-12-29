@@ -289,10 +289,12 @@
   --faq-stage-mid: #28569f;
   --faq-stage-bot: #1b3d75;
   --faq-stage-glow: rgba(216, 229, 245, 0.16);
-  --faq-card-bg: #fcfdfe;
-  --faq-card-active: #ffffff;
-  --faq-card-border: rgba(11, 12, 16, 0.1);
-  --faq-card-active-border: rgba(40, 86, 159, 0.45);
+  --faq-card-bg: rgba(14, 30, 66, 0.36);
+  --faq-card-active: rgba(16, 36, 78, 0.56);
+  --faq-card-border: rgba(255, 255, 255, 0.22);
+  --faq-card-active-border: rgba(255, 255, 255, 0.5);
+  --faq-glass-highlight: rgba(132, 175, 229, 0.14);
+  --faq-glass-bottom: rgba(27, 61, 117, 0.28);
   --exhibit-focus-bg: #111622;
   --exhibit-shard-edge: rgba(132, 175, 229, 0.24);
   --exhibit-shard-face: #0b0e16;

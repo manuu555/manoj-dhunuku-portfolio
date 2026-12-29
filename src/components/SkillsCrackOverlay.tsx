@@ -64,9 +64,9 @@ export function SkillsCrackOverlay({
       const target = targetsRef.current;
       const cur = smoothedRef.current;
 
-      cur.grow += (target.grow - cur.grow) * 0.16;
-      cur.split += (target.split - cur.split) * 0.14;
-      cur.flash += (target.flash - cur.flash) * 0.2;
+      cur.grow += (target.grow - cur.grow) * 0.24;
+      cur.split += (target.split - cur.split) * 0.2;
+      cur.flash += (target.flash - cur.flash) * 0.22;
 
       if (hintRef.current) {
         const hintAlpha = isOpenRef.current ? 0 : Math.max(0, 1 - cur.split * 4.5);

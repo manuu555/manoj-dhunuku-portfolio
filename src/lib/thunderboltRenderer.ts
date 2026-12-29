@@ -107,7 +107,7 @@ function paintBoltTree(
   branches: BranchStroke[],
   width: number,
 ) {
-  const scale = Math.max(0.7, Math.min(1.4, width / 1280));
+  const scale = Math.max(0.95, Math.min(1.4, width / 1000));
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   ctx.globalCompositeOperation = 'lighter';
@@ -163,14 +163,16 @@ export function createPhotorealisticCrackCurtain(
   const rand = createPrng(seed);
 
   // Diagonal jagged dielectric breakdown path splitting straight top-to-bottom down center
-  const pTop: Pt = { x: w * (0.43 + (rand() - 0.5) * 0.04), y: -4 };
-  const pMid1: Pt = { x: w * (0.48 + (rand() - 0.5) * 0.04), y: h * 0.34 };
-  const pMid2: Pt = { x: w * (0.49 + (rand() - 0.5) * 0.04), y: h * 0.66 };
-  const pBot: Pt = { x: w * (0.56 + (rand() - 0.5) * 0.04), y: h + 4 };
+  const dispMid = Math.max(24, Math.min(42, w * 0.072));
+  const dispEdge = Math.max(20, Math.min(34, w * 0.06));
+  const pTop: Pt = { x: w * (0.43 + (rand() - 0.5) * 0.05), y: -4 };
+  const pMid1: Pt = { x: w * (0.48 + (rand() - 0.5) * 0.05), y: h * 0.34 };
+  const pMid2: Pt = { x: w * (0.49 + (rand() - 0.5) * 0.05), y: h * 0.66 };
+  const pBot: Pt = { x: w * (0.56 + (rand() - 0.5) * 0.05), y: h + 4 };
 
-  const seg1 = subdivideLightning(pTop, pMid1, 6, Math.min(34, w * 0.03), rand);
-  const seg2 = subdivideLightning(pMid1, pMid2, 6, Math.min(40, w * 0.034), rand);
-  const seg3 = subdivideLightning(pMid2, pBot, 6, Math.min(34, w * 0.03), rand);
+  const seg1 = subdivideLightning(pTop, pMid1, 6, dispEdge, rand);
+  const seg2 = subdivideLightning(pMid1, pMid2, 6, dispMid, rand);
+  const seg3 = subdivideLightning(pMid2, pBot, 6, dispEdge, rand);
   const trunk = [...seg1, ...seg2.slice(1), ...seg3.slice(1)];
 
   const iA = Math.floor(trunk.length * 0.34);
@@ -179,7 +181,7 @@ export function createPhotorealisticCrackCurtain(
     trunk[iA],
     trunk[iB],
     5,
-    Math.min(22, w * 0.02),
+    Math.max(14, Math.min(24, w * 0.04)),
     rand,
   );
 
@@ -223,7 +225,7 @@ export function createPhotorealisticCrackCurtain(
   const anchorDirs = [-1, 1, -1, 1, -1, 1, -1, 1];
   anchorFrac.forEach((f, idx) => {
     const pt = trunk[Math.min(trunk.length - 1, Math.floor(f * (trunk.length - 1)))];
-    const reach = (65 + rand() * 145) * (w / 1280);
+    const reach = Math.max(66, (75 + rand() * 145) * Math.max(0.58, w / 1280));
     spawnBranch(
       pt,
       anchorDirs[idx],

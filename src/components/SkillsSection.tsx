@@ -96,10 +96,10 @@ export function SkillsSection() {
       const stickyH = stickyEl.offsetHeight || vh;
       const scrollH = stickyEl.scrollHeight || stickyH;
       const canStick =
-        stickyH <= Math.ceil(vh) + 16 && scrollH <= Math.ceil(vh) + 16;
+        stickyH <= Math.ceil(vh) + 48 && scrollH <= Math.ceil(vh) + 48;
 
       if (canStick) {
-        const runway = Math.round(Math.max(440, Math.min(820, vh * 0.88)));
+        const runway = Math.round(Math.max(520, Math.min(820, vh * 0.92)));
         runwayRef.current = runway;
         safeTopRef.current = 0;
         sectionEl.style.minHeight = `${stickyH + runway}px`;
@@ -191,7 +191,7 @@ export function SkillsSection() {
             if (!shakeRaf) shakeRaf = window.requestAnimationFrame(applyShake);
           }
         }
-        openNow = p >= 0.94;
+        openNow = p >= 0.97;
         scaleProgress = Math.min(1, p / 0.88);
       }
 
@@ -211,7 +211,7 @@ export function SkillsSection() {
         setCrackEpoch((c) => c + 1);
       } else if (
         !inspectModeRef.current &&
-        (runway <= 0 ? rect.top > vh * 0.38 : crackTargetsRef.current.split < 0.86) &&
+        (runway <= 0 ? rect.top > vh * 0.38 : crackTargetsRef.current.split < 0.9) &&
         isOpenRef.current
       ) {
         isOpenRef.current = false;
@@ -320,18 +320,16 @@ export function SkillsSection() {
     >
       <div
         ref={stickyRef}
-        className="sticky top-0 flex min-h-dvh flex-col justify-start overflow-x-clip pb-3 pt-20 sm:pb-6 sm:pt-22 lg:justify-center lg:pb-10 lg:pt-22"
+        className="sticky top-0 flex min-h-dvh flex-col justify-start overflow-x-clip pb-2.5 pt-18 sm:pb-6 sm:pt-22 lg:justify-center lg:pb-10 lg:pt-22"
       >
-        {/* Scroll-Scrubbed Top-to-Bottom Thunderbolt Reveal pinned to visible viewport */}
+        {/* Scroll-Scrubbed Top-to-Bottom Thunderbolt Reveal covering sticky stage cleanly on mobile & desktop */}
         {!reducedMotion && (
-          <div className="pointer-events-none absolute inset-0 z-30">
-            <div className="sticky top-0 h-dvh w-full overflow-hidden">
-              <SkillsCrackOverlay
-                isOpen={isOpen}
-                targetsRef={crackTargetsRef}
-                onSkipReveal={scrollToRevealed}
-              />
-            </div>
+          <div className="pointer-events-none absolute inset-0 z-30 overflow-hidden">
+            <SkillsCrackOverlay
+              isOpen={isOpen}
+              targetsRef={crackTargetsRef}
+              onSkipReveal={scrollToRevealed}
+            />
           </div>
         )}
 
