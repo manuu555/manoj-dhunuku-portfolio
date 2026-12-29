@@ -42,14 +42,14 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="relative rounded-t-[2.25rem] border-t border-ink/10 bg-paper py-20 text-ink md:py-28"
+      className="recruiter-notes-stage relative overflow-x-clip rounded-t-[2.25rem] border-t border-blazer/25 py-20 text-slate-ink md:py-28"
     >
-      <div className="container-shell">
-        <SectionMarker index="05" label="Recruiter notes" tone="light" />
+      <div className="container-shell relative z-10">
+        <SectionMarker index="05" label="Recruiter notes" tone="slate" />
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-4">
             <h2
-              className="text-ink"
+              className="text-slate-ink"
               style={{
                 fontFamily: 'var(--font-editorial)',
                 fontSize: 'clamp(2.1rem, 3.2vw, 3.15rem)',
@@ -60,38 +60,70 @@ export function FaqSection() {
             >
               <LineReveal lines={['Recruiter notes']} />
             </h2>
-            <p className="mt-3.5 text-ink-secondary" style={{ fontSize: 'var(--text-lead)' }}>
+            <p className="mt-3.5 text-slate-secondary" style={{ fontSize: 'var(--text-lead)' }}>
               Direct answers on role availability, internship output, and applied architecture.
             </p>
+
+            <div className="recruiter-note-card mt-7 rounded-2xl p-4" data-open="true">
+              <div className="flex items-center justify-between font-mono text-[11px] text-blazer">
+                <span>Candidate snapshot</span>
+                <span>2027 B.Tech CSE</span>
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-slate-secondary">
+                Available for Full Stack Developer, React Frontend, and Software Engineer roles in Chennai or remote across India.
+              </p>
+            </div>
           </div>
 
           <div className="lg:col-span-8">
-            <dl className="divide-y divide-ink/10 border-y border-ink/10">
+            <dl className="space-y-3">
               {FAQ_ITEMS.map((item, idx) => {
                 const isOpen = openId === item.id;
                 return (
                   <RevealBlock key={item.id} delay={idx * 60} offsetY={14}>
-                    <div className="py-5">
+                    <div
+                      data-open={isOpen ? 'true' : 'false'}
+                      className="recruiter-note-card relative overflow-hidden rounded-2xl px-5 py-4 sm:px-6 sm:py-5"
+                    >
+                      {isOpen && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-y-4 left-0 w-[3px] rounded-r-full bg-blazer"
+                        />
+                      )}
                       <dt>
                         <button
                           type="button"
                           aria-expanded={isOpen}
                           aria-controls={`faq-panel-${item.id}`}
                           onClick={() => setOpenId(isOpen ? '' : item.id)}
-                          className="flex w-full items-center justify-between gap-4 py-1 text-left text-base font-medium text-ink transition-colors duration-200 hover:text-accent md:text-lg"
+                          className="flex w-full items-center justify-between gap-4 text-left text-base font-medium text-slate-ink transition-colors duration-200 hover:text-blazer md:text-lg"
                         >
-                          <span>{item.question}</span>
-                          {isOpen ? (
-                            <Minus className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.6} />
-                          ) : (
-                            <Plus className="h-4 w-4 shrink-0 text-muted" strokeWidth={1.6} />
-                          )}
+                          <span className="flex items-baseline gap-3">
+                            <span className="font-mono text-xs text-blazer">
+                              {String(idx + 1).padStart(2, '0')}
+                            </span>
+                            <span>{item.question}</span>
+                          </span>
+                          <span
+                            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 ${
+                              isOpen
+                                ? 'border-blazer bg-blazer text-carbon'
+                                : 'border-white/15 bg-white/[0.04] text-slate-secondary'
+                            }`}
+                          >
+                            {isOpen ? (
+                              <Minus className="h-3.5 w-3.5" strokeWidth={1.8} />
+                            ) : (
+                              <Plus className="h-3.5 w-3.5" strokeWidth={1.8} />
+                            )}
+                          </span>
                         </button>
                       </dt>
                       {isOpen && (
                         <dd
                           id={`faq-panel-${item.id}`}
-                          className="mt-3 max-w-[66ch] text-sm leading-relaxed text-ink-secondary md:text-base"
+                          className="mt-3 max-w-[66ch] border-t border-white/10 pt-3 text-sm leading-relaxed text-slate-secondary md:text-base"
                         >
                           {item.answer}
                         </dd>

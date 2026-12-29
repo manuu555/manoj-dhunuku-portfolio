@@ -167,18 +167,14 @@
 }
 
 .studio-mirror-clip {
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    var(--screen-reflection-mask) 0%,
-    var(--screen-reflection-mid) 46%,
-    transparent 94%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    var(--screen-reflection-mask) 0%,
-    var(--screen-reflection-mid) 46%,
-    transparent 94%
-  );
+  -webkit-mask-image: linear-gradient(to bottom,
+      var(--screen-reflection-mask) 0%,
+      var(--screen-reflection-mid) 46%,
+      transparent 94%);
+  mask-image: linear-gradient(to bottom,
+      var(--screen-reflection-mask) 0%,
+      var(--screen-reflection-mid) 46%,
+      transparent 94%);
 }
 
 .mock-screen-dark {
@@ -289,6 +285,32 @@
       var(--color-brass-bright) 0%,
       var(--brass-glow) 34%,
       transparent 68%);
+}
+
+.exhibit-focus-card {
+  background-color: var(--exhibit-focus-bg);
+  color: var(--color-slate-ink);
+  border: 1px solid var(--brass-border);
+}
+
+.recruiter-notes-stage {
+  background-color: var(--faq-stage-mid);
+  background-image: radial-gradient(ellipse 68% 48% at 18% 12%, var(--faq-stage-glow) 0%, transparent 66%);
+  color: var(--color-slate-ink);
+}
+
+.recruiter-note-card {
+  background-color: var(--faq-card-bg);
+  color: var(--color-slate-ink);
+  border: 1px solid var(--faq-card-border);
+  transition: background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.recruiter-note-card[data-open='true'] {
+  background-color: var(--faq-card-active);
+  color: var(--color-slate-ink);
+  border-color: var(--faq-card-active-border);
 }
 
 .journey-blazer-stage {

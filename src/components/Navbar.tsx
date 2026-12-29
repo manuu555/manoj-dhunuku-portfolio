@@ -47,7 +47,7 @@ export function Navbar() {
         { id: 'tagline', dark: false },
         { id: 'skills', dark: true },
         { id: 'timeline', dark: false },
-        { id: 'faq', dark: false },
+        { id: 'faq', dark: true },
         { id: 'contact', dark: true },
         { id: 'site-footer', dark: false },
       ];

@@ -273,14 +273,23 @@
   --about-arch-portal-bot: rgba(22, 34, 58, 0.68);
   --about-arch-portal-rim: rgba(255, 255, 255, 0.18);
 
-  /* Editorial Soft Ice-Mist & Elevated Alabaster Sheet Journey Stage tokens (#timeline) */
-  --blazer-stage-top: #e8eef7;
-  --blazer-stage-mid: #edf2fa;
-  --blazer-stage-bot: #f4f7fc;
+  /* Stepped Ice-Mist Timeline -> Rich Sapphire-Slate Recruiter Notes Color Ladder */
+  --blazer-stage-top: #f4f7fc;
+  --blazer-stage-mid: #ecf1f9;
+  --blazer-stage-bot: #e2eaf6;
   --blazer-stage-glow: rgba(47, 102, 184, 0.08);
   --blazer-card-glass: #fcfdfe;
   --blazer-card-rim: rgba(17, 21, 34, 0.11);
   --blazer-card-subrim: rgba(255, 255, 255, 0.92);
+  --faq-stage-top: #182538;
+  --faq-stage-mid: #142031;
+  --faq-stage-bot: #0f1927;
+  --faq-stage-glow: rgba(132, 175, 229, 0.16);
+  --faq-card-bg: #1c2a3e;
+  --faq-card-active: #23344d;
+  --faq-card-border: rgba(132, 175, 229, 0.22);
+  --faq-card-active-border: rgba(132, 175, 229, 0.56);
+  --exhibit-focus-bg: #111622;
   --exhibit-shard-edge: rgba(132, 175, 229, 0.24);
   --exhibit-shard-face: #0b0e16;
   --crack-bolt-core: #ffffff;

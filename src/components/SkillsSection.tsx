@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, Move, Plus, Zap } from 'lucide-react';
+import { ArrowLeft, Database, LayoutGrid, Move, Plus, Server, Terminal, Zap } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -18,49 +18,23 @@ import {
 } from './SkillsCrackOverlay';
 
 const EXHIBIT_SUBTITLES: Record<ExhibitId, string> = {
-  frontend: 'UI Architecture & Interfaces',
-  backend: 'Server Runtimes & REST APIs',
-  database: 'Structured & Document Data',
-  tools: 'Applied AI, Git & Tooling',
+  frontend: 'React.js, HTML5 & CSS3, TypeScript',
+  backend: 'Node.js, Express.js, Python & Java',
+  database: 'MongoDB, SQL & MySQL',
+  tools: 'Git, Postman, VS Code & Cloud',
 };
 
 function ExhibitThumbnailGlyph({ id }: { id: ExhibitId }) {
   if (id === 'frontend') {
-    return (
-      <svg viewBox="0 0 36 36" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-        <circle cx="18" cy="18" r="12" />
-        <ellipse cx="18" cy="18" rx="12" ry="5" transform="rotate(32 18 18)" opacity="0.7" />
-        <polygon points="18,12 23,18 18,24 13,18" fill="currentColor" stroke="none" opacity="0.85" />
-      </svg>
-    );
+    return <LayoutGrid className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.65} aria-hidden="true" />;
   }
   if (id === 'backend') {
-    return (
-      <svg viewBox="0 0 36 36" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-        <rect x="14" y="7" width="8" height="22" rx="2" />
-        <line x1="6" y1="18" x2="30" y2="18" />
-        <line x1="9" y1="12" x2="27" y2="24" opacity="0.7" />
-        <line x1="9" y1="24" x2="27" y2="12" opacity="0.7" />
-      </svg>
-    );
+    return <Server className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.65} aria-hidden="true" />;
   }
   if (id === 'database') {
-    return (
-      <svg viewBox="0 0 36 36" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-        <polygon points="18,6 28,27 8,27" />
-        <line x1="12" y1="20" x2="24" y2="20" opacity="0.7" />
-        <circle cx="18" cy="13" r="2" fill="currentColor" stroke="none" />
-      </svg>
-    );
+    return <Database className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.65} aria-hidden="true" />;
   }
-  return (
-    <svg viewBox="0 0 36 36" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-      <path d="M18 11c3 0 5 3 5 7s-2 7-5 7-5-3-5-7 2-7 5-7Z" />
-      <path d="M13 16c-5-2-9-1-9 2 2 2 6 3 9 2" />
-      <path d="M23 16c5-2 9-1 9 2-2 2-6 3-9 2" />
-      <circle cx="18" cy="18" r="1.8" fill="currentColor" stroke="none" />
-    </svg>
-  );
+  return <Terminal className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.65} aria-hidden="true" />;
 }
 
 export function SkillsSection() {
@@ -370,7 +344,7 @@ export function SkillsSection() {
 
         <div ref={shakeWrapperRef} className="will-change-transform">
           <div ref={contentStageRef} className="container-shell relative z-10 origin-center will-change-transform">
-            <SectionMarker index="03" label="Capabilities" tone="slate" className="!mb-1.5 sm:!mb-4" />
+            <SectionMarker index="03" label="Technical skills" tone="slate" className="!mb-1.5 sm:!mb-4" />
 
             <div className="mt-1 grid grid-cols-1 items-center gap-2 sm:mt-4 sm:gap-6 lg:grid-cols-12 lg:gap-10">
               {/* Left / Center: Interactive 3D Artifact Gallery Stage */}
@@ -406,13 +380,13 @@ export function SkillsSection() {
 
                     <span className="hidden items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-[11px] text-slate-ink sm:inline-flex">
                       <Move className="h-3 w-3 text-blazer" strokeWidth={1.6} />
-                      <span>{inspectMode ? 'Drag artifact to rotate' : 'Move light & drag 3D artifact'}</span>
+                      <span>{inspectMode ? 'Drag to rotate' : 'Drag model to rotate'}</span>
                     </span>
                   </div>
                 </div>
               </div>
 
-              {/* Right: Exhibition Narrative + Small Interactive Toggle Cards */}
+              {/* Right: Overview + Interactive Skill Category Cards */}
               <div className="lg:col-span-5">
                 <AnimatePresence mode="wait">
                   {!inspectMode ? (
@@ -436,11 +410,11 @@ export function SkillsSection() {
                             fontWeight: 500,
                           }}
                         >
-                          The Tech<br className="hidden sm:block" /> Exhibition
+                          Technical<br className="hidden sm:block" /> Skills
                         </h2>
                         <p className="mt-1 line-clamp-1 max-w-[44ch] text-[11px] leading-snug text-exhibit-dim sm:mt-3 sm:line-clamp-none sm:text-sm sm:leading-relaxed">
-                          {activeGroup.summary} Select any small exhibit card below to rotate
-                          and inspect individual technologies in detail.
+                          {activeGroup.summary} Select a category below to rotate its 3D model
+                          and review each tool in detail.
                         </p>
                       </div>
 
@@ -459,10 +433,10 @@ export function SkillsSection() {
                         </MagneticControl>
                       </div>
 
-                      {/* 4 Small Frosted Glass Artifact Toggle Cards */}
+                      {/* 4 Realistic Developer Category Toggle Cards */}
                       <div className="border-t border-white/10 pt-1.5 sm:pt-5">
                         <p className="mb-1 font-mono text-[10px] text-blazer sm:mb-3 sm:text-[11px]">
-                          Explore the collection
+                          Skill categories
                         </p>
                         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 sm:gap-2.5 lg:grid-cols-2">
                           {SKILL_GROUPS.map((group) => {
@@ -519,21 +493,21 @@ export function SkillsSection() {
                       <button
                         type="button"
                         onClick={() => setInspectMode(false)}
-                        className="group inline-flex min-h-[36px] items-center gap-2 whitespace-nowrap font-mono text-xs text-brass transition-colors duration-200 hover:text-brass-bright"
+                        className="group inline-flex min-h-[36px] items-center gap-2 whitespace-nowrap font-mono text-xs text-blazer transition-colors duration-200 hover:text-slate-ink"
                       >
                         <ArrowLeft
                           className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-1"
                           strokeWidth={1.8}
                         />
-                        <span>Collection</span>
+                        <span>All categories</span>
                       </button>
 
                       <div>
-                        <p className="font-mono text-xs text-brass">
+                        <p className="font-mono text-xs text-blazer">
                           {exhibitNumber} <span aria-hidden="true">/</span> {subtitleLabel}
                         </p>
                         <h2
-                          className="mt-1.5 text-exhibit-bone"
+                          className="mt-1.5 text-slate-ink"
                           style={{
                             fontFamily: 'var(--font-editorial)',
                             fontSize: 'clamp(2rem, 3.2vw, 3rem)',
@@ -546,8 +520,8 @@ export function SkillsSection() {
                         </h2>
                       </div>
 
-                      {/* Active Skill Focus Card */}
-                      <div className="journey-blazer-card rounded-2xl p-3.5 sm:p-5">
+                      {/* Active Skill Focus Card (Dark Obsidian + Sapphire Contrast) */}
+                      <div className="exhibit-focus-card rounded-2xl p-3.5 sm:p-5">
                         <div className="flex items-baseline justify-between gap-2 font-mono text-[11px] text-blazer">
                           <span>{activeSkill.role}</span>
                           <span>
@@ -562,10 +536,10 @@ export function SkillsSection() {
                         </p>
                       </div>
 
-                      {/* Interactive Small Technology Nested Capsule Toggles */}
+                      {/* Interactive Technology Nested Capsule Toggles */}
                       <div>
                         <p className="mb-2.5 font-mono text-[11px] text-slate-muted">
-                          Toggle technology
+                          Select skill
                         </p>
                         <div className="inline-flex flex-wrap gap-1.5 rounded-2xl border border-white/12 bg-white/[0.04] p-1.5">
                           {activeGroup.items.map((item, idx) => {

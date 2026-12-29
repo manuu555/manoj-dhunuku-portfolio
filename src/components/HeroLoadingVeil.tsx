@@ -7,25 +7,25 @@ interface HeroLoadingVeilProps {
   onHandover: () => void;
 }
 
+const OUTER_CIRCUMFERENCE = 2 * Math.PI * 52;
+
 export function HeroLoadingVeil({ ready, onHandover }: HeroLoadingVeilProps) {
   const reducedMotion = useReducedMotionPreference();
   const [dismissed, setDismissed] = useState(reducedMotion);
   const [clearing, setClearing] = useState(false);
-  const [lifting, setLifting] = useState(false);
-  const [progress, setProgress] = useState(reducedMotion ? 1 : 0.05);
-  const [veilOpacity, setVeilOpacity] = useState(1);
+  const [splitting, setSplitting] = useState(false);
+  const [progress, setProgress] = useState(reducedMotion ? 1 : 0.04);
 
-  const springRef = useRef({ value: 0.05, velocity: 0 });
-  const veilOpacityRef = useRef({ value: 1, velocity: 0 });
+  const springRef = useRef({ value: 0.04, velocity: 0 });
   const handedOverRef = useRef(false);
 
   useEffect(() => {
-    if (reducedMotion || dismissed) return;
+    if (reducedMotion || dismissed || splitting) return;
     stopScroll();
     return () => startScroll();
-  }, [reducedMotion, dismissed]);
+  }, [reducedMotion, dismissed, splitting]);
 
-  // Drive damped progress bar & helmet silhouette fill
+  // Smooth spring progress meter advancing to 0.72 while compiling, snapping to 1.0 on ready
   useEffect(() => {
     if (reducedMotion || dismissed) return;
 
@@ -36,9 +36,9 @@ export function HeroLoadingVeil({ ready, onHandover }: HeroLoadingVeilProps) {
       const dtMs = Math.min(64, now - last);
       last = now;
 
-      const target = ready ? 1 : 0.7;
-      const tension = ready ? 170 : 10;
-      const friction = ready ? 26 : 30;
+      const target = ready ? 1 : 0.72;
+      const tension = ready ? 185 : 14;
+      const friction = ready ? 26 : 28;
       const steps = Math.max(1, Math.ceil(dtMs));
       const h = dtMs / 1000 / steps;
 
@@ -50,33 +50,22 @@ export function HeroLoadingVeil({ ready, onHandover }: HeroLoadingVeilProps) {
         value += velocity * h;
       }
       springRef.current = { value, velocity };
-      setProgress(Math.min(1, Math.max(0.02, value)));
+      setProgress(Math.min(1, Math.max(0.04, value)));
 
-      if (lifting) {
-        let ov = veilOpacityRef.current.value;
-        let ovel = veilOpacityRef.current.velocity;
-        for (let i = 0; i < steps; i++) {
-          const force = -70 * (ov - 0);
-          const damping = -24 * ovel;
-          ovel += (force + damping) * h;
-          ov += ovel * h;
-        }
-        veilOpacityRef.current = { value: ov, velocity: ovel };
-        setVeilOpacity(Math.max(0, ov));
-        if (ov <= 0.004) {
-          setDismissed(true);
-          return;
-        }
+      if (ready && value > 0.996 && Math.abs(velocity) < 0.02) {
+        return;
       }
-
       rafId = window.requestAnimationFrame(step);
     };
 
     rafId = window.requestAnimationFrame(step);
     return () => window.cancelAnimationFrame(rafId);
-  }, [ready, lifting, reducedMotion, dismissed]);
+  }, [ready, reducedMotion, dismissed]);
 
-  // 3-beat exit sequence matching reference handover
+  // Split-horizon shutter exit sequence:
+  // 1) Ring & telemetry settle at 100%
+  // 2) Core emblem clears while triggering Hero 3D entrance
+  // 3) Upper & lower obsidian shutters part away from the center sapphire horizon line
   useEffect(() => {
     if (reducedMotion) {
       if (!handedOverRef.current) {
@@ -89,79 +78,151 @@ export function HeroLoadingVeil({ ready, onHandover }: HeroLoadingVeilProps) {
 
     if (!ready) return;
 
-    setClearing(true);
-    const liftTimer = window.setTimeout(() => {
+    const clearTimer = window.setTimeout(() => setClearing(true), 240);
+    const splitTimer = window.setTimeout(() => {
       if (!handedOverRef.current) {
         handedOverRef.current = true;
         onHandover();
       }
-      setLifting(true);
-    }, 670);
+      setSplitting(true);
+    }, 560);
 
-    const safetyRemoveTimer = window.setTimeout(() => {
+    const removeTimer = window.setTimeout(() => {
       setDismissed(true);
-    }, 3000);
+    }, 1450);
 
     return () => {
-      window.clearTimeout(liftTimer);
-      window.clearTimeout(safetyRemoveTimer);
+      window.clearTimeout(clearTimer);
+      window.clearTimeout(splitTimer);
+      window.clearTimeout(removeTimer);
     };
   }, [ready, reducedMotion, onHandover]);
 
   if (dismissed) return null;
 
+  const pct = Math.min(100, Math.max(0, Math.round(progress * 100)));
+  const dashOffset = OUTER_CIRCUMFERENCE * (1 - progress);
+  const arcSpinDeg = (progress * 210).toFixed(1);
+
   return (
     <div
       role="status"
       aria-label={ready ? 'Loaded portfolio scene' : 'Loading interactive portfolio'}
-      style={{
-        opacity: veilOpacity,
-        pointerEvents: ready ? 'none' : 'auto',
-      }}
-      className="hero-cool-stage fixed inset-0 z-[500] flex flex-col items-center justify-center"
+      style={{ pointerEvents: ready ? 'none' : 'auto' }}
+      className="fixed inset-0 z-[500] overflow-hidden"
     >
+      {/* Upper Split Obsidian Shutter */}
       <div
-        className="flex flex-col items-center transition-[opacity,transform] duration-300"
+        aria-hidden="true"
         style={{
-          opacity: clearing ? 0 : 1,
-          transform: clearing ? 'translateY(-0.75rem)' : 'translateY(0)',
-          transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          transform: splitting ? 'translateY(-102%)' : 'translateY(0%)',
+          transition: 'transform 760ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
+        className="hero-cool-stage absolute inset-x-0 top-0 h-1/2 border-b border-white/10 will-change-transform"
+      />
+
+      {/* Lower Split Obsidian Shutter */}
+      <div
+        aria-hidden="true"
+        style={{
+          transform: splitting ? 'translateY(102%)' : 'translateY(0%)',
+          transition: 'transform 760ms cubic-bezier(0.22, 1, 0.36, 1)',
+        }}
+        className="hero-cool-stage absolute inset-x-0 bottom-0 h-1/2 border-t border-white/10 will-change-transform"
+      />
+
+      {/* Center Sapphire Horizon Filament Expanding Outward */}
+      <div
+        aria-hidden="true"
+        style={{
+          opacity: splitting ? 0 : clearing ? 0.9 : 0.65,
+          transition: 'opacity 380ms cubic-bezier(0.22, 1, 0.36, 1)',
+        }}
+        className="pointer-events-none absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-white/10"
       >
         <div
-          className="relative h-[8.5rem] w-[7.2rem]"
-          style={{
-            maskImage: 'url(/assets/hero/helmet-mask.png)',
-            WebkitMaskImage: 'url(/assets/hero/helmet-mask.png)',
-            maskSize: 'contain',
-            WebkitMaskSize: 'contain',
-            maskRepeat: 'no-repeat',
-            WebkitMaskRepeat: 'no-repeat',
-            maskPosition: 'center',
-            WebkitMaskPosition: 'center',
-          }}
-        >
-          <div className="absolute inset-0 bg-carbon-ink/12" />
-          <div
-            className="absolute inset-0 origin-top bg-carbon-ink"
-            style={{ transform: `scaleY(${progress})` }}
-          />
-        </div>
-
-        <p className="mt-7 font-mono text-sm font-medium text-carbon-ink">
-          Manoj Dhunuku
-        </p>
+          className="h-full w-full origin-center bg-blazer"
+          style={{ transform: `scaleX(${progress.toFixed(4)})` }}
+        />
       </div>
 
-      {/* 4px progress bar along the bottom edge */}
+      {/* Centered Orbital Monogram Crest & Live Telemetry */}
       <div
-        className="fixed inset-x-0 bottom-0 h-1 bg-white/10 transition-opacity duration-300"
-        style={{ opacity: clearing ? 0 : 1 }}
+        style={{
+          opacity: clearing ? 0 : 1,
+          transform: clearing ? 'scale(0.94) translateY(-10px)' : 'scale(1) translateY(0)',
+          transition:
+            'opacity 340ms cubic-bezier(0.22, 1, 0.36, 1), transform 380ms cubic-bezier(0.22, 1, 0.36, 1)',
+        }}
+        className="relative z-10 flex h-full w-full flex-col items-center justify-center px-6"
       >
-        <div
-          className="h-full origin-left bg-blazer"
-          style={{ transform: `scaleX(${progress})` }}
-        />
+        <div className="relative flex h-32 w-32 items-center justify-center sm:h-36 sm:w-36">
+          <svg
+            viewBox="0 0 120 120"
+            className="h-full w-full"
+            fill="none"
+            aria-hidden="true"
+          >
+            {/* Outer Precision Track */}
+            <circle
+              cx="60"
+              cy="60"
+              r="52"
+              stroke="currentColor"
+              strokeOpacity="0.12"
+              strokeWidth="1.2"
+              className="text-carbon-ink"
+            />
+            {/* Dynamic Progress Arc */}
+            <circle
+              cx="60"
+              cy="60"
+              r="52"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeDasharray={OUTER_CIRCUMFERENCE}
+              strokeDashoffset={dashOffset}
+              transform="rotate(-90 60 60)"
+              className="text-blazer"
+            />
+            {/* Counter-Rotating Dashed Instrument Ring */}
+            <circle
+              cx="60"
+              cy="60"
+              r="40"
+              stroke="currentColor"
+              strokeOpacity="0.4"
+              strokeWidth="1"
+              strokeDasharray="6 10"
+              transform={`rotate(${arcSpinDeg} 60 60)`}
+              className="text-carbon-ink"
+            />
+          </svg>
+
+          {/* Editorial Monogram Mark inside Orbital Crest */}
+          <span
+            className="absolute text-3xl font-medium tracking-tight text-carbon-ink sm:text-4xl"
+            style={{ fontFamily: 'var(--font-editorial)' }}
+          >
+            MD
+          </span>
+        </div>
+
+        <p
+          className="mt-5 text-xl font-medium tracking-tight text-carbon-ink sm:text-2xl"
+          style={{ fontFamily: 'var(--font-editorial)' }}
+        >
+          Manoj Dhunuku
+        </p>
+
+        <div className="mt-2.5 flex items-center gap-3 font-mono text-xs text-carbon-secondary">
+          <span>Full Stack &amp; AI Developer</span>
+          <span aria-hidden="true" className="text-blazer">/</span>
+          <span className="min-w-[3.2ch] text-right font-semibold tabular-nums text-blazer">
+            {String(pct).padStart(2, '0')}%
+          </span>
+        </div>
       </div>
     </div>
   );

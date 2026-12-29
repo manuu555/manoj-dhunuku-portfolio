@@ -20,7 +20,7 @@ export const PERSONAL_INFO = {
   "cgpa": "8.2/10",
   "intermediate": "87.9%",
   "ssc": "98%",
-  "summary": "B.Tech Computer Science student (2027) building responsive React interfaces, RESTful Node.js backends, and practical AI-powered applications with clean architecture and real deployment discipline."
+  "summary": "B.Tech Computer Science student (2027) with hands-on experience in full-stack web development through an internship and practical projects. Skilled in JavaScript, React.js, Node.js, Express.js, Python, SQL and MongoDB."
 };
 
 export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
@@ -32,11 +32,11 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
   "phone": "+91 9866693477",
   "university": "Dr. M.G.R. Educational and Research Institute",
   "cgpa": "8.2/10",
-  "summary": "B.Tech Computer Science student (2027) building responsive React interfaces, RESTful Node.js backends, and practical AI-powered applications with clean architecture and real deployment discipline.",
+  "summary": "B.Tech Computer Science student (2027) with hands-on experience in full-stack web development through an internship and practical projects. Skilled in JavaScript, React.js, Node.js, Express.js, Python, SQL and MongoDB.",
   "githubUrl": "https://github.com/manuu555",
   "linkedinUrl": "https://www.linkedin.com/in/manoj-dhunuku",
   "contactEndpoint": "",
-  "resumePdfUrl": "/Dhunuku_Manoj_Resume.pdf"
+  "resumePdfUrl": "/Dhunuku_Manoj_Resume.pdf?v=20261229"
 };
 
 export const DEFAULT_PROJECTS: ProjectItem[] = [
@@ -152,25 +152,23 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
   {
     "id": "personal-developer-portfolio",
     "title": "Personal Developer Portfolio",
-    "subtitle": "Interactive 3D Engineering Showcase",
+    "subtitle": "3D Web Application",
     "category": "3D Web",
-    "status": "Active Build",
-    "description": "An interactive 3D developer portfolio built with native Three.js shaders, planar reflections, GPU particles, GSAP ScrollTrigger, Framer Motion, and a Hairline isometric architecture diagram.",
+    "status": "Completed",
+    "description": "A responsive, interactive developer portfolio featuring Three.js 3D scenes, project category filtering, interactive detail modals, client-side routing (/resume), contact workflows, and automated Vercel CI/CD deploys.",
     "techStack": [
       "React.js",
       "TypeScript",
-      "Three.js",
-      "GSAP",
-      "Framer Motion",
-      "Tailwind CSS"
+      "Tailwind CSS",
+      "Three.js"
     ],
     "features": [
-      "Interactive Three.js WebGL portrait and helmet visor shader with normal-map relighting and curved 3D showcase screens",
-      "Custom Hairline pointer-reactive isometric full-stack layer explorer and planar-reflective 3D exhibits",
-      "Dynamic project filtering, interactive modal preview, and dedicated print-ready resume page"
+      "Responsive Three.js 3D visuals built with React.js, TypeScript, and Tailwind CSS",
+      "Category filtering, detail modals, client-side routing (/resume), and contact form workflow",
+      "Deployed on Vercel with SPA routing and automated CI/CD builds synced from GitHub"
     ],
-    "liveUrl": "",
-    "githubUrl": "",
+    "liveUrl": "https://manoj-dhunuku-portfolio.vercel.app",
+    "githubUrl": "https://github.com/manuu555/manoj-dhunuku-portfolio",
     "screenshotUrl": "",
     "previewVariant": "portfolio",
     "featured": true,
@@ -182,108 +180,103 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'frontend',
     label: 'Frontend',
-    summary: 'Component architecture, responsive systems, and interactive interfaces.',
+    summary: 'Responsive user interfaces, reusable React components, and structured CSS layouts.',
     items: [
       {
         name: 'React.js',
-        role: 'UI Architecture',
-        context: '10+ reusable components built in internship & SaaS projects',
-      },
-      {
-        name: 'TypeScript',
-        role: 'Type-Safe Engineering',
-        context: 'Strict interfaces across client state and API contracts',
-      },
-      {
-        name: 'JavaScript',
-        role: 'Core Web Runtime',
-        context: 'ES2022+, async workflows, DOM & storage management',
+        role: 'UI Components',
+        context: 'Developed 10+ reusable components for an AI Resume Builder platform, cutting duplicate code by 30%.',
       },
       {
         name: 'HTML5 & CSS3',
-        role: 'Semantic Layout',
-        context: 'Accessible markup, Grid/Flexbox, responsive media queries',
+        role: 'Responsive Layouts',
+        context: 'Built clean cross-device pages using semantic markup, Flexbox, Grid, and media queries.',
       },
       {
-        name: 'Tailwind & Bootstrap',
-        role: 'Design Systems',
-        context: 'Tokenized utility styling & mobile-first interfaces',
+        name: 'Bootstrap & Tailwind',
+        role: 'UI Styling',
+        context: 'Styled responsive dashboards and mobile-first views cleanly across screens.',
+      },
+      {
+        name: 'TypeScript & JS',
+        role: 'Application Logic',
+        context: 'Handled state management, client routing, form validation, and async API calls.',
       },
     ],
   },
   {
     id: 'backend',
     label: 'Backend',
-    summary: 'RESTful service design, authentication, and AI API integration.',
+    summary: 'RESTful server endpoints, authentication systems, and Python computer vision pipelines.',
     items: [
       {
         name: 'Node.js & Express.js',
-        role: 'API Runtime',
-        context: 'Modular routes, middleware, and server-side business logic',
-      },
-      {
-        name: 'Python',
-        role: 'Data & Vision ML',
-        context: 'ViT & CLIP pipelines, scripting, and data analytics',
+        role: 'Server & Routing',
+        context: 'Built structured Express routes, API controllers, and server-side request validation.',
       },
       {
         name: 'REST APIs',
-        role: 'Service Integration',
-        context: 'Frontend-to-backend integration, Groq LLM & Razorpay APIs',
+        role: 'Data Integration',
+        context: 'Connected React frontends to backend endpoints, Groq API, and Razorpay checkout flows.',
       },
       {
-        name: 'Auth & Security',
-        role: 'JWT & RBAC',
-        context: 'Role-based access control and bcrypt password hashing',
+        name: 'Python',
+        role: 'ML & Data Analytics',
+        context: 'Trained Vision Transformer (85% accuracy) and CLIP models for food image calorie estimation.',
+      },
+      {
+        name: 'JWT & RBAC Auth',
+        role: 'Security',
+        context: 'Implemented JWT sessions, bcrypt password hashing, and role-based admin access.',
       },
       {
         name: 'Java',
-        role: 'Core CS Language',
-        context: 'Object-oriented design & algorithmic problem solving',
+        role: 'Core CS',
+        context: 'Object-oriented programming, data structures, and algorithmic problem solving.',
       },
     ],
   },
   {
     id: 'database',
     label: 'Database',
-    summary: 'Relational schemas and document-oriented persistence.',
+    summary: 'Document collections in MongoDB alongside relational schemas and queries in MySQL.',
     items: [
       {
         name: 'MongoDB',
-        role: 'Document Store',
-        context: 'Flexible SaaS schemas for templates, users, and application data',
+        role: 'NoSQL Database',
+        context: 'Stored user profiles, saved applications, and 16 configurable resume templates.',
       },
       {
         name: 'SQL & MySQL',
-        role: 'Relational Databases',
-        context: 'Structured queries, normalization, joins, and DBMS foundations',
+        role: 'Relational DBMS',
+        context: 'Wrote structured SQL queries, normalized tables, joins, and database relationships.',
       },
     ],
   },
   {
     id: 'tools',
     label: 'Tools',
-    summary: 'Version control, API verification, cloud delivery, and core CS.',
+    summary: 'Daily Git workflows, API debugging in Postman, Agile sprints, and cloud hosting.',
     items: [
       {
         name: 'Git & GitHub',
         role: 'Version Control & CI/CD',
-        context: 'Branch workflows and automated GitHub Actions pipelines',
+        context: 'Managed branches, commits, pull requests, and automated GitHub Actions workflows.',
       },
       {
-        name: 'Postman',
-        role: 'API Testing',
-        context: 'Endpoint verification, payload debugging, and auth inspection',
+        name: 'Postman & VS Code',
+        role: 'Testing & Debugging',
+        context: 'Verified API endpoints, headers, and TypeScript types cleanly during development.',
       },
       {
-        name: 'VS Code',
-        role: 'Development IDE',
-        context: 'TypeScript diagnostics, debugging, and workspace tooling',
+        name: 'SDLC & Agile',
+        role: 'Delivery Process',
+        context: 'Collaborated in remote sprints to ship tested features and UI improvements on schedule.',
       },
       {
-        name: 'AWS EC2 & S3',
-        role: 'Cloud Deployment',
-        context: 'Application hosting and static asset delivery',
+        name: 'AWS EC2 & Vercel',
+        role: 'Deployment',
+        context: 'Deployed SaaS workloads on AWS EC2/S3 and responsive frontend builds on Vercel.',
       },
     ],
   },
