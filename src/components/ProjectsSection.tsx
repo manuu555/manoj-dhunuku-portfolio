@@ -385,7 +385,7 @@ export function ProjectsSection() {
     >
       <div
         ref={stickyRef}
-        className="sticky top-0 flex min-h-dvh flex-col justify-between pb-2.5 pt-14 sm:pb-5 sm:pt-18 lg:pb-6 lg:pt-18"
+        className="sticky top-0 flex min-h-dvh flex-col justify-between pb-2.5 pt-18 sm:pb-5 sm:pt-18 lg:pb-6 lg:pt-18"
       >
         {/* Top 3-Part Cinema Header with Animated Segmented Filter Dock */}
         <div className="container-shell relative z-30 flex flex-wrap items-center justify-between gap-4">

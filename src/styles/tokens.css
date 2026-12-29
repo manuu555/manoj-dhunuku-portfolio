@@ -273,14 +273,14 @@
   --about-arch-portal-bot: rgba(22, 34, 58, 0.68);
   --about-arch-portal-rim: rgba(255, 255, 255, 0.18);
 
-  /* Unified Obsidian & Quiet Sapphire Studio Journey Stage tokens */
-  --blazer-stage-top: #07080c;
-  --blazer-stage-mid: #0a0d15;
-  --blazer-stage-bot: #07090e;
-  --blazer-stage-glow: rgba(132, 175, 229, 0.11);
-  --blazer-card-glass: rgba(16, 20, 29, 0.74);
-  --blazer-card-rim: rgba(255, 255, 255, 0.11);
-  --blazer-card-subrim: rgba(132, 175, 229, 0.14);
+  /* Editorial Soft Ice-Mist & Elevated Alabaster Sheet Journey Stage tokens (#timeline) */
+  --blazer-stage-top: #e8eef7;
+  --blazer-stage-mid: #edf2fa;
+  --blazer-stage-bot: #f4f7fc;
+  --blazer-stage-glow: rgba(47, 102, 184, 0.08);
+  --blazer-card-glass: #fcfdfe;
+  --blazer-card-rim: rgba(17, 21, 34, 0.11);
+  --blazer-card-subrim: rgba(255, 255, 255, 0.92);
   --exhibit-shard-edge: rgba(132, 175, 229, 0.24);
   --exhibit-shard-face: #0b0e16;
   --crack-bolt-core: #ffffff;

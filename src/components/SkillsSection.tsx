@@ -227,7 +227,7 @@ export function SkillsSection() {
       crackTargetsRef.current.open = openNow;
 
       if (contentStageRef.current) {
-        const sc = runway <= 0 ? 0.97 + scaleProgress * 0.03 : 0.94 + scaleProgress * 0.06;
+        const sc = runway <= 0 ? 0.98 + scaleProgress * 0.02 : 0.96 + scaleProgress * 0.04;
         contentStageRef.current.style.transform = `scale(${sc.toFixed(4)})`;
       }
 
@@ -346,7 +346,7 @@ export function SkillsSection() {
     >
       <div
         ref={stickyRef}
-        className="sticky top-0 flex min-h-dvh flex-col justify-start overflow-x-clip pb-3 pt-14 sm:pb-6 sm:pt-18 lg:justify-center lg:pb-10 lg:pt-18"
+        className="sticky top-0 flex min-h-dvh flex-col justify-start overflow-x-clip pb-3 pt-20 sm:pb-6 sm:pt-22 lg:justify-center lg:pb-10 lg:pt-22"
       >
         {/* Scroll-Scrubbed Top-to-Bottom Thunderbolt Reveal pinned to visible viewport */}
         {!reducedMotion && (
@@ -369,10 +369,10 @@ export function SkillsSection() {
         />
 
         <div ref={shakeWrapperRef} className="will-change-transform">
-          <div ref={contentStageRef} className="container-shell relative z-10 will-change-transform">
-            <SectionMarker index="03" label="Capabilities" tone="slate" className="!mb-2 sm:!mb-4" />
+          <div ref={contentStageRef} className="container-shell relative z-10 origin-center will-change-transform">
+            <SectionMarker index="03" label="Capabilities" tone="slate" className="!mb-1.5 sm:!mb-4" />
 
-            <div className="mt-1 grid grid-cols-1 items-center gap-2.5 sm:mt-4 sm:gap-6 lg:grid-cols-12 lg:gap-10">
+            <div className="mt-1 grid grid-cols-1 items-center gap-2 sm:mt-4 sm:gap-6 lg:grid-cols-12 lg:gap-10">
               {/* Left / Center: Interactive 3D Artifact Gallery Stage */}
               <div className="relative lg:col-span-7">
                 <MuseumExhibit3D
@@ -383,7 +383,7 @@ export function SkillsSection() {
                 />
 
                 {/* Bottom Stage Counter + Drag-to-Rotate + Replay Crack */}
-                <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2 font-mono text-xs text-slate-secondary sm:mt-2 sm:gap-3 sm:pt-3">
+                <div className="mt-1 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-1.5 font-mono text-xs text-slate-secondary sm:mt-2 sm:gap-3 sm:pt-3">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-blazer">{exhibitNumber}</span>
                     <span aria-hidden="true">/</span>
@@ -422,7 +422,7 @@ export function SkillsSection() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
                       transition={{ duration: reducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-                      className="space-y-2.5 sm:space-y-5 lg:space-y-6"
+                      className="space-y-2 sm:space-y-5 lg:space-y-6"
                     >
                       <div>
                         <p className="font-mono text-[11px] text-blazer sm:text-xs">{subtitleLabel}</p>
@@ -430,17 +430,15 @@ export function SkillsSection() {
                           className="mt-0.5 text-slate-ink sm:mt-2"
                           style={{
                             fontFamily: 'var(--font-editorial)',
-                            fontSize: 'clamp(1.6rem, 4.4vw, 3.5rem)',
-                            lineHeight: 0.98,
+                            fontSize: 'clamp(1.5rem, 4.4vw, 3.5rem)',
+                            lineHeight: 1.0,
                             letterSpacing: '-0.02em',
                             fontWeight: 500,
                           }}
                         >
-                          The Tech
-                          <br />
-                          Exhibition
+                          The Tech<br className="hidden sm:block" /> Exhibition
                         </h2>
-                        <p className="mt-1.5 line-clamp-2 max-w-[44ch] text-[11px] leading-snug text-exhibit-dim sm:mt-3 sm:line-clamp-none sm:text-sm sm:leading-relaxed">
+                        <p className="mt-1 line-clamp-1 max-w-[44ch] text-[11px] leading-snug text-exhibit-dim sm:mt-3 sm:line-clamp-none sm:text-sm sm:leading-relaxed">
                           {activeGroup.summary} Select any small exhibit card below to rotate
                           and inspect individual technologies in detail.
                         </p>
@@ -452,9 +450,9 @@ export function SkillsSection() {
                           type="button"
                           strength={0.25}
                           onClick={() => setInspectMode(true)}
-                          className="hero-ivory-cta group inline-flex min-h-[38px] items-center gap-2.5 whitespace-nowrap rounded-full p-1 pr-4 text-xs font-medium sm:min-h-[44px] sm:gap-3 sm:p-1.5 sm:pr-5"
+                          className="hero-ivory-cta group inline-flex min-h-[36px] items-center gap-2 whitespace-nowrap rounded-full p-1 pr-3.5 text-xs font-medium sm:min-h-[44px] sm:gap-3 sm:p-1.5 sm:pr-5"
                         >
-                          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-hero-sky text-blazer transition-transform duration-300 group-hover:rotate-90 sm:h-8 sm:w-8">
+                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-hero-sky text-blazer transition-transform duration-300 group-hover:rotate-90 sm:h-8 sm:w-8">
                             <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={1.8} />
                           </span>
                           <span>Inspect {activeGroup.label}</span>
@@ -462,8 +460,8 @@ export function SkillsSection() {
                       </div>
 
                       {/* 4 Small Frosted Glass Artifact Toggle Cards */}
-                      <div className="border-t border-white/10 pt-2 sm:pt-5">
-                        <p className="mb-1.5 font-mono text-[10px] text-blazer sm:mb-3 sm:text-[11px]">
+                      <div className="border-t border-white/10 pt-1.5 sm:pt-5">
+                        <p className="mb-1 font-mono text-[10px] text-blazer sm:mb-3 sm:text-[11px]">
                           Explore the collection
                         </p>
                         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 sm:gap-2.5 lg:grid-cols-2">
@@ -480,14 +478,14 @@ export function SkillsSection() {
                                 }}
                                 onClick={() => selectExhibit(id, true)}
                                 aria-pressed={active}
-                                className={`group flex items-center gap-2.5 rounded-xl border px-2.5 py-2 text-left transition-[border-color,background-color,transform] duration-250 hover:-translate-y-0.5 sm:gap-3 sm:px-3 sm:py-2.5 ${
+                                className={`group flex items-center gap-2 rounded-xl border px-2.5 py-1.5 text-left transition-[border-color,background-color,transform] duration-250 hover:-translate-y-0.5 sm:gap-3 sm:px-3 sm:py-2.5 ${
                                   active
                                     ? 'border-blazer/70 bg-blazer/15 text-slate-ink'
                                     : 'border-white/12 bg-white/[0.03] text-slate-secondary hover:border-blazer/45 hover:text-slate-ink'
                                 }`}
                               >
                                 <span
-                                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 sm:h-10 sm:w-10 ${
+                                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 sm:h-10 sm:w-10 ${
                                     active
                                       ? 'bg-blazer/20 text-blazer'
                                       : 'bg-white/[0.05] text-blazer/85 group-hover:text-blazer'

@@ -292,23 +292,17 @@
 }
 
 .journey-blazer-stage {
-  background-color: var(--blazer-stage-top);
+  background-color: var(--blazer-stage-mid);
   background-image:
-    radial-gradient(ellipse 68% 46% at var(--jx, 24%) var(--jy, 22%), var(--blazer-stage-glow) 0%, transparent 66%),
-    radial-gradient(ellipse 56% 40% at 82% 76%, var(--studio-ice-wash) 0%, transparent 64%),
+    radial-gradient(ellipse 68% 46% at var(--jx, 24%) var(--jy, 22%), var(--blazer-stage-glow) 0%, transparent 68%),
     linear-gradient(180deg, var(--blazer-stage-top) 0%, var(--blazer-stage-mid) 52%, var(--blazer-stage-bot) 100%);
-  color: var(--color-slate-ink);
+  color: var(--color-ink);
 }
 
 .journey-blazer-card {
-  background: linear-gradient(155deg,
-      var(--contact-glass-top) 0%,
-      var(--blazer-card-glass) 58%,
-      var(--contact-glass-bot) 100%);
-  color: var(--color-slate-ink);
+  background-color: var(--blazer-card-glass);
+  color: var(--color-ink);
   border: 1px solid var(--blazer-card-rim);
-  box-shadow: inset 0 1px 0 var(--blazer-card-subrim);
-  backdrop-filter: blur(18px);
 }
 
 .gold-ticket-card {
@@ -531,7 +525,7 @@
 .about-arch-portal {
   background-color: var(--about-arch-portal-top);
   background-image:
-    radial-gradient(ellipse 90% 60% at 50% 18%, var(--blazer-stage-glow) 0%, transparent 65%),
+    radial-gradient(ellipse 90% 60% at 50% 18%, var(--contact-beam-core) 0%, transparent 65%),
     linear-gradient(178deg, var(--about-arch-portal-top) 0%, var(--about-arch-portal-bot) 100%);
   border: 1px solid var(--about-arch-portal-rim);
 }

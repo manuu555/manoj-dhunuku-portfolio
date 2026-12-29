@@ -62,7 +62,7 @@ export function CursorAmbientCanvas() {
     let idleFrames = 0;
 
     const isDarkUnder = (y: number): boolean => {
-      const darkIds = ['hero', 'projects', 'skills', 'timeline', 'contact'];
+      const darkIds = ['hero', 'projects', 'skills', 'contact'];
       for (const id of darkIds) {
         const el = document.getElementById(id);
         if (!el) continue;

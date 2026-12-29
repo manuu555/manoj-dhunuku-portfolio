@@ -229,7 +229,9 @@ export function MuseumExhibit3D({
     const updateSize = () => {
       const w = container.clientWidth || 420;
       const h = container.clientHeight || 420;
-      camera.aspect = w / Math.max(1, h);
+      const aspect = w / Math.max(1, h);
+      camera.fov = aspect > 1.55 ? Math.min(48, 36 + (aspect - 1.55) * 12) : 36;
+      camera.aspect = aspect;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
       pipeline.resize(w, h);
@@ -389,9 +391,9 @@ export function MuseumExhibit3D({
     <div
       ref={containerRef}
       data-cursor="3d"
-      className="relative h-[clamp(145px,23dvh,205px)] w-full overflow-hidden rounded-2xl sm:h-[clamp(210px,33dvh,290px)] lg:h-[clamp(260px,46dvh,430px)]"
+      className="relative h-[clamp(144px,22dvh,188px)] w-full overflow-hidden rounded-2xl sm:h-[clamp(210px,33dvh,290px)] lg:h-[clamp(260px,46dvh,430px)]"
       style={{
-        maskImage: 'radial-gradient(ellipse 88% 88% at 50% 50%, black 66%, transparent 99%)',
+        maskImage: 'radial-gradient(ellipse 96% 94% at 50% 50%, black 76%, transparent 100%)',
       }}
     >
       <canvas

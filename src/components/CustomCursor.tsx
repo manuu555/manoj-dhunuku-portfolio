@@ -25,7 +25,7 @@ export function CustomCursor() {
   useEffect(() => {
     if (!enabled) return;
 
-    const DARK_SECTIONS = ['hero', 'projects', 'skills', 'timeline', 'contact'];
+    const DARK_SECTIONS = ['hero', 'projects', 'skills', 'contact'];
     const isDarkUnder = (y: number): boolean => {
       for (const id of DARK_SECTIONS) {
         const el = document.getElementById(id);
