@@ -84,6 +84,10 @@ export function SkillsSection() {
   const [activeExhibit, setActiveExhibit] = useState<ExhibitId>('frontend');
   const [inspectMode, setInspectMode] = useState(false);
   const [focusedSkillIdx, setFocusedSkillIdx] = useState(0);
+  const inspectModeRef = useRef(false);
+  useEffect(() => {
+    inspectModeRef.current = inspectMode;
+  }, [inspectMode]);
 
   const crackTargetsRef = useRef<ScrollFractureTargets>({
     grow: reducedMotion ? 1 : 0,
@@ -116,10 +120,12 @@ export function SkillsSection() {
       stickyEl.style.position = '';
       stickyEl.style.top = '';
       const stickyH = stickyEl.offsetHeight || vh;
-      const canStick = window.innerWidth >= 1024 && stickyH <= vh - 8;
+      const scrollH = stickyEl.scrollHeight || stickyH;
+      const canStick =
+        stickyH <= Math.ceil(vh) + 16 && scrollH <= Math.ceil(vh) + 16;
 
       if (canStick) {
-        const runway = Math.round(Math.max(540, Math.min(820, vh * 0.92)));
+        const runway = Math.round(Math.max(520, Math.min(820, vh * 0.92)));
         runwayRef.current = runway;
         safeTopRef.current = 0;
         sectionEl.style.minHeight = `${stickyH + runway}px`;
@@ -169,8 +175,14 @@ export function SkillsSection() {
       let openNow = false;
       let scaleProgress = 1;
 
-      if (runway <= 0) {
-        // Mobile & portrait tablet natural flow (prevents negative sticky top cutting off section above)
+      if (inspectModeRef.current) {
+        grow = 1;
+        split = 1;
+        flash = 0;
+        openNow = true;
+        scaleProgress = 1;
+      } else if (runway <= 0) {
+        // Fallback natural scroll flow for extra-short screens so header & bottom stay reachable
         const entrySpan = Math.max(180, vh * 0.72);
         const pMobile = Math.min(1, Math.max(0, (vh * 0.9 - rect.top) / entrySpan));
         const deltaMobile = Math.abs(pMobile - lastP);
@@ -224,6 +236,7 @@ export function SkillsSection() {
         setIsOpen(true);
         setCrackEpoch((c) => c + 1);
       } else if (
+        !inspectModeRef.current &&
         (runway <= 0 ? rect.top > vh * 0.38 : crackTargetsRef.current.split < 0.86) &&
         isOpenRef.current
       ) {
@@ -333,7 +346,7 @@ export function SkillsSection() {
     >
       <div
         ref={stickyRef}
-        className="sticky top-0 flex min-h-dvh flex-col justify-start overflow-x-clip pb-14 pt-20 sm:pb-16 sm:pt-24 lg:justify-center lg:py-20"
+        className="sticky top-0 flex min-h-dvh flex-col justify-start overflow-x-clip pb-6 pt-16 sm:pb-10 sm:pt-20 lg:justify-center lg:py-16"
       >
         {/* Scroll-Scrubbed Top-to-Bottom Thunderbolt Reveal pinned to visible viewport */}
         {!reducedMotion && (
@@ -359,7 +372,7 @@ export function SkillsSection() {
           <div ref={contentStageRef} className="container-shell relative z-10 will-change-transform">
             <SectionMarker index="03" label="Capabilities" tone="brass" />
 
-            <div className="mt-4 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="mt-2 grid grid-cols-1 items-center gap-4 sm:mt-4 sm:gap-6 lg:grid-cols-12 lg:gap-10">
               {/* Left / Center: Interactive 3D Artifact Gallery Stage */}
               <div className="relative lg:col-span-7">
                 <MuseumExhibit3D
@@ -409,15 +422,15 @@ export function SkillsSection() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
                       transition={{ duration: reducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-                      className="space-y-6"
+                      className="space-y-3.5 sm:space-y-5 lg:space-y-6"
                     >
                       <div>
                         <p className="font-mono text-xs text-brass">{subtitleLabel}</p>
                         <h2
-                          className="mt-2 text-exhibit-bone"
+                          className="mt-1 text-exhibit-bone sm:mt-2"
                           style={{
                             fontFamily: 'var(--font-editorial)',
-                            fontSize: 'clamp(2.25rem, 3.6vw, 3.5rem)',
+                            fontSize: 'clamp(1.9rem, 4.8vw, 3.5rem)',
                             lineHeight: 0.98,
                             letterSpacing: '-0.02em',
                             fontWeight: 500,
@@ -427,7 +440,7 @@ export function SkillsSection() {
                           <br />
                           Exhibition
                         </h2>
-                        <p className="mt-3 max-w-[44ch] text-sm leading-relaxed text-exhibit-dim">
+                        <p className="mt-2 line-clamp-2 max-w-[44ch] text-xs leading-relaxed text-exhibit-dim sm:mt-3 sm:line-clamp-none sm:text-sm">
                           {activeGroup.summary} Select any small exhibit card below to rotate
                           and inspect individual technologies in detail.
                         </p>
@@ -449,11 +462,11 @@ export function SkillsSection() {
                       </div>
 
                       {/* 4 Small Artifact Toggle Cards */}
-                      <div className="border-t border-brass/18 pt-5">
-                        <p className="mb-3 font-mono text-[11px] text-brass">
+                      <div className="border-t border-brass/18 pt-3 sm:pt-5">
+                        <p className="mb-2 font-mono text-[11px] text-brass sm:mb-3">
                           Explore the collection
                         </p>
-                        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-2">
+                        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5 lg:grid-cols-2">
                           {SKILL_GROUPS.map((group) => {
                             const id = group.id as ExhibitId;
                             const active = id === activeExhibit;
