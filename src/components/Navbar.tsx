@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
-import { scrollToSection, startScroll, stopScroll } from '../lib/smoothScroll';
+import { scrollToSection, scrollToY, startScroll, stopScroll } from '../lib/smoothScroll';
 import { usePortfolio } from '../store/PortfolioContext';
 
 const SECTION_LINKS = [
@@ -135,9 +135,16 @@ export function Navbar() {
             <Link
               to="/"
               aria-current={isHome && !hash ? 'page' : undefined}
-              onClick={() => {
+              onClick={(e) => {
                 setMenuOpen(false);
-                if (isHome) scrollToSection('hero');
+                setHoveredId(null);
+                setActiveId('');
+                if (isHome) {
+                  e.preventDefault();
+                  scrollToY(0, 0.95);
+                } else {
+                  window.scrollTo({ top: 0, behavior: 'auto' });
+                }
               }}
               aria-label={`${profile.displayName} home`}
               className="inline-flex shrink-0 items-baseline gap-0.5 text-lg font-medium tracking-tight no-underline"

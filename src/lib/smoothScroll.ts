@@ -61,6 +61,11 @@ export function startScroll(): void {
 }
 
 export function scrollToSection(id: string): void {
+  if (id === 'hero') {
+    scrollToY(0, 1.0);
+    return;
+  }
+
   const el = document.getElementById(id);
   if (!el) return;
 

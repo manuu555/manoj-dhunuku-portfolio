@@ -524,7 +524,7 @@ export function ProjectsSection() {
                   transformStyle: 'preserve-3d',
                   willChange: 'transform',
                 }}
-                className="relative h-[234px] w-full sm:h-[296px] lg:h-[400px]"
+                className="relative h-[256px] w-full sm:h-[318px] lg:h-[410px]"
               >
                 {filtered.map((item, idx) => {
                   const isCenter = idx === clampedActiveIndex;
@@ -582,7 +582,7 @@ export function ProjectsSection() {
                       {/* Crisp Bottom-Pinned Upside-Down Mirror Reflection on Glossy Studio Floor */}
                       <div
                         aria-hidden="true"
-                        className="studio-mirror-clip pointer-events-none relative mt-[2px] h-7 w-full select-none overflow-hidden rounded-xl opacity-40 blur-[0.4px] sm:h-11 lg:h-22"
+                        className="studio-mirror-clip pointer-events-none relative mt-[2px] h-14 w-full select-none overflow-hidden rounded-xl opacity-75 blur-[0.25px] sm:h-18 lg:h-24"
                       >
                         <div
                           style={{

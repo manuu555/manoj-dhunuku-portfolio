@@ -167,7 +167,18 @@
 }
 
 .studio-mirror-clip {
-  mask-image: linear-gradient(to bottom, var(--screen-reflection-mask) 0%, transparent 86%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    var(--screen-reflection-mask) 0%,
+    var(--screen-reflection-mid) 46%,
+    transparent 94%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    var(--screen-reflection-mask) 0%,
+    var(--screen-reflection-mid) 46%,
+    transparent 94%
+  );
 }
 
 .mock-screen-dark {

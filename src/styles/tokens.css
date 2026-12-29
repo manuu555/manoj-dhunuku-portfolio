@@ -191,7 +191,8 @@
   --screen-pearl-bg: #cbd7e8;
   --screen-pearl-panel: #f4f8fd;
   --screen-pearl-ink: #10192b;
-  --screen-reflection-mask: rgba(0, 0, 0, 0.56);
+  --screen-reflection-mask: rgba(0, 0, 0, 0.86);
+  --screen-reflection-mid: rgba(0, 0, 0, 0.38);
 
   /* Museum Exhibition Bronze-Obsidian & Champagne Brass tokens (#skills) */
   --color-brass: #d4b06a;
