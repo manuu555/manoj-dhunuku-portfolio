@@ -108,13 +108,25 @@ export function SkillsSection() {
 
     const measure = () => {
       const vh = window.innerHeight || 820;
+      stickyEl.style.position = '';
+      stickyEl.style.top = '';
       const stickyH = stickyEl.offsetHeight || vh;
-      const safeTop = Math.min(0, vh - stickyH);
-      const runway = Math.round(Math.max(540, Math.min(820, vh * 0.92)));
-      runwayRef.current = runway;
-      safeTopRef.current = safeTop;
-      sectionEl.style.minHeight = `${stickyH + runway}px`;
-      stickyEl.style.top = `${safeTop}px`;
+      const canStick = window.innerWidth >= 1024 && stickyH <= vh - 8;
+
+      if (canStick) {
+        const runway = Math.round(Math.max(540, Math.min(820, vh * 0.92)));
+        runwayRef.current = runway;
+        safeTopRef.current = 0;
+        sectionEl.style.minHeight = `${stickyH + runway}px`;
+        stickyEl.style.position = 'sticky';
+        stickyEl.style.top = '0px';
+      } else {
+        runwayRef.current = 0;
+        safeTopRef.current = 0;
+        sectionEl.style.minHeight = '';
+        stickyEl.style.position = 'relative';
+        stickyEl.style.top = '0px';
+      }
     };
 
     let rafId = 0;
@@ -144,43 +156,61 @@ export function SkillsSection() {
       const rect = sectionEl.getBoundingClientRect();
       const vh = window.innerHeight || 820;
       const safeTop = safeTopRef.current;
-      const runway = Math.max(1, runwayRef.current);
-
-      const p = Math.min(1, Math.max(0, (safeTop - rect.top) / runway));
-      const deltaP = Math.abs(p - lastP);
-      lastP = p;
+      const runway = runwayRef.current;
 
       let grow = 0;
       let split = 0;
       let flash = 0;
+      let openNow = false;
+      let scaleProgress = 1;
 
-      if (rect.top > safeTop) {
-        // Approaching sticky lock: strike vertical bolt top-to-bottom down the closed dark curtain
-        const approach = Math.min(1, Math.max(0, (vh * 0.9 - rect.top) / Math.max(120, vh * 0.9 - safeTop)));
-        grow = Math.min(1, approach * 1.05);
-        split = 0;
-        flash = approach * 0.35;
+      if (runway <= 0) {
+        // Mobile & portrait tablet natural flow (prevents negative sticky top cutting off section above)
+        const entrySpan = Math.max(180, vh * 0.72);
+        const pMobile = Math.min(1, Math.max(0, (vh * 0.9 - rect.top) / entrySpan));
+        const deltaMobile = Math.abs(pMobile - lastP);
+        lastP = pMobile;
+
+        grow = Math.min(1, pMobile / 0.42);
+        split = Math.min(1, Math.max(0, (pMobile - 0.36) / 0.54));
+        const strikePeak = Math.exp(-Math.pow((pMobile - 0.38) / 0.08, 2));
+        flash = strikePeak * 0.75 + deltaMobile * 1.6 * (pMobile < 0.75 ? 1 : 0);
+        openNow = pMobile >= 0.9 || rect.top <= 96;
+        scaleProgress = Math.min(1, pMobile / 0.85);
       } else {
-        // Locked inside runway: brief return-stroke peak flash, then torn jagged halves part outward
-        grow = 1;
-        split = Math.min(1, Math.max(0, (p - 0.08) / 0.86));
-        const strikePeak = Math.exp(-Math.pow((p - 0.1) / 0.06, 2));
-        flash = strikePeak * 0.8 + deltaP * 2.4 * (p < 0.65 ? 1 : 0);
+        const p = Math.min(1, Math.max(0, (safeTop - rect.top) / runway));
+        const deltaP = Math.abs(p - lastP);
+        lastP = p;
 
-        if (p > 0.08 && p < 0.68 && deltaP > 0.002) {
-          shakeDecay = Math.min(0.95, shakeDecay + deltaP * 11 + strikePeak * 0.28);
-          if (!shakeRaf) shakeRaf = window.requestAnimationFrame(applyShake);
+        if (rect.top > safeTop) {
+          // Approaching sticky lock: strike vertical bolt top-to-bottom down the closed dark curtain
+          const approach = Math.min(1, Math.max(0, (vh * 0.9 - rect.top) / Math.max(120, vh * 0.9 - safeTop)));
+          grow = Math.min(1, approach * 1.05);
+          split = 0;
+          flash = approach * 0.35;
+        } else {
+          // Locked inside runway: brief return-stroke peak flash, then torn jagged halves part outward
+          grow = 1;
+          split = Math.min(1, Math.max(0, (p - 0.08) / 0.86));
+          const strikePeak = Math.exp(-Math.pow((p - 0.1) / 0.06, 2));
+          flash = strikePeak * 0.8 + deltaP * 2.4 * (p < 0.65 ? 1 : 0);
+
+          if (p > 0.08 && p < 0.68 && deltaP > 0.002) {
+            shakeDecay = Math.min(0.95, shakeDecay + deltaP * 11 + strikePeak * 0.28);
+            if (!shakeRaf) shakeRaf = window.requestAnimationFrame(applyShake);
+          }
         }
+        openNow = p >= 0.94;
+        scaleProgress = Math.min(1, p / 0.88);
       }
 
-      const openNow = p >= 0.94;
       crackTargetsRef.current.grow = grow;
       crackTargetsRef.current.split = split;
       crackTargetsRef.current.flash = flash;
       crackTargetsRef.current.open = openNow;
 
       if (contentStageRef.current) {
-        const sc = 0.94 + Math.min(1, p / 0.88) * 0.06;
+        const sc = runway <= 0 ? 0.97 + scaleProgress * 0.03 : 0.94 + scaleProgress * 0.06;
         contentStageRef.current.style.transform = `scale(${sc.toFixed(4)})`;
       }
 
@@ -188,7 +218,10 @@ export function SkillsSection() {
         isOpenRef.current = true;
         setIsOpen(true);
         setCrackEpoch((c) => c + 1);
-      } else if (p < 0.86 && isOpenRef.current) {
+      } else if (
+        (runway <= 0 ? rect.top > vh * 0.38 : crackTargetsRef.current.split < 0.86) &&
+        isOpenRef.current
+      ) {
         isOpenRef.current = false;
         setIsOpen(false);
       }
@@ -226,6 +259,10 @@ export function SkillsSection() {
     const sectionEl = sectionRef.current;
     if (!sectionEl) return;
     const sectionPageTop = window.scrollY + sectionEl.getBoundingClientRect().top;
+    if (runwayRef.current <= 0) {
+      scrollToY(Math.max(0, sectionPageTop - 8), 0.75);
+      return;
+    }
     const targetY = sectionPageTop - safeTopRef.current + runwayRef.current * 0.96;
     scrollToY(targetY, 1.35);
   }, []);
@@ -234,6 +271,16 @@ export function SkillsSection() {
     const sectionEl = sectionRef.current;
     if (!sectionEl || reducedMotion) return;
     const sectionPageTop = window.scrollY + sectionEl.getBoundingClientRect().top;
+    const vh = window.innerHeight || 820;
+    if (runwayRef.current <= 0) {
+      const startY = Math.max(0, sectionPageTop - vh * 0.78);
+      const endY = Math.max(0, sectionPageTop);
+      window.scrollTo({ top: startY, behavior: 'auto' });
+      window.setTimeout(() => {
+        scrollToY(endY, 1.15);
+      }, 60);
+      return;
+    }
     const startY = Math.max(0, sectionPageTop - safeTopRef.current);
     const endY = sectionPageTop - safeTopRef.current + runwayRef.current * 0.96;
     window.scrollTo({ top: startY, behavior: 'auto' });
@@ -281,15 +328,19 @@ export function SkillsSection() {
     >
       <div
         ref={stickyRef}
-        className="sticky top-0 flex min-h-dvh flex-col justify-center overflow-hidden py-16 md:py-24"
+        className="sticky top-0 flex min-h-dvh flex-col justify-start overflow-x-clip pb-14 pt-20 sm:pb-16 sm:pt-24 lg:justify-center lg:py-20"
       >
-        {/* Scroll-Scrubbed GLSL Top-to-Bottom Thunderbolt Reveal */}
+        {/* Scroll-Scrubbed Top-to-Bottom Thunderbolt Reveal pinned to visible viewport */}
         {!reducedMotion && (
-          <SkillsCrackOverlay
-            isOpen={isOpen}
-            targetsRef={crackTargetsRef}
-            onSkipReveal={scrollToRevealed}
-          />
+          <div className="pointer-events-none absolute inset-0 z-30">
+            <div className="sticky top-0 h-dvh w-full overflow-hidden">
+              <SkillsCrackOverlay
+                isOpen={isOpen}
+                targetsRef={crackTargetsRef}
+                onSkipReveal={scrollToRevealed}
+              />
+            </div>
+          </div>
         )}
 
         {/* Pointer-Following Volumetric Warm Spotlight */}

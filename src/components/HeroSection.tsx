@@ -48,14 +48,14 @@ export function HeroSection() {
         onHandle={handleMount}
       />
 
-      {/* Responsive fit box for viewports below xl so headline & portrait never collide */}
+      {/* Responsive upper-center fit box below xl so portrait face stays sharp and clear above copy */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[62%] md:h-[70%] xl:hidden"
+        className="pointer-events-none absolute inset-x-0 top-14 z-0 h-[58%] sm:top-16 sm:h-[64%] md:h-[70%] xl:hidden"
       >
         <div
           ref={fitBoxRef}
-          className="absolute inset-x-0 bottom-0 h-[calc(100%-1rem)]"
+          className="absolute inset-0"
         />
       </div>
 
@@ -66,12 +66,12 @@ export function HeroSection() {
       />
       <div
         aria-hidden="true"
-        className="hero-bottom-ramp pointer-events-none absolute inset-x-0 bottom-0 z-10 h-48 md:h-56"
+        className="hero-bottom-ramp pointer-events-none absolute inset-x-0 bottom-0 z-10 h-36 sm:h-44 lg:h-56"
       />
 
       {/* Editorial bottom-anchored foreground matching reference cinema pacing */}
-      <div className="relative z-20 pb-8 pt-6 md:pb-11">
-        <div className="container-shell flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+      <div className="relative z-20 pb-5 pt-4 sm:pb-8 sm:pt-6 md:pb-11">
+        <div className="container-shell flex flex-col justify-between gap-4 sm:gap-6 lg:flex-row lg:items-end lg:gap-8">
           {/* Bottom-Left: Distinct Sapphire AI Highlight + Clean Primary CTA + Free Links */}
           <div className="max-w-[540px]">
             <p className="inline-flex items-center gap-2 text-xs font-medium text-carbon-muted">
@@ -80,10 +80,10 @@ export function HeroSection() {
             </p>
 
             <h1
-              className="mt-3 text-carbon-ink"
+              className="mt-2 text-carbon-ink sm:mt-3"
               style={{
                 fontFamily: 'var(--font-editorial)',
-                fontSize: 'clamp(2.55rem, 4vw, 4.25rem)',
+                fontSize: 'clamp(2.15rem, 6.8vw, 4.25rem)',
                 lineHeight: 1.03,
                 letterSpacing: '-0.025em',
                 fontWeight: 500,
@@ -96,14 +96,14 @@ export function HeroSection() {
             </h1>
 
             {/* Single Signature Pill CTA + Clean Free Icon Text Links */}
-            <div className="mt-6 flex flex-col items-start gap-4">
+            <div className="mt-4 flex flex-col items-start gap-3 sm:mt-6 sm:gap-4">
               <a
                 href="#projects"
                 onClick={(e) => {
                   e.preventDefault();
                   scrollToSection('projects');
                 }}
-                className="hero-ivory-cta group inline-flex h-12 items-center gap-3 whitespace-nowrap rounded-full p-1.5 pr-6 text-sm font-medium no-underline"
+                className="hero-ivory-cta group inline-flex h-11 items-center gap-3 whitespace-nowrap rounded-full p-1 pr-5 text-sm font-medium no-underline sm:h-12 sm:p-1.5 sm:pr-6"
               >
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-carbon text-carbon-ink transition-transform duration-200 group-hover:translate-x-0.5">
                   <ArrowRight className="h-4 w-4" strokeWidth={1.7} />
@@ -111,7 +111,7 @@ export function HeroSection() {
                 <span>See my work</span>
               </a>
 
-              <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-carbon-secondary">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-carbon-secondary sm:gap-5">
                 <a
                   href={resumeHref}
                   download="Dhunuku_Manoj_Resume.pdf"
@@ -192,19 +192,19 @@ export function HeroSection() {
           </div>
 
           {/* Bottom-Right: Quote + Artisanal Signature Flourish & Name Lockup */}
-          <div className="max-w-[29ch] lg:pb-1 lg:text-right">
-            <p className="text-[13px] leading-relaxed text-carbon-muted md:text-sm">
+          <div className="max-w-[30ch] lg:pb-1 lg:text-right">
+            <p className="hidden text-[13px] leading-relaxed text-carbon-muted sm:block md:text-sm">
               I craft{' '}
               <span className="font-medium text-carbon-ink">calm web software</span> and{' '}
               <span className="font-medium text-carbon-ink">AI tools</span> for real clarity.
             </p>
 
             {/* Bespoke calligraphic vector signature + highlighted name bar */}
-            <div className="mt-3 flex flex-col items-start lg:items-end">
+            <div className="mt-1 flex flex-col items-start sm:mt-3 lg:items-end">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 210 46"
-                className="h-10 w-44 text-blazer"
+                className="hidden h-10 w-44 text-blazer sm:block"
                 fill="none"
               >
                 <path

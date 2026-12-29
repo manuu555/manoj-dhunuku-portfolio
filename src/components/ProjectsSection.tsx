@@ -113,8 +113,8 @@ export function ProjectsSection() {
 
       const stageEl = stageRef.current;
       if (stageEl) {
-        const pitch = -approachRatio * 4 + departRatio * 3.5;
-        const liftY = approachRatio * 14 - departRatio * 10;
+        const pitch = -approachRatio * 3.5 + departRatio * 3;
+        const liftY = approachRatio * 5 - departRatio * 4;
         const stageScale = 1 - approachRatio * 0.02 - departRatio * 0.02;
         stageEl.style.transform = `perspective(1200px) translate3d(0, ${liftY.toFixed(1)}px, 0) rotateX(${pitch.toFixed(2)}deg) scale(${stageScale.toFixed(4)})`;
       }
@@ -175,15 +175,27 @@ export function ProjectsSection() {
 
     const measure = () => {
       const vh = window.innerHeight || 820;
-      const stepPx = Math.max(280, Math.min(440, Math.round(vh * 0.54)));
-      const extra = Math.max(0, (count - 1) * stepPx);
+      stickyEl.style.position = '';
+      stickyEl.style.top = '';
       const stickyHeight = stickyEl.offsetHeight || vh;
-      const safeTop = Math.min(0, vh - stickyHeight);
+      const fitsViewport = stickyHeight <= vh - 4;
 
+      if (!fitsViewport) {
+        extraScrollRef.current = 0;
+        safeTopRef.current = 0;
+        sectionEl.style.minHeight = '';
+        stickyEl.style.position = 'relative';
+        stickyEl.style.top = '0px';
+        return;
+      }
+
+      const stepPx = Math.max(260, Math.min(440, Math.round(vh * 0.52)));
+      const extra = Math.max(0, (count - 1) * stepPx);
       extraScrollRef.current = extra;
-      safeTopRef.current = safeTop;
+      safeTopRef.current = 0;
       sectionEl.style.minHeight = `${stickyHeight + extra}px`;
-      stickyEl.style.top = `${safeTop}px`;
+      stickyEl.style.position = 'sticky';
+      stickyEl.style.top = '0px';
     };
 
     const syncFromScroll = () => {
@@ -364,7 +376,7 @@ export function ProjectsSection() {
     >
       <div
         ref={stickyRef}
-        className="sticky top-0 flex min-h-dvh flex-col justify-between pb-6 pt-20 md:pb-8 md:pt-22"
+        className="sticky top-0 flex min-h-dvh flex-col justify-between pb-4 pt-16 sm:pb-6 sm:pt-20 lg:pb-8 lg:pt-22"
       >
         {/* Top 3-Part Cinema Header with Animated Segmented Filter Dock */}
         <div className="container-shell relative z-30 flex flex-wrap items-center justify-between gap-4">
@@ -438,11 +450,11 @@ export function ProjectsSection() {
           </div>
         </div>
 
-        {/* Mobile Category Filter Pills */}
+        {/* Mobile Category Filter Pills (single clean horizontal row) */}
         <div
           role="tablist"
           aria-label="Filter projects"
-          className="container-shell relative z-30 mt-2 flex flex-wrap gap-1.5 md:hidden"
+          className="container-shell relative z-30 mt-2 flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 md:hidden"
         >
           {CATEGORIES.map((cat) => {
             const active = filter === cat;
@@ -470,8 +482,8 @@ export function ProjectsSection() {
           </div>
         ) : (
           <>
-            {/* Center Panoramic Concave Curved Reel (top-anchored: zero header overlap or top cut-off) */}
-            <div className="relative my-auto w-full pt-2">
+            {/* Center Panoramic Concave Curved Reel (top-anchored: zero header overlap or cut-off on mobile/tablet) */}
+            <div className="relative my-auto w-full pt-1 sm:pt-2">
               <div
                 aria-hidden="true"
                 className="studio-cinema-floor pointer-events-none absolute inset-x-0 bottom-[-2rem] top-[56%]"
@@ -484,7 +496,7 @@ export function ProjectsSection() {
                   transformStyle: 'preserve-3d',
                   willChange: 'transform',
                 }}
-                className="relative h-[300px] w-full sm:h-[368px] lg:h-[406px]"
+                className="relative h-[234px] w-full sm:h-[296px] lg:h-[400px]"
               >
                 {filtered.map((item, idx) => {
                   const isCenter = idx === clampedActiveIndex;
@@ -499,7 +511,7 @@ export function ProjectsSection() {
                         transformStyle: 'preserve-3d',
                         willChange: 'transform, opacity',
                       }}
-                      className="absolute left-1/2 top-2 w-[min(86vw,30rem)] sm:w-[min(68vw,32.5rem)] lg:w-[min(42vw,34.5rem)]"
+                      className="absolute left-1/2 top-1 w-[min(80vw,21rem)] sm:w-[min(58vw,27.5rem)] lg:w-[min(42vw,34.5rem)]"
                     >
                       {/* Main 16:9 Distinct Light Editorial Frame with Intelligent Hover Glint & Pill */}
                       <button
@@ -516,7 +528,7 @@ export function ProjectsSection() {
                             ? `Open full details for ${item.title}`
                             : `Focus ${item.title} in center`
                         }
-                        className={`group relative block aspect-[16/9] w-full overflow-hidden rounded-xl border text-left transition-[border-color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isCenter
+                        className={`group relative block aspect-[16/10] w-full overflow-hidden rounded-xl border text-left transition-[border-color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:aspect-[16/9] ${isCenter
                           ? 'border-blazer/55 hover:-translate-y-0.5'
                           : 'border-white/18 hover:-translate-y-1.5 hover:border-blazer/55'
                           }`}
@@ -542,14 +554,14 @@ export function ProjectsSection() {
                       {/* Crisp Bottom-Pinned Upside-Down Mirror Reflection on Glossy Studio Floor */}
                       <div
                         aria-hidden="true"
-                        className="studio-mirror-clip pointer-events-none relative mt-[2px] h-16 w-full select-none overflow-hidden rounded-xl opacity-45 blur-[0.4px] sm:h-24"
+                        className="studio-mirror-clip pointer-events-none relative mt-[2px] h-7 w-full select-none overflow-hidden rounded-xl opacity-40 blur-[0.4px] sm:h-11 lg:h-22"
                       >
                         <div
                           style={{
                             transform: 'scaleY(-1)',
                             transformOrigin: 'bottom center',
                           }}
-                          className="absolute inset-x-0 bottom-full aspect-[16/9] w-full overflow-hidden rounded-xl"
+                          className="absolute inset-x-0 bottom-full aspect-[16/10] w-full overflow-hidden rounded-xl sm:aspect-[16/9]"
                         >
                           <ProjectScreenMock project={item} isReflection />
                         </div>
@@ -569,15 +581,15 @@ export function ProjectsSection() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
                   transition={{ duration: reducedMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="grid grid-cols-1 items-end gap-5 pt-2 md:grid-cols-12"
+                  className="grid grid-cols-1 items-end gap-2.5 pt-1 sm:gap-4 sm:pt-2 lg:grid-cols-12 lg:gap-5"
                 >
                   {/* Left: Mono Category + Editorial Serif Title */}
-                  <div className="md:col-span-4">
+                  <div className="lg:col-span-4">
                     <p className="font-mono text-[11px] text-blazer">
                       {activeProject.category} <span aria-hidden="true">/</span> {activeProject.status}
                     </p>
                     <h3
-                      className="mt-1 text-2xl font-normal tracking-tight text-carbon-ink sm:text-3xl lg:text-[2.4rem] lg:leading-[1.04]"
+                      className="mt-0.5 text-xl font-normal tracking-tight text-carbon-ink sm:mt-1 sm:text-2xl lg:text-[2.4rem] lg:leading-[1.04]"
                       style={{ fontFamily: 'var(--font-editorial)' }}
                     >
                       {activeProject.title}
@@ -585,11 +597,11 @@ export function ProjectsSection() {
                   </div>
 
                   {/* Center: Concise Summary + Magnetic Stepper & Interactive Index Dots */}
-                  <div className="md:col-span-5">
+                  <div className="lg:col-span-5">
                     <p className="line-clamp-2 max-w-[46ch] text-xs leading-relaxed text-carbon-secondary sm:text-sm">
                       {activeProject.description}
                     </p>
-                    <div className="mt-3 flex flex-wrap items-center gap-2.5">
+                    <div className="mt-2 flex flex-wrap items-center gap-2 sm:mt-3 sm:gap-2.5">
                       <div className="flex items-center gap-1.5">
                         <MagneticControl
                           type="button"
@@ -597,7 +609,7 @@ export function ProjectsSection() {
                           onClick={() => scrollToProject(clampedActiveIndex - 1)}
                           disabled={clampedActiveIndex <= 0}
                           aria-label="Previous project"
-                          className="group inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/16 bg-white/[0.04] text-carbon-secondary transition-[border-color,background-color,color] duration-200 hover:border-blazer hover:bg-blazer hover:text-carbon disabled:cursor-not-allowed disabled:opacity-35"
+                          className="group inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/16 bg-white/[0.04] text-carbon-secondary transition-[border-color,background-color,color] duration-200 hover:border-blazer hover:bg-blazer hover:text-carbon disabled:cursor-not-allowed disabled:opacity-35 sm:h-8 sm:w-8"
                         >
                           <ChevronLeft
                             className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5"
@@ -611,7 +623,7 @@ export function ProjectsSection() {
                           onClick={() => scrollToProject(clampedActiveIndex + 1)}
                           disabled={clampedActiveIndex >= count - 1}
                           aria-label="Next project"
-                          className="group inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/16 bg-white/[0.04] text-carbon-secondary transition-[border-color,background-color,color] duration-200 hover:border-blazer hover:bg-blazer hover:text-carbon disabled:cursor-not-allowed disabled:opacity-35"
+                          className="group inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/16 bg-white/[0.04] text-carbon-secondary transition-[border-color,background-color,color] duration-200 hover:border-blazer hover:bg-blazer hover:text-carbon disabled:cursor-not-allowed disabled:opacity-35 sm:h-8 sm:w-8"
                         >
                           <ChevronRight
                             className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
@@ -648,7 +660,7 @@ export function ProjectsSection() {
                   </div>
 
                   {/* Right: Magnetic Studio Action Pills + Signature Blazer Flood Primary CTA */}
-                  <div className="flex flex-wrap items-center gap-2.5 md:col-span-3 md:justify-end">
+                  <div className="flex flex-wrap items-center gap-2.5 lg:col-span-3 lg:justify-end">
                     {activeProject.liveUrl && (
                       <MagneticControl as="span" strength={0.22} className="inline-flex">
                         <a

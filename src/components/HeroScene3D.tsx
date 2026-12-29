@@ -90,12 +90,9 @@ export function HeroScene3D({
           ? { bgRevealOpacity: 0 }
           : null),
         ...(window.matchMedia('(hover: none)').matches
-          ? { autoSweepAmount: 0.76 }
+          ? { autoSweepAmount: 0, introDuration: 2.0, burnStart: 0.06 }
           : null),
-        ...(window.matchMedia('(max-width: 639px)').matches
-          ? { sweepRadius: 0.95, sweepWarp: 0.18, autoSweepAmount: 0.55 }
-          : null),
-        ...(scene.tier.reveal ? null : { autoSweepAmount: 0 }),
+        ...(scene.tier.reveal ? null : { autoSweepAmount: 0, introDuration: 1.8, burnStart: 0.05 }),
       });
     };
 

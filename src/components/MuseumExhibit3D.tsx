@@ -387,7 +387,7 @@ export function MuseumExhibit3D({
     <div
       ref={containerRef}
       data-cursor="3d"
-      className="relative h-[320px] w-full overflow-hidden rounded-2xl sm:h-[390px] lg:h-[440px]"
+      className="relative h-[235px] w-full overflow-hidden rounded-2xl sm:h-[310px] lg:h-[430px]"
       style={{
         maskImage: 'radial-gradient(ellipse 88% 88% at 50% 50%, black 66%, transparent 99%)',
       }}

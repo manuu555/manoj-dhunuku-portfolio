@@ -464,26 +464,26 @@ const headFragment = /* glsl */ `
 
     vec3 normal = normalize(texture2D(uNormal, uv).rgb * 2.0 - 1.0);
     vec3 lightDir = normalize(vec3(uParallax * 1.6, 1.0));
-    float lambert = max(dot(normal, lightDir), 0.0) - 0.72;
+    float lambert = clamp(dot(normal, lightDir) - 0.68, -0.16, 0.34);
 
     // 4-step height-field self-shadowing across hair & clothing relief
     float shadowAcc = 0.0;
-    vec2 rayStep = lightDir.xy * 0.0045;
+    vec2 rayStep = lightDir.xy * 0.004;
     for (int i = 1; i <= 4; i++) {
       float sampleD = texture2D(uDepth, uv + rayStep * float(i)).r;
       shadowAcc += max(0.0, sampleD - depth - float(i) * 0.015);
     }
-    float selfShadow = mix(1.0, 0.84, clamp(shadowAcc * 2.6, 0.0, 1.0));
+    float selfShadow = mix(1.0, 0.92, clamp(shadowAcc * 2.2, 0.0, 1.0));
 
-    vec3 lit = color.rgb * (1.0 + lambert * uRelight) * selfShadow;
+    vec3 lit = color.rgb * (1.03 + lambert * uRelight) * selfShadow;
 
-    // Subtle filmic split-tone color grade (cool shadows, neutral clean skin tones)
+    // Subtle filmic split-tone color grade (cool shadows, crisp natural skin tones)
     float luma = dot(lit, vec3(0.2126, 0.7152, 0.0722));
-    lit = mix(lit * vec3(0.95, 0.97, 1.04), lit, smoothstep(0.08, 0.55, luma));
+    lit = mix(lit * vec3(0.96, 0.98, 1.03), lit, smoothstep(0.08, 0.52, luma));
 
     // Subtle dark-ground edge decontamination strictly on partial outer boundary pixels
     if (rawAlpha < 0.85) {
-      lit *= mix(0.62, 1.0, smoothstep(0.16, 0.85, rawAlpha));
+      lit *= mix(0.68, 1.0, smoothstep(0.16, 0.85, rawAlpha));
     }
 
     gl_FragColor = vec4(clamp(lit, 0.0, 1.0), alpha * uReveal);
@@ -1097,6 +1097,7 @@ export class HeroWebGLScene {
 
   private async load() {
     const textureLoader = new TextureLoader();
+    const maxAniso = Math.min(8, this.renderer.capabilities.getMaxAnisotropy() || 1);
     const loadTexture = (file: string, srgb = false) =>
       new Promise<Texture>((resolve, reject) => {
         textureLoader.load(
@@ -1104,6 +1105,7 @@ export class HeroWebGLScene {
           (texture) => {
             if (srgb) texture.colorSpace = SRGBColorSpace;
             texture.minFilter = LinearMipmapLinearFilter;
+            texture.anisotropy = maxAniso;
             texture.generateMipmaps = true;
             resolve(texture);
           },
