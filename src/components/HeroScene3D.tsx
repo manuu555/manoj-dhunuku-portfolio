@@ -85,13 +85,16 @@ export function HeroScene3D({
           )
         : null;
 
+      const isTouchOnly = window.matchMedia('(hover: none)').matches;
       scene.setParams({
         ...DEFAULT_PARAMS,
         ...fitted,
-        ...(window.matchMedia('(hover: none)').matches
+        ...(isTouchOnly
           ? { autoSweepAmount: 0, introDuration: 2.2, burnStart: 0.08 }
-          : null),
-        ...(scene.tier.reveal ? null : { autoSweepAmount: 0, introDuration: 1.8, burnStart: 0.05 }),
+          : {}),
+        ...(scene.tier.reveal
+          ? {}
+          : { autoSweepAmount: 0, introDuration: 1.8, burnStart: 0.05 }),
       });
     };
 
@@ -233,9 +236,9 @@ export function HeroScene3D({
   return (
     <div
       ref={containerRef}
-      className="pointer-events-none absolute inset-0 z-[5] overflow-hidden [backface-visibility:hidden] [transform:translateZ(0)] will-change-transform"
+      className="pointer-events-none absolute inset-0 z-[5] overflow-hidden backface-hidden transform-gpu will-change-transform"
     >
-      <canvas ref={canvasRef} className="h-full w-full block" aria-hidden="true" />
+      <canvas ref={canvasRef} className="block h-full w-full" aria-hidden="true" />
     </div>
   );
 }
