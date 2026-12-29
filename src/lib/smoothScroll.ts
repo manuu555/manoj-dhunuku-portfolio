@@ -79,12 +79,12 @@ export function scrollToSection(id: string): void {
 export function scrollToY(top: number, duration = 0.85): void {
   const safeTop = Math.max(0, Math.round(top));
   if (lenisInstance) {
-    lenisInstance.scrollTo(safeTop, { duration });
+    lenisInstance.scrollTo(safeTop, duration <= 0 ? { immediate: true } : { duration });
     return;
   }
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.scrollTo({
     top: safeTop,
-    behavior: reducedMotion ? 'auto' : 'smooth',
+    behavior: duration <= 0 || reducedMotion ? 'auto' : 'smooth',
   });
 }

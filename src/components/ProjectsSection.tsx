@@ -54,17 +54,21 @@ export function ProjectsSection() {
   const velocityRef = useRef(0);
   const activeIdxRef = useRef(0);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const anchorResetTopRef = useRef<number | null>(null);
+  const springToIndexRef = useRef<((idx: number) => void) | null>(null);
 
   const filtered = useMemo(
     () => (filter === 'All' ? projects : projects.filter((p) => p.category === filter)),
     [filter, projects],
   );
+  const filteredKey = useMemo(
+    () => filtered.map((p) => p.id).join('|'),
+    [filtered],
+  );
   const filteredRef = useRef(filtered);
+  filteredRef.current = filtered;
   const selectedIdRef = useRef(selectedId);
-  useEffect(() => {
-    filteredRef.current = filtered;
-    selectedIdRef.current = selectedId;
-  }, [filtered, selectedId]);
+  selectedIdRef.current = selectedId;
 
   const count = filtered.length;
 
@@ -77,7 +81,7 @@ export function ProjectsSection() {
       velocityRef.current = 0;
       return;
     }
-    const existingIdx = filtered.findIndex((p) => p.id === selectedId);
+    const existingIdx = filtered.findIndex((p) => p.id === selectedIdRef.current);
     if (existingIdx === -1) {
       setSelectedId(filtered[0].id);
       setActiveIndex(0);
@@ -85,16 +89,14 @@ export function ProjectsSection() {
       currentFloatRef.current = 0;
       targetFloatRef.current = 0;
       velocityRef.current = 0;
-    } else {
+    } else if (reducedMotion || count <= 1) {
       setActiveIndex(existingIdx);
       activeIdxRef.current = existingIdx;
-      if (reducedMotion || count <= 1) {
-        currentFloatRef.current = existingIdx;
-        targetFloatRef.current = existingIdx;
-        velocityRef.current = 0;
-      }
+      currentFloatRef.current = existingIdx;
+      targetFloatRef.current = existingIdx;
+      velocityRef.current = 0;
     }
-  }, [filtered, selectedId, reducedMotion, count]);
+  }, [filtered, reducedMotion, count]);
 
   useEffect(() => {
     if (!modalProject) return;
@@ -155,19 +157,29 @@ export function ProjectsSection() {
     const stickyEl = stickyRef.current;
     if (!sectionEl || !stickyEl) return;
 
+    cardRefs.current.length = filtered.length;
+
+    const alignResetScroll = () => {
+      if (anchorResetTopRef.current === null) return;
+      const resetY = Math.max(0, Math.round(anchorResetTopRef.current));
+      anchorResetTopRef.current = null;
+      window.scrollTo({ top: resetY, behavior: 'auto' });
+      scrollToY(resetY, 0);
+    };
+
     if (reducedMotion || count <= 1) {
+      springToIndexRef.current = null;
       sectionEl.style.minHeight = '';
       stickyEl.style.top = '';
       extraScrollRef.current = 0;
       safeTopRef.current = 0;
       velocityRef.current = 0;
-      const idx = Math.max(
-        0,
-        filteredRef.current.findIndex((p) => p.id === selectedIdRef.current),
-      );
+      alignResetScroll();
+      const idx = 0;
       currentFloatRef.current = idx;
       targetFloatRef.current = idx;
       activeIdxRef.current = idx;
+      setActiveIndex(idx);
       applyReelTransforms(idx, 0, 0, 0);
       ScrollTrigger.refresh();
       return;
@@ -213,7 +225,6 @@ export function ProjectsSection() {
       const rect = sectionEl.getBoundingClientRect();
 
       if (extra <= 0) {
-        targetFloatRef.current = 0;
         approachRatio = 0;
         departRatio = 0;
         return;
@@ -294,6 +305,7 @@ export function ProjectsSection() {
     };
 
     measure();
+    alignResetScroll();
     syncFromScroll();
     currentFloatRef.current = targetFloatRef.current;
     velocityRef.current = 0;
@@ -306,6 +318,15 @@ export function ProjectsSection() {
     applyReelTransforms(currentFloatRef.current, 0, approachRatio, departRatio);
     ScrollTrigger.refresh();
 
+    springToIndexRef.current = (targetIdx: number) => {
+      targetFloatRef.current = Math.max(0, Math.min(count - 1, targetIdx));
+      if (!animating) {
+        animating = true;
+        lastTime = performance.now();
+        rafId = window.requestAnimationFrame(step);
+      }
+    };
+
     const ro = new ResizeObserver(() => {
       measure();
       scheduleStep();
@@ -316,6 +337,7 @@ export function ProjectsSection() {
     window.addEventListener('resize', scheduleStep, { passive: true });
 
     return () => {
+      springToIndexRef.current = null;
       if (rafId) window.cancelAnimationFrame(rafId);
       ro.disconnect();
       window.removeEventListener('scroll', scheduleStep);
@@ -323,21 +345,37 @@ export function ProjectsSection() {
       sectionEl.style.minHeight = '';
       stickyEl.style.top = '';
     };
-  }, [count, reducedMotion, applyReelTransforms]);
+  }, [count, filtered.length, filteredKey, reducedMotion, applyReelTransforms]);
 
   const scrollToProject = (index: number) => {
     if (!filtered.length) return;
     const clamped = Math.max(0, Math.min(filtered.length - 1, index));
-    const targetProject = filtered[clamped];
-    if (targetProject) setSelectedId(targetProject.id);
 
-    if (reducedMotion || extraScrollRef.current <= 0 || filtered.length <= 1) {
+    if (reducedMotion || filtered.length <= 1) {
+      const targetProject = filtered[clamped];
+      if (targetProject) setSelectedId(targetProject.id);
       setActiveIndex(clamped);
       activeIdxRef.current = clamped;
       currentFloatRef.current = clamped;
       targetFloatRef.current = clamped;
       velocityRef.current = 0;
       applyReelTransforms(clamped, 0, 0, 0);
+      return;
+    }
+
+    if (extraScrollRef.current <= 0) {
+      if (springToIndexRef.current) {
+        springToIndexRef.current(clamped);
+      } else {
+        const targetProject = filtered[clamped];
+        if (targetProject) setSelectedId(targetProject.id);
+        setActiveIndex(clamped);
+        activeIdxRef.current = clamped;
+        currentFloatRef.current = clamped;
+        targetFloatRef.current = clamped;
+        velocityRef.current = 0;
+        applyReelTransforms(clamped, 0, 0, 0);
+      }
       return;
     }
 
@@ -353,10 +391,18 @@ export function ProjectsSection() {
   };
 
   const handleFilterChange = (cat: 'All' | ProjectCategory) => {
-    setFilter(cat);
     const nextFiltered =
       cat === 'All' ? projects : projects.filter((p) => p.category === cat);
+    const sectionEl = sectionRef.current;
+    if (sectionEl) {
+      const rect = sectionEl.getBoundingClientRect();
+      anchorResetTopRef.current = rect.top < -4 ? window.scrollY + rect.top : null;
+    }
+    cardRefs.current.length = nextFiltered.length;
+    filteredRef.current = nextFiltered;
+    setFilter(cat);
     if (nextFiltered[0]) {
+      selectedIdRef.current = nextFiltered[0].id;
       setSelectedId(nextFiltered[0].id);
     }
     setActiveIndex(0);
@@ -364,14 +410,6 @@ export function ProjectsSection() {
     currentFloatRef.current = 0;
     targetFloatRef.current = 0;
     velocityRef.current = 0;
-
-    const sectionEl = sectionRef.current;
-    if (sectionEl && !reducedMotion) {
-      const rect = sectionEl.getBoundingClientRect();
-      if (rect.top < 0) {
-        scrollToY(window.scrollY + rect.top, 0.55);
-      }
-    }
   };
 
   const clampedActiveIndex = Math.max(0, Math.min(Math.max(0, count - 1), activeIndex));

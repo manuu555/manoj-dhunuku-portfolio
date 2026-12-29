@@ -11,15 +11,11 @@ export function CustomCursor() {
   const dotRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (reducedMotion || typeof window === 'undefined' || !window.matchMedia) {
+    if (reducedMotion || typeof window === 'undefined') {
       setEnabled(false);
       return;
     }
-    const finePointer = window.matchMedia('(pointer: fine)');
-    const sync = () => setEnabled(finePointer.matches && !reducedMotion);
-    sync();
-    finePointer.addEventListener('change', sync);
-    return () => finePointer.removeEventListener('change', sync);
+    setEnabled(true);
   }, [reducedMotion]);
 
   useEffect(() => {
@@ -77,8 +73,40 @@ export function CustomCursor() {
       return 'default';
     };
 
+    let touchHideTimer = 0;
+
+    const showTouchAt = (x: number, y: number) => {
+      if (touchHideTimer) {
+        window.clearTimeout(touchHideTimer);
+        touchHideTimer = 0;
+      }
+      s.targetX = x;
+      s.targetY = y;
+      s.dark = isDarkUnder(y);
+      if (!s.visible || s.opacity < 0.08) {
+        s.dotX = x;
+        s.dotY = y;
+        s.ringX = x;
+        s.ringY = y;
+      }
+      s.visible = true;
+      s.mode = 'pointer';
+    };
+
+    const scheduleTouchFade = (delayMs = 240) => {
+      if (touchHideTimer) window.clearTimeout(touchHideTimer);
+      touchHideTimer = window.setTimeout(() => {
+        touchHideTimer = 0;
+        s.visible = false;
+        s.pressed = false;
+      }, delayMs);
+    };
+
     const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
+      if (e.pointerType !== 'mouse') {
+        showTouchAt(e.clientX, e.clientY);
+        return;
+      }
       s.targetX = e.clientX;
       s.targetY = e.clientY;
       s.dark = isDarkUnder(e.clientY);
@@ -96,12 +124,37 @@ export function CustomCursor() {
     };
 
     const onDown = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
+      if (e.pointerType !== 'mouse') {
+        s.pressed = true;
+        showTouchAt(e.clientX, e.clientY);
+        return;
+      }
       s.pressed = true;
     };
 
-    const onUp = () => {
+    const onUp = (e: PointerEvent) => {
       s.pressed = false;
+      if (e.pointerType !== 'mouse') {
+        scheduleTouchFade(260);
+      }
+    };
+
+    const onTouchStart = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (!t) return;
+      s.pressed = true;
+      showTouchAt(t.clientX, t.clientY);
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (!t) return;
+      showTouchAt(t.clientX, t.clientY);
+    };
+
+    const onTouchEnd = () => {
+      s.pressed = false;
+      scheduleTouchFade(260);
     };
 
     const onLeave = () => {
@@ -211,14 +264,23 @@ export function CustomCursor() {
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('pointerdown', onDown, { passive: true });
     window.addEventListener('pointerup', onUp, { passive: true });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', onTouchEnd, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('mouseleave', onLeave);
     rafId = window.requestAnimationFrame(tick);
 
     return () => {
+      if (touchHideTimer) window.clearTimeout(touchHideTimer);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('touchend', onTouchEnd);
+      window.removeEventListener('touchcancel', onTouchEnd);
       window.removeEventListener('scroll', onScroll);
       document.removeEventListener('mouseleave', onLeave);
       window.cancelAnimationFrame(rafId);
@@ -230,7 +292,7 @@ export function CustomCursor() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[600] hidden md:block"
+      className="pointer-events-none fixed inset-0 z-[600]"
     >
       <div
         ref={auraRef}

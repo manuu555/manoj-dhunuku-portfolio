@@ -25,7 +25,6 @@ export function CursorAmbientCanvas() {
 
   useEffect(() => {
     if (reducedMotion || typeof window === 'undefined') return;
-    if (!window.matchMedia('(pointer: fine)').matches) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -78,26 +77,90 @@ export function CursorAmbientCanvas() {
       if (!rafId) rafId = window.requestAnimationFrame(loop);
     };
 
+    let touchHideTimer = 0;
+
+    const resetNodesTo = (x: number, y: number) => {
+      pointer.x = x;
+      pointer.y = y;
+      pointer.active = true;
+      for (const n of nodes) {
+        n.x = x;
+        n.y = y;
+      }
+    };
+
+    const scheduleTouchIdle = () => {
+      if (touchHideTimer) window.clearTimeout(touchHideTimer);
+      touchHideTimer = window.setTimeout(() => {
+        touchHideTimer = 0;
+        pointer.active = false;
+      }, 650);
+    };
+
     const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
+      if (e.pointerType !== 'mouse') {
+        if (touchHideTimer) {
+          window.clearTimeout(touchHideTimer);
+          touchHideTimer = 0;
+        }
+        const dist = Math.hypot(e.clientX - pointer.x, e.clientY - pointer.y);
+        if (!pointer.active) {
+          resetNodesTo(e.clientX, e.clientY);
+        } else {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+        }
+        wake(Math.min(0.6, dist * 0.016));
+        return;
+      }
       const dist = Math.hypot(e.clientX - pointer.x, e.clientY - pointer.y);
       pointer.x = e.clientX;
       pointer.y = e.clientY;
       if (!pointer.active) {
-        pointer.active = true;
-        for (const n of nodes) {
-          n.x = e.clientX;
-          n.y = e.clientY;
-        }
+        resetNodesTo(e.clientX, e.clientY);
       }
       wake(Math.min(0.45, dist * 0.012));
+    };
+
+    const onTouchStart = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (!t) return;
+      if (touchHideTimer) {
+        window.clearTimeout(touchHideTimer);
+        touchHideTimer = 0;
+      }
+      resetNodesTo(t.clientX, t.clientY);
+      wake(0.32);
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (!t) return;
+      if (touchHideTimer) {
+        window.clearTimeout(touchHideTimer);
+        touchHideTimer = 0;
+      }
+      const dist = Math.hypot(t.clientX - pointer.x, t.clientY - pointer.y);
+      if (!pointer.active) {
+        resetNodesTo(t.clientX, t.clientY);
+      } else {
+        pointer.x = t.clientX;
+        pointer.y = t.clientY;
+      }
+      wake(Math.min(0.62, dist * 0.018));
+    };
+
+    const onTouchEnd = () => {
+      scheduleTouchIdle();
     };
 
     const onScroll = () => {
       const delta = Math.abs(window.scrollY - lastScrollY);
       lastScrollY = window.scrollY;
       if (delta < 2) return;
-      wake(Math.min(0.5, delta * 0.004));
+      if (pointer.active) {
+        wake(Math.min(0.5, delta * 0.004));
+      }
     };
 
     const onClick = (e: MouseEvent) => {
@@ -195,13 +258,22 @@ export function CursorAmbientCanvas() {
 
     window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', onTouchEnd, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('click', onClick, { passive: true });
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      if (touchHideTimer) window.clearTimeout(touchHideTimer);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('touchend', onTouchEnd);
+      window.removeEventListener('touchcancel', onTouchEnd);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('click', onClick);
     };
@@ -213,7 +285,7 @@ export function CursorAmbientCanvas() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[580] hidden md:block"
+      className="pointer-events-none fixed inset-0 z-[580]"
     />
   );
 }
