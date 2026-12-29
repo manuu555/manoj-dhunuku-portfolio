@@ -42,14 +42,14 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="recruiter-notes-stage relative overflow-x-clip rounded-t-[2.25rem] border-t border-blazer/25 py-20 text-slate-ink md:py-28"
+      className="recruiter-notes-stage relative overflow-x-clip pb-24 pt-14 text-paper-sheet md:pb-32 md:pt-20"
     >
       <div className="container-shell relative z-10">
-        <SectionMarker index="05" label="Recruiter notes" tone="slate" />
+        <SectionMarker index="05" label="Recruiter notes" tone="paper" />
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-4">
             <h2
-              className="text-slate-ink"
+              className="text-paper-sheet"
               style={{
                 fontFamily: 'var(--font-editorial)',
                 fontSize: 'clamp(2.1rem, 3.2vw, 3.15rem)',
@@ -60,16 +60,16 @@ export function FaqSection() {
             >
               <LineReveal lines={['Recruiter notes']} />
             </h2>
-            <p className="mt-3.5 text-slate-secondary" style={{ fontSize: 'var(--text-lead)' }}>
+            <p className="mt-3.5 text-paper-sheet/90" style={{ fontSize: 'var(--text-lead)' }}>
               Direct answers on role availability, internship output, and applied architecture.
             </p>
 
             <div className="recruiter-note-card mt-7 rounded-2xl p-4" data-open="true">
-              <div className="flex items-center justify-between font-mono text-[11px] text-blazer">
+              <div className="flex items-center justify-between font-mono text-[11px] text-accent">
                 <span>Candidate snapshot</span>
                 <span>2027 B.Tech CSE</span>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-slate-secondary">
+              <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
                 Available for Full Stack Developer, React Frontend, and Software Engineer roles in Chennai or remote across India.
               </p>
             </div>
@@ -88,7 +88,7 @@ export function FaqSection() {
                       {isOpen && (
                         <span
                           aria-hidden="true"
-                          className="absolute inset-y-4 left-0 w-[3px] rounded-r-full bg-blazer"
+                          className="bg-blazer-deep absolute inset-y-4 left-0 w-[3px] rounded-r-full"
                         />
                       )}
                       <dt>
@@ -97,10 +97,10 @@ export function FaqSection() {
                           aria-expanded={isOpen}
                           aria-controls={`faq-panel-${item.id}`}
                           onClick={() => setOpenId(isOpen ? '' : item.id)}
-                          className="flex w-full items-center justify-between gap-4 text-left text-base font-medium text-slate-ink transition-colors duration-200 hover:text-blazer md:text-lg"
+                          className="flex w-full items-center justify-between gap-4 text-left text-base font-medium text-ink transition-colors duration-200 hover:text-accent md:text-lg"
                         >
                           <span className="flex items-baseline gap-3">
-                            <span className="font-mono text-xs text-blazer">
+                            <span className="font-mono text-xs text-accent">
                               {String(idx + 1).padStart(2, '0')}
                             </span>
                             <span>{item.question}</span>
@@ -108,8 +108,8 @@ export function FaqSection() {
                           <span
                             className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 ${
                               isOpen
-                                ? 'border-blazer bg-blazer text-carbon'
-                                : 'border-white/15 bg-white/[0.04] text-slate-secondary'
+                                ? 'border-accent bg-accent text-accent-ink'
+                                : 'border-ink/15 bg-surface text-ink-secondary'
                             }`}
                           >
                             {isOpen ? (
@@ -123,7 +123,7 @@ export function FaqSection() {
                       {isOpen && (
                         <dd
                           id={`faq-panel-${item.id}`}
-                          className="mt-3 max-w-[66ch] border-t border-white/10 pt-3 text-sm leading-relaxed text-slate-secondary md:text-base"
+                          className="mt-3 max-w-[66ch] border-t border-ink/10 pt-3 text-sm leading-relaxed text-ink-secondary md:text-base"
                         >
                           {item.answer}
                         </dd>

@@ -167,8 +167,10 @@ export function HomePage() {
 
       <TaglineRevealSection />
       <SkillsSection />
-      <TimelineSection />
-      <FaqSection />
+      <div className="journey-faq-stage relative overflow-x-clip rounded-t-[2.25rem]">
+        <TimelineSection />
+        <FaqSection />
+      </div>
       <ContactSection />
     </main>
   );

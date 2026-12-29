@@ -122,7 +122,7 @@ export function TimelineSection() {
       id="timeline"
       ref={sectionRef}
       onPointerMove={handlePointerGlow}
-      className="journey-blazer-stage relative overflow-x-clip rounded-t-[2.25rem] border-t border-ink/10 py-20 text-ink md:py-28"
+      className="journey-blazer-stage relative overflow-x-clip pt-20 pb-14 text-ink md:pt-28 md:pb-20"
     >
       <div className="container-shell relative z-10">
         <SectionMarker index="04" label="Journey & recognition" tone="light" />
