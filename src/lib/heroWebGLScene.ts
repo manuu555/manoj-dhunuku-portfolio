@@ -899,7 +899,20 @@ export class HeroWebGLScene {
     }
     this.gpuParticles?.update(t, this.smoothed.x, this.smoothed.y);
     if (this.cylinderRing) {
-      const mobileDim = this.aspect < 0.85 ? 0.45 : 1.0;
+      const compactAspect = this.aspect < 1.05;
+      const ringScale = compactAspect
+        ? Math.max(0.56, Math.min(0.95, 0.42 + this.aspect * 0.56))
+        : 1.0;
+      const portraitScaleRatio = this.subjectGroup.scale.y / DEFAULT_PARAMS.subjectScale;
+      this.cylinderRing.group.scale.setScalar(ringScale);
+      this.cylinderRing.group.position.set(
+        0,
+        (this.params.subjectY - DEFAULT_PARAMS.subjectY) +
+          (compactAspect ? 0.14 : 0) +
+          (portraitScaleRatio - 1) * 0.35,
+        compactAspect ? -0.35 : 0,
+      );
+      const mobileDim = this.aspect < 0.85 ? 0.92 : 1.0;
       this.cylinderRing.update(t, this.smoothed.x, this.smoothed.y, this.reveal * mobileDim);
     }
 

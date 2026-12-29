@@ -30,7 +30,9 @@ export function SkillsCrackOverlay({
   const curtainRef = useRef<FractalThunderboltCurtain | null>(null);
   const smoothedRef = useRef({ grow: 0, split: 0, flash: 0 });
   const isOpenRef = useRef(isOpen);
-  isOpenRef.current = isOpen;
+  useEffect(() => {
+    isOpenRef.current = isOpen;
+  }, [isOpen]);
 
   useEffect(() => {
     const container = containerRef.current;

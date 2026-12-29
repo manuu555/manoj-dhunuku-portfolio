@@ -91,7 +91,9 @@ export function MuseumExhibit3D({
   const stateRef = useRef({ activeExhibit, skillIndex, inspecting, crackEpoch });
   const [webglFailed, setWebglFailed] = useState(false);
 
-  stateRef.current = { activeExhibit, skillIndex, inspecting, crackEpoch };
+  useEffect(() => {
+    stateRef.current = { activeExhibit, skillIndex, inspecting, crackEpoch };
+  }, [activeExhibit, skillIndex, inspecting, crackEpoch]);
 
   useEffect(() => {
     const container = containerRef.current;

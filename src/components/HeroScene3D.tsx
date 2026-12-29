@@ -41,7 +41,9 @@ export function HeroScene3D({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const onReplayRef = useRef(onReplayEntrance);
-  onReplayRef.current = onReplayEntrance;
+  useEffect(() => {
+    onReplayRef.current = onReplayEntrance;
+  }, [onReplayEntrance]);
   const [webglFailed, setWebglFailed] = useState(false);
 
   useEffect(() => {
@@ -86,11 +88,8 @@ export function HeroScene3D({
       scene.setParams({
         ...DEFAULT_PARAMS,
         ...fitted,
-        ...(window.matchMedia('(max-width: 1023px)').matches
-          ? { bgRevealOpacity: 0 }
-          : null),
         ...(window.matchMedia('(hover: none)').matches
-          ? { autoSweepAmount: 0, introDuration: 2.0, burnStart: 0.06 }
+          ? { autoSweepAmount: 0, introDuration: 2.2, burnStart: 0.08 }
           : null),
         ...(scene.tier.reveal ? null : { autoSweepAmount: 0, introDuration: 1.8, burnStart: 0.05 }),
       });
@@ -129,12 +128,23 @@ export function HeroScene3D({
       );
     };
 
+    const onTouchMove = (e: TouchEvent) => {
+      const touch = e.touches[0];
+      if (!touch) return;
+      scene.setPointer(
+        (touch.clientX / Math.max(window.innerWidth, 1)) * 2 - 1,
+        (touch.clientY / Math.max(window.innerHeight, 1)) * 2 - 1,
+      );
+    };
+
     const syncPointerBinding = () => {
       if (scene.tier.pointerEnabled && !pointerAttached) {
         window.addEventListener('pointermove', onPointerMove, { passive: true });
+        window.addEventListener('touchmove', onTouchMove, { passive: true });
         pointerAttached = true;
       } else if (!scene.tier.pointerEnabled && pointerAttached) {
         window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('touchmove', onTouchMove);
         pointerAttached = false;
       }
     };
@@ -208,7 +218,10 @@ export function HeroScene3D({
       ro.disconnect();
       io.disconnect();
       coarseMq.removeEventListener('change', onPointerCapabilityChange);
-      if (pointerAttached) window.removeEventListener('pointermove', onPointerMove);
+      if (pointerAttached) {
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('touchmove', onTouchMove);
+      }
       scene.dispose();
     };
   }, [sectionRef, boxRef, onReady, onHandle]);

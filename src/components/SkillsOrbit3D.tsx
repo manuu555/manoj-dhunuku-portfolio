@@ -121,8 +121,10 @@ export function SkillsOrbit3D({
   const skillRef = useRef<string>(activeSkillKey);
   const [webglFailed, setWebglFailed] = useState(false);
 
-  layerRef.current = activeLayer;
-  skillRef.current = activeSkillKey;
+  useEffect(() => {
+    layerRef.current = activeLayer;
+    skillRef.current = activeSkillKey;
+  }, [activeLayer, activeSkillKey]);
 
   useEffect(() => {
     const container = containerRef.current;

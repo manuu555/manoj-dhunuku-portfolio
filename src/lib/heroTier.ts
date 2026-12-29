@@ -51,11 +51,11 @@ export const getSceneTier = (): SceneTier => {
     reducedMotion,
     maxDpr: mobile ? 2 : name === 'tablet' ? 2 : 1.75,
     frameInterval: name === 'desktop' ? 0 : CAP_60,
-    pointerEnabled: !coarse && !reducedMotion,
+    pointerEnabled: !reducedMotion,
     antialias: true,
-    trailSamples: mobile ? 28 : name === 'tablet' ? 44 : 72,
-    outline: !mobile,
-    reveal: !mobile,
+    trailSamples: mobile ? 36 : name === 'tablet' ? 48 : 72,
+    outline: !saver,
+    reveal: !saver,
     freeze: reducedMotion || (mobile && saver),
   };
 };

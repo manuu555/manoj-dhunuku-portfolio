@@ -25,7 +25,9 @@ export function GlobalWorld3D() {
   const reducedMotion = useReducedMotionPreference();
   const { pathname } = useLocation();
   const pathnameRef = useRef(pathname);
-  pathnameRef.current = pathname;
+  useEffect(() => {
+    pathnameRef.current = pathname;
+  }, [pathname]);
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [hidden, setHidden] = useState(false);

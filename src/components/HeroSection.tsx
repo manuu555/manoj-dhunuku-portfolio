@@ -48,10 +48,10 @@ export function HeroSection() {
         onHandle={handleMount}
       />
 
-      {/* Responsive upper-center fit box below xl so portrait face stays sharp and clear above copy */}
+      {/* Responsive upper-center fit box below xl matching desktop stature while keeping face unobstructed */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-14 z-0 h-[58%] sm:top-16 sm:h-[64%] md:h-[70%] xl:hidden"
+        className="pointer-events-none absolute inset-x-0 top-10 z-0 h-[66%] sm:top-12 sm:h-[72%] md:h-[76%] xl:hidden"
       >
         <div
           ref={fitBoxRef}
@@ -70,8 +70,8 @@ export function HeroSection() {
       />
 
       {/* Editorial bottom-anchored foreground matching reference cinema pacing */}
-      <div className="relative z-20 pb-5 pt-4 sm:pb-8 sm:pt-6 md:pb-11">
-        <div className="container-shell flex flex-col justify-between gap-4 sm:gap-6 lg:flex-row lg:items-end lg:gap-8">
+      <div className="relative z-20 pb-4 pt-3 sm:pb-8 sm:pt-6 md:pb-11">
+        <div className="container-shell flex flex-col justify-between gap-4 sm:gap-6 md:flex-row md:items-end md:gap-8">
           {/* Bottom-Left: Distinct Sapphire AI Highlight + Clean Primary CTA + Free Links */}
           <div className="max-w-[540px]">
             <p className="inline-flex items-center gap-2 text-xs font-medium text-carbon-muted">
@@ -80,10 +80,10 @@ export function HeroSection() {
             </p>
 
             <h1
-              className="mt-2 text-carbon-ink sm:mt-3"
+              className="mt-1.5 text-carbon-ink sm:mt-3"
               style={{
                 fontFamily: 'var(--font-editorial)',
-                fontSize: 'clamp(2.15rem, 6.8vw, 4.25rem)',
+                fontSize: 'clamp(2.05rem, 6.2vw, 4.25rem)',
                 lineHeight: 1.03,
                 letterSpacing: '-0.025em',
                 fontWeight: 500,
@@ -96,7 +96,7 @@ export function HeroSection() {
             </h1>
 
             {/* Single Signature Pill CTA + Clean Free Icon Text Links */}
-            <div className="mt-4 flex flex-col items-start gap-3 sm:mt-6 sm:gap-4">
+            <div className="mt-3.5 flex flex-col items-start gap-2.5 sm:mt-6 sm:gap-4">
               <a
                 href="#projects"
                 onClick={(e) => {
@@ -192,19 +192,19 @@ export function HeroSection() {
           </div>
 
           {/* Bottom-Right: Quote + Artisanal Signature Flourish & Name Lockup */}
-          <div className="max-w-[30ch] lg:pb-1 lg:text-right">
-            <p className="hidden text-[13px] leading-relaxed text-carbon-muted sm:block md:text-sm">
+          <div className="flex max-w-full items-end justify-between gap-4 md:block md:max-w-[30ch] md:pb-1 md:text-right">
+            <p className="max-w-[26ch] text-[11px] leading-relaxed text-carbon-muted sm:max-w-[30ch] sm:text-[13px] md:text-sm">
               I craft{' '}
               <span className="font-medium text-carbon-ink">calm web software</span> and{' '}
               <span className="font-medium text-carbon-ink">AI tools</span> for real clarity.
             </p>
 
             {/* Bespoke calligraphic vector signature + highlighted name bar */}
-            <div className="mt-1 flex flex-col items-start sm:mt-3 lg:items-end">
+            <div className="flex shrink-0 flex-col items-end md:mt-3">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 210 46"
-                className="hidden h-10 w-44 text-blazer sm:block"
+                className="h-6 w-28 text-blazer sm:h-10 sm:w-44"
                 fill="none"
               >
                 <path
@@ -219,16 +219,16 @@ export function HeroSection() {
               <div className="mt-0.5 flex items-center gap-2.5">
                 <span
                   aria-hidden="true"
-                  className="hidden h-px w-8 bg-blazer/60 lg:inline-block"
+                  className="hidden h-px w-8 bg-blazer/60 md:inline-block"
                 />
                 <p
-                  className="text-base font-medium tracking-tight text-carbon-ink"
+                  className="text-sm font-medium tracking-tight text-carbon-ink sm:text-base"
                   style={{ fontFamily: 'var(--font-editorial)' }}
                 >
                   {profile.displayName}
                 </p>
               </div>
-              <p className="mt-0.5 font-mono text-[10px] text-blazer">
+              <p className="mt-0.5 hidden font-mono text-[10px] text-blazer sm:block">
                 {profile.title}
               </p>
             </div>

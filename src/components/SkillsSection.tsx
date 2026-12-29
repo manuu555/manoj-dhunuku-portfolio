@@ -1,7 +1,10 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, Move, Plus, Zap } from 'lucide-react';
+import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 import { SKILL_GROUPS } from '../data/portfolioData';
 import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference';
 import type { ExhibitId } from '../lib/museumExhibits3D';
@@ -73,7 +76,9 @@ export function SkillsSection() {
 
   const [isOpen, setIsOpen] = useState(reducedMotion);
   const isOpenRef = useRef(reducedMotion);
-  isOpenRef.current = isOpen;
+  useEffect(() => {
+    isOpenRef.current = isOpen;
+  }, [isOpen]);
 
   const [crackEpoch, setCrackEpoch] = useState(0);
   const [activeExhibit, setActiveExhibit] = useState<ExhibitId>('frontend');

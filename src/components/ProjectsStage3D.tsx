@@ -175,13 +175,15 @@ export function ProjectsStage3D({
   });
   const [webglFailed, setWebglFailed] = useState(false);
 
-  specRef.current = {
-    variant,
-    title: projectTitle,
-    category: projectCategory,
-    stackKey: techStack.join('|'),
-    stackCount: techStack.length,
-  };
+  useEffect(() => {
+    specRef.current = {
+      variant,
+      title: projectTitle,
+      category: projectCategory,
+      stackKey: techStack.join('|'),
+      stackCount: techStack.length,
+    };
+  }, [variant, projectTitle, projectCategory, techStack]);
 
   useEffect(() => {
     const container = containerRef.current;

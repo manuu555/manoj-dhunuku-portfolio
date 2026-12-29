@@ -13,7 +13,10 @@ import {
   X,
 } from 'lucide-react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import gsap from 'gsap';
 import { scrollToY, startScroll, stopScroll } from '../lib/smoothScroll';
+
+gsap.registerPlugin(ScrollTrigger);
 import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference';
 import { usePortfolio } from '../store/PortfolioContext';
 import type { ProjectCategory, ProjectItem } from '../types/portfolio';
@@ -50,15 +53,18 @@ export function ProjectsSection() {
   const targetFloatRef = useRef(0);
   const velocityRef = useRef(0);
   const activeIdxRef = useRef(0);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const filtered = useMemo(
     () => (filter === 'All' ? projects : projects.filter((p) => p.category === filter)),
     [filter, projects],
   );
   const filteredRef = useRef(filtered);
-  filteredRef.current = filtered;
   const selectedIdRef = useRef(selectedId);
-  selectedIdRef.current = selectedId;
+  useEffect(() => {
+    filteredRef.current = filtered;
+    selectedIdRef.current = selectedId;
+  }, [filtered, selectedId]);
 
   const count = filtered.length;
 
@@ -178,7 +184,10 @@ export function ProjectsSection() {
       stickyEl.style.position = '';
       stickyEl.style.top = '';
       const stickyHeight = stickyEl.offsetHeight || vh;
-      const fitsViewport = stickyHeight <= vh - 4;
+      const scrollHeight = stickyEl.scrollHeight || stickyHeight;
+      const fitsViewport =
+        stickyHeight <= Math.ceil(vh) + 16 &&
+        scrollHeight <= Math.ceil(vh) + 16;
 
       if (!fitsViewport) {
         extraScrollRef.current = 0;
@@ -491,6 +500,25 @@ export function ProjectsSection() {
 
               <div
                 ref={stageRef}
+                onTouchStart={(e) => {
+                  const t = e.touches[0];
+                  touchStartRef.current = t ? { x: t.clientX, y: t.clientY } : null;
+                }}
+                onTouchEnd={(e) => {
+                  const start = touchStartRef.current;
+                  touchStartRef.current = null;
+                  const t = e.changedTouches[0];
+                  if (!start || !t) return;
+                  const dx = t.clientX - start.x;
+                  const dy = t.clientY - start.y;
+                  if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+                    if (dx < 0 && clampedActiveIndex < count - 1) {
+                      scrollToProject(clampedActiveIndex + 1);
+                    } else if (dx > 0 && clampedActiveIndex > 0) {
+                      scrollToProject(clampedActiveIndex - 1);
+                    }
+                  }
+                }}
                 style={{
                   perspective: '1200px',
                   transformStyle: 'preserve-3d',
