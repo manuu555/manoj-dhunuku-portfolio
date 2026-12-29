@@ -120,8 +120,8 @@ export function buildMuseumExhibits(): MuseumExhibitHandles {
     disposables.push(m);
     return m;
   };
-  const trackTex = <T extends Texture>(t: T | null): T | undefined => {
-    if (!t) return undefined;
+  const trackTex = <T extends Texture>(t: T | null): T | null => {
+    if (!t) return null;
     disposables.push(t);
     return t;
   };

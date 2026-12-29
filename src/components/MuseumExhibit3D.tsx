@@ -187,7 +187,7 @@ export function MuseumExhibit3D({
     const veilTex = createRadialFloorMaskTexture();
     const veilGeo = new PlaneGeometry(5.2, 5.2);
     const veilMat = new MeshBasicMaterial({
-      map: veilTex ?? undefined,
+      map: veilTex,
       color: 0xffffff,
       transparent: true,
       depthWrite: false,

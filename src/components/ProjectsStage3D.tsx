@@ -260,7 +260,7 @@ export function ProjectsStage3D({
       metalness: 0.9,
       roughness: 0.14,
       clearcoat: 0.9,
-      normalMap: brushedNormal ?? undefined,
+      normalMap: brushedNormal,
       normalScale: new Vector2(0.35, 0.35),
       envMapIntensity: 1.9,
     });
@@ -269,7 +269,7 @@ export function ProjectsStage3D({
       metalness: 0.65,
       roughness: 0.18,
       clearcoat: 1,
-      normalMap: brushedNormal ?? undefined,
+      normalMap: brushedNormal,
       normalScale: new Vector2(0.25, 0.25),
       envMapIntensity: 1.8,
     });
@@ -289,7 +289,7 @@ export function ProjectsStage3D({
       color: brushedSilverCol,
       metalness: 0.82,
       roughness: 0.22,
-      normalMap: brushedNormal ?? undefined,
+      normalMap: brushedNormal,
       normalScale: new Vector2(0.35, 0.35),
       envMapIntensity: 1.7,
     });
@@ -335,7 +335,7 @@ export function ProjectsStage3D({
     const mirrorMaskTex = createMirrorFadeTexture();
     const mirrorMaskGeo = new PlaneGeometry(6.2, 6.2);
     const mirrorMaskMat = new MeshBasicMaterial({
-      map: mirrorMaskTex ?? undefined,
+      map: mirrorMaskTex,
       color: 0xffffff,
       transparent: true,
       depthWrite: false,

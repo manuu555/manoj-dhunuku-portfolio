@@ -19,10 +19,10 @@ import { ReflectiveCard3D } from './ReflectiveCard3D';
 import { SectionMarker } from './SectionMarker';
 
 interface FormErrors {
-  name?: string;
-  email?: string;
-  subject?: string;
-  message?: string;
+  name?: string | undefined;
+  email?: string | undefined;
+  subject?: string | undefined;
+  message?: string | undefined;
 }
 
 const INQUIRY_TOPICS = [

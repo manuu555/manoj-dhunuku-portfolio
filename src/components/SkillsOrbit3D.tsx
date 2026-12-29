@@ -331,7 +331,7 @@ export function SkillsOrbit3D({
     sparkGeo.setAttribute('position', new BufferAttribute(sparkPos, 3));
     const sparkMat = new PointsMaterial({
       color: iceCol,
-      map: sparkTex ?? undefined,
+      map: sparkTex,
       size: 0.165,
       transparent: true,
       opacity: 0.88,
@@ -356,7 +356,7 @@ export function SkillsOrbit3D({
     haloGeo.setAttribute('position', new BufferAttribute(haloPos, 3));
     const haloMat = new PointsMaterial({
       color: periwinkleCol,
-      map: sparkTex ?? undefined,
+      map: sparkTex,
       size: 0.24,
       transparent: true,
       opacity: 0.56,
