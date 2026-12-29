@@ -273,28 +273,28 @@
   --about-arch-portal-bot: rgba(22, 34, 58, 0.68);
   --about-arch-portal-rim: rgba(255, 255, 255, 0.18);
 
-  /* Continuous Reverse-About Ice Paper -> Azure Cobalt Flow (Journey #timeline -> FAQ #faq) */
-  --journey-step-1: #eaf0fa;
-  --journey-step-2: #5e91db;
-  --journey-step-3: #3b72c2;
-  --journey-step-4: #1b3d75;
+  /* Calm Soft Ice Paper -> Powder Mist Progressive Flow (Journey #timeline -> FAQ #faq) */
+  --journey-step-1: #eff3f9;
+  --journey-step-2: #e4ebf6;
+  --journey-step-3: #d8e2f0;
+  --journey-step-4: #cdd9ea;
   --blazer-stage-top: #f6f7fa;
-  --blazer-stage-mid: #d8e5f5;
-  --blazer-stage-bot: #28569f;
-  --blazer-stage-glow: rgba(79, 136, 216, 0.12);
+  --blazer-stage-mid: #eef2f8;
+  --blazer-stage-bot: #e4ebf6;
+  --blazer-stage-glow: rgba(11, 110, 130, 0.06);
   --blazer-card-glass: #fcfdfe;
-  --blazer-card-rim: rgba(11, 12, 16, 0.1);
+  --blazer-card-rim: rgba(11, 12, 16, 0.09);
   --blazer-card-subrim: rgba(255, 255, 255, 0.92);
-  --faq-stage-top: #3b72c2;
-  --faq-stage-mid: #28569f;
-  --faq-stage-bot: #1b3d75;
-  --faq-stage-glow: rgba(216, 229, 245, 0.16);
-  --faq-card-bg: rgba(14, 30, 66, 0.36);
-  --faq-card-active: rgba(16, 36, 78, 0.56);
-  --faq-card-border: rgba(255, 255, 255, 0.22);
-  --faq-card-active-border: rgba(255, 255, 255, 0.5);
-  --faq-glass-highlight: rgba(132, 175, 229, 0.14);
-  --faq-glass-bottom: rgba(27, 61, 117, 0.28);
+  --faq-stage-top: #e2e9f4;
+  --faq-stage-mid: #d8e2f0;
+  --faq-stage-bot: #cdd9ea;
+  --faq-stage-glow: rgba(255, 255, 255, 0.45);
+  --faq-card-bg: rgba(255, 255, 255, 0.44);
+  --faq-card-active: rgba(255, 255, 255, 0.72);
+  --faq-card-border: rgba(255, 255, 255, 0.76);
+  --faq-card-active-border: rgba(11, 110, 130, 0.34);
+  --faq-glass-highlight: rgba(255, 255, 255, 0.78);
+  --faq-glass-bottom: rgba(255, 255, 255, 0.38);
   --exhibit-focus-bg: #111622;
   --exhibit-shard-edge: rgba(132, 175, 229, 0.24);
   --exhibit-shard-face: #0b0e16;
