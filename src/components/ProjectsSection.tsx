@@ -385,7 +385,7 @@ export function ProjectsSection() {
     >
       <div
         ref={stickyRef}
-        className="sticky top-0 flex min-h-dvh flex-col justify-between pb-4 pt-16 sm:pb-6 sm:pt-20 lg:pb-8 lg:pt-22"
+        className="sticky top-0 flex min-h-dvh flex-col justify-between pb-3 pt-16 sm:pb-5 sm:pt-18 lg:pb-6 lg:pt-18"
       >
         {/* Top 3-Part Cinema Header with Animated Segmented Filter Dock */}
         <div className="container-shell relative z-30 flex flex-wrap items-center justify-between gap-4">
@@ -524,7 +524,7 @@ export function ProjectsSection() {
                   transformStyle: 'preserve-3d',
                   willChange: 'transform',
                 }}
-                className="relative h-[256px] w-full sm:h-[318px] lg:h-[410px]"
+                className="relative h-[256px] w-full sm:h-[318px] lg:h-[clamp(260px,49dvh,410px)]"
               >
                 {filtered.map((item, idx) => {
                   const isCenter = idx === clampedActiveIndex;
@@ -539,7 +539,7 @@ export function ProjectsSection() {
                         transformStyle: 'preserve-3d',
                         willChange: 'transform, opacity',
                       }}
-                      className="absolute left-1/2 top-1 w-[min(80vw,21rem)] sm:w-[min(58vw,27.5rem)] lg:w-[min(42vw,34.5rem)]"
+                      className="absolute left-1/2 top-1 w-[min(80vw,21rem)] sm:w-[min(58vw,27.5rem)] lg:w-[min(42vw,34.5rem,68dvh)]"
                     >
                       {/* Main 16:9 Distinct Light Editorial Frame with Intelligent Hover Glint & Pill */}
                       <button
@@ -582,7 +582,7 @@ export function ProjectsSection() {
                       {/* Crisp Bottom-Pinned Upside-Down Mirror Reflection on Glossy Studio Floor */}
                       <div
                         aria-hidden="true"
-                        className="studio-mirror-clip pointer-events-none relative mt-[2px] h-14 w-full select-none overflow-hidden rounded-xl opacity-75 blur-[0.25px] sm:h-18 lg:h-24"
+                        className="studio-mirror-clip pointer-events-none relative mt-[2px] h-14 w-full select-none overflow-hidden rounded-xl opacity-75 blur-[0.25px] sm:h-18 lg:h-[clamp(48px,8.5dvh,92px)]"
                       >
                         <div
                           style={{
@@ -617,7 +617,7 @@ export function ProjectsSection() {
                       {activeProject.category} <span aria-hidden="true">/</span> {activeProject.status}
                     </p>
                     <h3
-                      className="mt-0.5 text-xl font-normal tracking-tight text-carbon-ink sm:mt-1 sm:text-2xl lg:text-[2.4rem] lg:leading-[1.04]"
+                      className="mt-0.5 text-xl font-normal tracking-tight text-carbon-ink sm:mt-1 sm:text-2xl lg:text-[clamp(1.65rem,2.4vw,2.35rem)] lg:leading-[1.04]"
                       style={{ fontFamily: 'var(--font-editorial)' }}
                     >
                       {activeProject.title}

@@ -33,7 +33,7 @@ export function ProjectScreenMock({
   if (project.previewVariant === 'jobpilot') {
     const stageLabels = ['Role Discovery', 'Application Pipeline', 'Resume Tailoring'];
     return (
-      <div className="mock-screen-mist relative flex h-full w-full flex-col justify-between overflow-hidden p-2.5 sm:p-4 lg:p-5">
+      <div className="mock-screen-mist relative flex h-full w-full flex-col justify-between overflow-hidden p-2.5 sm:p-3.5 lg:p-4">
         <div className="flex items-center justify-between gap-2 border-b border-ink/12 pb-1 font-mono text-[8px] text-ink-secondary sm:pb-2 sm:text-[10px]">
           <span className="truncate font-semibold text-ink">{project.title}</span>
           <span className="shrink-0">{project.techStack.slice(0, 3).join(' / ')}</span>

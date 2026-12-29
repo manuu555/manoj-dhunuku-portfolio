@@ -346,7 +346,7 @@ export function SkillsSection() {
     >
       <div
         ref={stickyRef}
-        className="sticky top-0 flex min-h-dvh flex-col justify-start overflow-x-clip pb-6 pt-16 sm:pb-10 sm:pt-20 lg:justify-center lg:py-16"
+        className="sticky top-0 flex min-h-dvh flex-col justify-start overflow-x-clip pb-6 pt-16 sm:pb-10 sm:pt-20 lg:justify-center lg:pb-10 lg:pt-18"
       >
         {/* Scroll-Scrubbed Top-to-Bottom Thunderbolt Reveal pinned to visible viewport */}
         {!reducedMotion && (
