@@ -9,6 +9,7 @@ export function ResumePage() {
 
   return (
     <main id="main-content" className="relative pb-14 pt-24 text-ink md:pb-20 md:pt-28">
+      <h1 className="sr-only">Manoj Dhunuku Developer Resume</h1>
       <div className="container-shell max-w-5xl">
         <RevealBlock offsetY={16}>
           <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-3">

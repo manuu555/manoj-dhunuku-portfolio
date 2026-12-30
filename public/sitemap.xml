@@ -1,10 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
     <loc>https://manoj-dhunuku-portfolio.vercel.app/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://manoj-dhunuku-portfolio.vercel.app/assets/hero/person-diffuse.jpg</image:loc>
+      <image:title>Manoj Dhunuku — Full Stack &amp; AI Developer Portfolio</image:title>
+      <image:caption>Official portrait of Manoj Dhunuku (Dhunuku Manoj)</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://manoj-dhunuku-portfolio.vercel.app/resume</loc>
